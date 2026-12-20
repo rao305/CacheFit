@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.20)
+project(CacheFit C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+add_library(cachefit src/cachefit.c)
+target_include_directories(cachefit PUBLIC src)
+target_compile_options(cachefit PRIVATE -Wall -Wextra -Werror)
+find_library(MATH_LIBRARY m)
+if(MATH_LIBRARY)
+  target_link_libraries(cachefit PUBLIC ${MATH_LIBRARY})
+endif()
+
+add_executable(cachefit_error_report tools/error_report.c)
+target_link_libraries(cachefit_error_report PRIVATE cachefit)
+
+enable_testing()
+add_executable(test_cachefit tests/test_cachefit.c)
+target_link_libraries(test_cachefit PRIVATE cachefit)
+target_compile_options(test_cachefit PRIVATE -Wall -Wextra -Werror)
+add_test(NAME cachefit COMMAND test_cachefit)
