@@ -1,6 +1,6 @@
 import unittest
 
-from run import extract_answer, make_prompt, matches
+from run import extract_answer, make_prompt, matches, parse_probe
 
 
 class StockEvaluationTests(unittest.TestCase):
@@ -29,6 +29,17 @@ class StockEvaluationTests(unittest.TestCase):
         self.assertIn("A fact", prompt)
         self.assertTrue(prompt.endswith("QUESTION: Which?\n"))
         self.assertEqual(prompt, make_prompt(case))
+
+    def test_probe_requires_cpu_and_requested_formats(self):
+        output = ("load_tensors: offloaded 0/29 layers to GPU\n"
+                  "llama_context: flash_attn = disabled\n"
+                  "llama_kv_cache: CPU KV buffer size = 171.50 MiB\n"
+                  "llama_kv_cache: size = 171.50 MiB, K (q8_0): 59.50 MiB, V (f16): 112.00 MiB\n")
+        self.assertEqual(parse_probe(output, "q8_0")["kv_mib"], 171.5)
+        with self.assertRaises(ValueError):
+            parse_probe(output, "f16")
+        with self.assertRaises(ValueError):
+            parse_probe(output.replace("offloaded 0/29", "offloaded 1/29"), "q8_0")
 
 
 if __name__ == "__main__":

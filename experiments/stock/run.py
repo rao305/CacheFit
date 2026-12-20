@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -14,6 +15,7 @@ import time
 HERE = Path(__file__).resolve().parent
 CONTEXT = 8192
 MODEL_SHA256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+RUNTIME_COMMIT = "1579b0254"
 FILLER = [
     "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
     "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
@@ -76,6 +78,30 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def inspect_runtime(cli, model, mode):
+    """Verify CPU placement and reserved KV bytes using a short verbose probe."""
+    command = [cli, "-m", str(model), "--offline", "--device", "none", "-ngl", "0",
+               "--no-op-offload", "-fit", "off", "-c", str(CONTEXT), "-b", "128", "-ub", "128",
+               "-t", "4", "-tb", "4", "-ctk", mode, "-ctv", "f16", "-fa", "off",
+               "--no-context-shift", "--temp", "0", "-n", "1", "-st", "--simple-io", "-v", "-p", "Hi"]
+    output = subprocess.check_output(command, stderr=subprocess.STDOUT, text=True, timeout=120)
+    return parse_probe(output, mode)
+
+
+def parse_probe(output, mode):
+    if not re.search(r"offloaded 0/\d+ layers to GPU", output):
+        raise ValueError("Could not verify zero model layers offloaded")
+    if not re.search(r"flash_attn\s*= disabled", output):
+        raise ValueError("Could not verify Flash Attention is disabled")
+    pattern = r"CPU KV buffer size =\s*([0-9.]+) MiB"
+    allocation = re.search(pattern, output)
+    types = re.search(r"K \(([^)]+)\):\s*([0-9.]+) MiB, V \(([^)]+)\):\s*([0-9.]+) MiB", output)
+    if not allocation or not types or types.group(1) != mode or types.group(3) != "f16":
+        raise ValueError("Could not verify CPU KV allocation and cache types")
+    return {"kv_mib": float(allocation.group(1)), "key_mib": float(types.group(2)),
+            "value_mib": float(types.group(4)), "device": "CPU", "gpu_layers": 0}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, type=Path)
@@ -88,15 +114,24 @@ def main():
         parser.error("swap is in use; stop before benchmarking")
     if free_memory_percent() < 10:
         parser.error("memory pressure is high; stop before benchmarking")
-    if sha256(args.model) != MODEL_SHA256:
+    model_hash = sha256(args.model)
+    if model_hash != MODEL_SHA256:
         parser.error("model checksum does not match the pinned Qwen GGUF")
+    cli_path = shutil.which(args.cli)
+    if not cli_path:
+        parser.error("llama-cli not found")
+    version = subprocess.check_output([cli_path, "--version"], text=True, stderr=subprocess.STDOUT).strip()
+    if f"commit {RUNTIME_COMMIT}" not in version:
+        parser.error(f"llama-cli must report commit {RUNTIME_COMMIT}")
     cases = json.loads((HERE / "cases.json").read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     metadata = {
-        "model_sha256": sha256(args.model),
-        "llama_version": subprocess.check_output([args.cli, "--version"], text=True,
-                                                stderr=subprocess.STDOUT).strip(),
-        "model_path": str(args.model),
+        "model_sha256": model_hash,
+        "llama_version": version,
+        "llama_binary_sha256": sha256(cli_path),
+        "runner_sha256": sha256(Path(__file__)),
+        "python_version": sys.version,
+        "model_filename": args.model.name,
         "cases_sha256": sha256(HERE / "cases.json"),
         "hardware": subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip(),
         "memory_bytes": int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True)),
@@ -104,6 +139,8 @@ def main():
         "context": CONTEXT, "threads": 4, "batch": 128, "microbatch": 128,
         "note": "Exploratory synthetic cases; one run per configuration and case.",
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "status": "running",
+        "runtime_probe": {mode: inspect_runtime(cli_path, args.model, mode) for mode in ("f16", "q8_0")},
     }
     (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     records = []
@@ -114,7 +151,7 @@ def main():
         for mode in (["f16", "q8_0"] if index % 2 == 0 else ["q8_0", "f16"]):
             if swap_used() != 0:
                 raise RuntimeError("swap in use; stopping")
-            command = ["/usr/bin/time", "-l", args.cli, "-m", str(args.model), "--offline",
+            command = ["/usr/bin/time", "-l", cli_path, "-m", str(args.model), "--offline",
                        "--device", "none", "-ngl", "0", "--no-op-offload", "-fit", "off",
                        "-c", str(CONTEXT), "-b", "128", "-ub", "128", "-t", "4", "-tb", "4",
                        "-ctk", mode, "-ctv", "f16", "-fa", "off", "--no-context-shift",
@@ -151,6 +188,9 @@ def main():
                             "decode_tokens_per_second": decode_tps, "peak_rss_bytes": int(rss.group(1)),
                             "command": command})
             (args.output / "results.json").write_text(json.dumps(records, indent=2) + "\n")
+    metadata["status"] = "complete"
+    metadata["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(f"Wrote {len(records)} results to {args.output}")
 
 
