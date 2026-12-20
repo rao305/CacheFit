@@ -1,0 +1,21 @@
+name: Engineering work
+description: Propose a concrete feature or improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and context
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior and dependencies
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

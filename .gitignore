@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.gguf
+build/
+dist/
+node_modules/
+__pycache__/
+.venv/
+.kanso/

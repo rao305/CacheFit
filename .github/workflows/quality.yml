@@ -1,0 +1,19 @@
+name: Repository quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  repository-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check whitespace and model files
+        shell: bash
+        run: |
+          git diff-tree --check --root HEAD
+          if git ls-files | grep -iE '\.gguf$'; then
+            echo 'Model files must not be committed.'
+            exit 1
+          fi
