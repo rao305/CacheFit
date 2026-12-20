@@ -1,10 +1,16 @@
 # CacheFit
 
-CacheFit is a CPU-only research project investigating whether an age-based, mixed-precision key cache and an inspectable ARM64 attention-score kernel can offer a useful tradeoff on Apple Silicon. It is not yet an inference implementation.
+CacheFit is a CPU-only research project investigating whether an age-based, mixed-precision key cache and an inspectable ARM64 attention-score kernel can offer a useful tradeoff on Apple Silicon. It is not an inference implementation.
 
 The proposed cache retains recent keys in FP16, stores older keys in INT8, and keeps values in FP16. The kernel must read compressed keys without reconstructing the whole old cache. KV quantization and recent full-precision windows are established ideas; the project's contribution is its implementation and evaluation.
 
-The current decision is to investigate stock llama.cpp first. A small initial screen found no recall difference between its FP16 and Q8 key caches; see [the feasibility note](docs/feasibility.md). It does not establish that their quality is equivalent. A portable C reference for the packed cache, with NEON and handwritten AArch64 scoring kernels, exists as a standalone library (see below). No integrated model or portfolio replay exists yet.
+**Result:** the project is published as a standalone result; see **[the report](docs/report.md)**. By maintainer decision, llama.cpp integration was not pursued. In short:
+
+- The packed INT8 key cache and its NEON and handwritten AArch64 scoring kernels work, and they are tested against a portable reference. The SDOT kernel scores keys about 2.5× faster than FP16 keys in an isolated microbenchmark. That says nothing about model inference speed.
+- In stock llama.cpp, Q8 keys reserve 23.4% less KV memory than FP16 and showed no recall penalty on development or held-out synthetic screens.
+- The FP16 recent window, the part that distinguishes CacheFit from stock `q8_0`, showed no demonstrated benefit.
+
+No integrated model or portfolio replay exists. `scripts/reproduce.sh` reproduces the measurements.
 
 ## Standalone reference
 

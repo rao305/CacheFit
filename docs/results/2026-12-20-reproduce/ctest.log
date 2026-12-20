@@ -1,0 +1,9 @@
+Test project /tmp/cachefit-repro-20261220/build
+    Start 1: cachefit
+1/2 Test #1: cachefit .........................   Passed    0.20 sec
+    Start 2: score
+2/2 Test #2: score ............................   Passed    0.17 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.38 sec

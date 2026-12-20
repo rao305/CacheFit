@@ -1,5 +1,7 @@
 # Roadmap and gates
 
+**Status (2026-12-20):** steps 1 and 2 are complete, and the result is published in [the report](report.md). The maintainer decided not to start step 3 (integration), so step 4 applies only to the standalone results.
+
 The maintainer has authorized a short stock feasibility pass, not a commitment to a full llama.cpp fork. Decisions to expand scope follow measured evidence.
 
 1. **Stock feasibility:** expand the initial screen to distinct development and held-out documents, multiple lengths and positions, and multi-fact questions. Verify CPU execution, cache types, actual allocation, model hash, supported context and reproducibility. Compare FP16 K/V against Q8 keys and FP16 values. Select and freeze quality and latency guardrails before final evaluation.
