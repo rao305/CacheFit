@@ -32,8 +32,14 @@ def make_prompt(case):
     # Different documents rotate the filler sequence; fact positions are deterministic.
     offset = sum(case["id"].encode()) % len(FILLER)
     lines = [FILLER[(i + offset) % len(FILLER)] for i in range(case["sentences"])]
+    # Optional per-fact positions; otherwise the first fact uses "position" and later links 0.8.
+    positions = case.get("fact_positions")
+    if positions is not None and len(positions) != len(case["facts"]):
+        raise ValueError(f"{case['id']}: fact_positions must match facts")
     for i, (fact, _) in enumerate(case["facts"]):
-        position = case["position"] if i == 0 else 0.8
+        position = positions[i] if positions else (case["position"] if i == 0 else 0.8)
+        if not 0 <= position <= 1:
+            raise ValueError(f"{case['id']}: position must be between 0 and 1")
         lines.insert(round(position * len(lines)), fact)
     for distractor in case.get("distractors", []):
         lines.insert(round(distractor["position"] * len(lines)), distractor["text"])

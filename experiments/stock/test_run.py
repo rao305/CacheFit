@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -48,6 +49,31 @@ class StockEvaluationTests(unittest.TestCase):
             answer = case["facts"][0][1]
             self.assertIn(answer, case["facts"][0][0])
             self.assertTrue(all(answer not in d["text"] for d in case["distractors"]))
+
+    def test_fact_positions_override_and_are_validated(self):
+        case = {"id": "pos", "sentences": 20, "fact_positions": [0.9, 0.1],
+                "facts": [["First link", "x"], ["Second link", "y"]], "question": "Which?"}
+        prompt = make_prompt(case)
+        self.assertLess(prompt.index("Second link"), prompt.index("First link"))
+        with self.assertRaises(ValueError):
+            make_prompt({**case, "fact_positions": [0.5]})
+        with self.assertRaises(ValueError):
+            make_prompt({**case, "fact_positions": [0.5, 1.5]})
+
+    def test_balanced_cases_split_every_chain(self):
+        path = Path(__file__).with_name("balanced-linked-cases.json")
+        cases = json.loads(path.read_text())
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        for case in cases:
+            answer = case["answers"][0]
+            self.assertEqual(len(case["facts"]), 2)
+            self.assertEqual(len(case["fact_positions"]), 2)
+            self.assertTrue(all(answer not in d["text"] for d in case["distractors"]))
+            # Each decoy is a key sentence plus a code sentence, mirroring the target's two links.
+            self.assertTrue(all(";" not in d["text"] for d in case["distractors"]))
+            keys = [re.search(r"R\d+", d["text"]).group() for d in case["distractors"]]
+            self.assertEqual(len(keys), 2 * len(set(keys)))
+            self.assertNotIn(case["facts"][0][1], keys)
 
     def test_probe_requires_cpu_and_requested_formats(self):
         output = ("load_tensors: offloaded 0/29 layers to GPU\n"
