@@ -50,7 +50,7 @@ static void check_kernels(size_t head_dim, size_t n, float key_scale) {
         double want = 0;
         for (size_t i = 0; i < head_dim; i++)
             want += (double)scale[t * blocks + i / CF_BLOCK] * q[t * row + i] * query[i];
-        CHECK(fabs(want - ref[t]) <= 1e-5 * terms[t] + 1e-30);
+        CHECK(close_enough(ref[t], (float)want, terms[t]));
     }
     free(q); free(scale); free(key); free(query); free(ref); free(got); free(terms);
 }
