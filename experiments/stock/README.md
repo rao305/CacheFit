@@ -34,3 +34,5 @@ Results: the [balanced linked-fact screen](results/2026-12-20-balanced-linked.md
 ## Held-out linked-fact set
 
 `heldout-linked-cases.json`, produced by `make_heldout_cases.py` (seed 77031), was generated and committed before any held-out run. It uses names, locker and badge identifiers, question wording and filler sentences that do not occur in the development cases. It keeps the four link layouts and the two lengths, each layout appearing twice at each length. The same rules as the balanced screen apply: the set is informative only if FP16 scores 4–14 of 16, and discordant pairs are reported without claiming significance. The cases have not been tuned on any held-out output.
+
+Result: the [held-out screen](results/2026-12-20-heldout-linked.md) gave FP16 10/16 and Q8 11/16, with no FP16-correct, Q8-wrong pair.
