@@ -4,7 +4,18 @@ CacheFit is a CPU-only research project investigating whether an age-based, mixe
 
 The proposed cache retains recent keys in FP16, stores older keys in INT8, and keeps values in FP16. The kernel must read compressed keys without reconstructing the whole old cache. KV quantization and recent full-precision windows are established ideas; the project's contribution is its implementation and evaluation.
 
-The current decision is to investigate stock llama.cpp first. A small initial screen found no recall difference between its FP16 and Q8 key caches; see [the feasibility note](docs/feasibility.md). It does not establish that their quality is equivalent. No CacheFit kernel, integrated model, or portfolio replay exists yet.
+The current decision is to investigate stock llama.cpp first. A small initial screen found no recall difference between its FP16 and Q8 key caches; see [the feasibility note](docs/feasibility.md). It does not establish that their quality is equivalent. A portable C reference for the packed cache exists (see below). No NEON or assembly kernel, integrated model, or portfolio replay exists yet.
+
+## Standalone reference
+
+`src/cachefit.c` implements a single-head cache: an FP16 recent window, older keys packed once into INT8 blocks with FP16 scales, FP16 values, scoring directly on packed keys, and an FP32 dense reference. The format is defined in [decision 0001](docs/decisions/0001-int8-key-format.md). Build and test with CMake:
+
+```sh
+cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+./build/cachefit_error_report   # attention-output error on seeded synthetic fixtures
+```
+
+The error report uses synthetic Gaussian data. It measures numerical error, not model recall or speed.
 
 - [Roadmap and gates](docs/roadmap.md)
 - [Architecture and measurement principles](docs/architecture.md)
