@@ -30,6 +30,14 @@ class StockEvaluationTests(unittest.TestCase):
         self.assertTrue(prompt.endswith("QUESTION: Which?\n"))
         self.assertEqual(prompt, make_prompt(case))
 
+    def test_distractors_and_linked_facts_are_included(self):
+        case = {"id": "linked", "sentences": 20, "position": 0.1,
+                "facts": [["First link", "unused"], ["Second link", "unused"]],
+                "distractors": [{"position": 0.5, "text": "Decoy"}], "question": "Which?"}
+        prompt = make_prompt(case)
+        self.assertLess(prompt.index("First link"), prompt.index("Decoy"))
+        self.assertLess(prompt.index("Decoy"), prompt.index("Second link"))
+
     def test_probe_requires_cpu_and_requested_formats(self):
         output = ("load_tensors: offloaded 0/29 layers to GPU\n"
                   "llama_context: flash_attn = disabled\n"

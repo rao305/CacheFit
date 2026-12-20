@@ -35,6 +35,8 @@ def make_prompt(case):
     for i, (fact, _) in enumerate(case["facts"]):
         position = case["position"] if i == 0 else 0.8
         lines.insert(round(position * len(lines)), fact)
+    for distractor in case.get("distractors", []):
+        lines.insert(round(distractor["position"] * len(lines)), distractor["text"])
     return ("Read the document and answer using only its contents. Give only the answer.\n"
             "DOCUMENT:\n" + "\n".join(lines) + "\nQUESTION: " + case["question"] + "\n")
 
@@ -107,6 +109,7 @@ def main():
     parser.add_argument("--model", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path, help="new output directory")
     parser.add_argument("--cli", default="llama-cli")
+    parser.add_argument("--cases", type=Path, default=HERE / "cases.json")
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("this experiment currently requires macOS")
@@ -123,7 +126,7 @@ def main():
     version = subprocess.check_output([cli_path, "--version"], text=True, stderr=subprocess.STDOUT).strip()
     if f"commit {RUNTIME_COMMIT}" not in version:
         parser.error(f"llama-cli must report commit {RUNTIME_COMMIT}")
-    cases = json.loads((HERE / "cases.json").read_text())
+    cases = json.loads(args.cases.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     metadata = {
         "model_sha256": model_hash,
@@ -132,7 +135,7 @@ def main():
         "runner_sha256": sha256(Path(__file__)),
         "python_version": sys.version,
         "model_filename": args.model.name,
-        "cases_sha256": sha256(HERE / "cases.json"),
+        "cases_sha256": sha256(args.cases),
         "hardware": subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip(),
         "memory_bytes": int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True)),
         "os": subprocess.check_output(["sw_vers"], text=True).strip(),
@@ -181,7 +184,7 @@ def main():
             rss = re.search(r"(\d+)\s+maximum resident set size", stderr)
             if not rss:
                 raise ValueError("Cannot find peak resident memory")
-            expected = [fact[1] for fact in case["facts"]]
+            expected = case.get("answers", [fact[1] for fact in case["facts"]])
             records.append({"case": case["id"], "key_type": mode, "answer": answer,
                             "expected": expected, "correct": matches(answer, expected),
                             "prefill_tokens_per_second": prefill_tps,
