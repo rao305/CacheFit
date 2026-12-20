@@ -18,3 +18,5 @@ The cases contain a short and longer document with facts at three positions and 
 An earlier exploratory run and its raw record are [available here](results/2026-12-20-exploratory.md). It used the previous runner version, as identified in the record.
 
 A separate [small logit-divergence pilot](results/2026-12-20-kl-pilot.md) explores sensitivity beyond exact answers. It is not a held-out evaluation.
+
+The [linked-fact distractor screen](results/2026-12-20-linked-facts.md) documents where both stock configurations failed.
