@@ -1,4 +1,5 @@
 #include "cachefit.h"
+#include "cachefit_score.h"
 
 #include <math.h>
 #include <stdint.h>
@@ -20,7 +21,8 @@ int cf_cache_init(cf_cache *c, size_t head_dim, size_t capacity, size_t window) 
     c->scale = calloc(capacity * c->blocks, sizeof(cf_f16));
     c->recent = calloc(c->window * head_dim, sizeof(cf_f16));
     c->values = calloc(capacity * head_dim, sizeof(cf_f16));
-    if (!c->q || !c->scale || !c->recent || !c->values) {
+    c->query_pad = calloc(c->blocks * CF_BLOCK, sizeof(float));
+    if (!c->q || !c->scale || !c->recent || !c->values || !c->query_pad) {
         cf_cache_free(c);
         return -1;
     }
@@ -32,6 +34,7 @@ void cf_cache_free(cf_cache *c) {
     free(c->scale);
     free(c->recent);
     free(c->values);
+    free(c->query_pad);
     memset(c, 0, sizeof *c);
 }
 
@@ -88,28 +91,16 @@ cf_bytes cf_cache_bytes(const cf_cache *c) {
     b.scales = c->capacity * c->blocks * sizeof(cf_f16);
     b.recent_keys = c->window * c->head_dim * sizeof(cf_f16);
     b.values = c->capacity * c->head_dim * sizeof(cf_f16);
+    b.scratch = c->blocks * CF_BLOCK * sizeof(float);
     b.metadata = sizeof *c;
-    b.total = b.int8_payload + b.int8_padding + b.scales + b.recent_keys + b.values + b.metadata;
+    b.total = b.int8_payload + b.int8_padding + b.scales + b.recent_keys + b.values + b.scratch +
+              b.metadata;
     b.fp16_keys_equivalent = c->capacity * c->head_dim * sizeof(cf_f16);
     return b;
 }
 
 float cf_packed_element(const cf_cache *c, size_t token, size_t i) {
     return (float)c->scale[token * c->blocks + i / CF_BLOCK] * c->q[token * c->blocks * CF_BLOCK + i];
-}
-
-static float packed_dot(const cf_cache *c, size_t token, const float *query) {
-    const int8_t *q = c->q + token * c->blocks * CF_BLOCK;
-    const cf_f16 *s = c->scale + token * c->blocks;
-    float sum = 0.0f;
-    for (size_t b = 0; b < c->blocks; b++) {
-        size_t start = b * CF_BLOCK;
-        size_t len = c->head_dim - start < CF_BLOCK ? c->head_dim - start : CF_BLOCK;
-        float block = 0.0f;
-        for (size_t i = 0; i < len; i++) block += (float)q[start + i] * query[start + i];
-        sum += (float)s[b] * block;
-    }
-    return sum;
 }
 
 static void softmax_combine(float *scores, size_t n, size_t d, const float *scale_values,
@@ -129,23 +120,25 @@ static void softmax_combine(float *scores, size_t n, size_t d, const float *scal
     }
 }
 
-int cf_attend(const cf_cache *c, const float *query, float *scratch, float *out) {
-    if (!c->q || c->n_tokens == 0) return -1;
+int cf_attend_with(cf_cache *c, const float *query, float *scratch, float *out, cf_score_fn score) {
+    if (!c->q || !query || !scratch || !out || !score || c->n_tokens == 0) return -1;
     size_t d = c->head_dim;
     float inv = 1.0f / sqrtf((float)d);
-    for (size_t t = 0; t < c->n_tokens; t++) {
-        float s;
-        if (t < c->n_packed) {
-            s = packed_dot(c, t, query);
-        } else {
-            const cf_f16 *k = c->recent + (t % c->window) * d;
-            s = 0.0f;
-            for (size_t i = 0; i < d; i++) s += (float)k[i] * query[i];
-        }
+    memcpy(c->query_pad, query, d * sizeof *query); /* tail stays zero from calloc */
+    score(c->q, c->scale, c->blocks, c->n_packed, c->query_pad, scratch);
+    for (size_t t = 0; t < c->n_packed; t++) scratch[t] *= inv;
+    for (size_t t = c->n_packed; t < c->n_tokens; t++) {
+        const cf_f16 *k = c->recent + (t % c->window) * d;
+        float s = 0.0f;
+        for (size_t i = 0; i < d; i++) s += (float)k[i] * query[i];
         scratch[t] = s * inv;
     }
     softmax_combine(scratch, c->n_tokens, d, NULL, c->values, out);
     return 0;
+}
+
+int cf_attend(cf_cache *c, const float *query, float *scratch, float *out) {
+    return cf_attend_with(c, query, scratch, out, cf_score_packed_ref);
 }
 
 void cf_attend_dense(const float *keys, const float *values, size_t n, size_t head_dim,

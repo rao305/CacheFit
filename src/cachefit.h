@@ -23,6 +23,7 @@ typedef struct {
     cf_f16 *scale;     /* capacity * blocks */
     cf_f16 *recent;    /* window * head_dim, slot = token % window */
     cf_f16 *values;    /* capacity * head_dim */
+    float *query_pad;  /* blocks * CF_BLOCK scratch, zero beyond head_dim */
 } cf_cache;
 
 typedef struct {
@@ -31,6 +32,7 @@ typedef struct {
     size_t scales;        /* FP16 block scales */
     size_t recent_keys;   /* FP16 window */
     size_t values;        /* FP16 values */
+    size_t scratch;       /* padded query buffer */
     size_t metadata;      /* sizeof(cf_cache) */
     size_t total;         /* sum of the above */
     size_t fp16_keys_equivalent; /* capacity * head_dim * 2, for comparison */
@@ -50,7 +52,13 @@ float cf_packed_element(const cf_cache *c, size_t token, size_t i);
 
 /* Attention for one query over all cached tokens, scaled by 1/sqrt(head_dim).
  * scratch: n_tokens floats. out: head_dim floats. Returns -1 when the cache is empty. */
-int cf_attend(const cf_cache *c, const float *query, float *scratch, float *out);
+int cf_attend(cf_cache *c, const float *query, float *scratch, float *out);
+
+/* Packed-key scoring kernel signature (see cachefit_score.h). */
+typedef void (*cf_score_fn)(const int8_t *q, const cf_f16 *scale, size_t blocks, size_t n_tokens,
+                            const float *query, float *scores);
+/* cf_attend with a chosen packed-key kernel; cf_attend uses the portable reference. */
+int cf_attend_with(cf_cache *c, const float *query, float *scratch, float *out, cf_score_fn score);
 
 /* Dense FP32 reference attention over n tokens (keys/values row-major). */
 void cf_attend_dense(const float *keys, const float *values, size_t n, size_t head_dim,
