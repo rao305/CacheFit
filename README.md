@@ -24,4 +24,4 @@ On Apple Silicon, `./build/cachefit_bench [head_dim] [tokens] [trials]` times th
 - [Contributing](CONTRIBUTING.md)
 - [Engineering policy](AGENTS.md)
 
-Model files, private data, credentials, and generated benchmark artifacts do not belong in the repository. Published results must identify their inputs, environment, and limitations and must never be fabricated.
+Model files, private data, credentials, and unreviewed generated artifacts do not belong in the repository. Reviewed, non-sensitive benchmark records may be published with their inputs, environment, and limitations; results must never be fabricated.

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "direct-alder",
+    "sentences": 150,
+    "position": 0.05,
+    "facts": [
+      [
+        "The Alder archive has reference code 3148.",
+        "3148"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 3184."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 1348."
+      }
+    ],
+    "question": "What is the reference code for the Alder archive? Return only the code."
+  },
+  {
+    "id": "direct-birch",
+    "sentences": 150,
+    "position": 0.5,
+    "facts": [
+      [
+        "The Birch archive has reference code 5926.",
+        "5926"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 5962."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 9526."
+      }
+    ],
+    "question": "What is the reference code for the Birch archive? Return only the code."
+  },
+  {
+    "id": "direct-cedar",
+    "sentences": 150,
+    "position": 0.95,
+    "facts": [
+      [
+        "The Cedar archive has reference code 8431.",
+        "8431"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 8413."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 4831."
+      }
+    ],
+    "question": "What is the reference code for the Cedar archive? Return only the code."
+  },
+  {
+    "id": "direct-dogwood",
+    "sentences": 150,
+    "position": 0.05,
+    "facts": [
+      [
+        "The Dogwood archive has reference code 7265.",
+        "7265"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 7256."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 2765."
+      }
+    ],
+    "question": "What is the reference code for the Dogwood archive? Return only the code."
+  },
+  {
+    "id": "direct-elm",
+    "sentences": 150,
+    "position": 0.5,
+    "facts": [
+      [
+        "The Elm archive has reference code 4583.",
+        "4583"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 4538."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 5483."
+      }
+    ],
+    "question": "What is the reference code for the Elm archive? Return only the code."
+  },
+  {
+    "id": "direct-fir",
+    "sentences": 150,
+    "position": 0.95,
+    "facts": [
+      [
+        "The Fir archive has reference code 6372.",
+        "6372"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 6327."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 3672."
+      }
+    ],
+    "question": "What is the reference code for the Fir archive? Return only the code."
+  },
+  {
+    "id": "direct-ginkgo",
+    "sentences": 260,
+    "position": 0.05,
+    "facts": [
+      [
+        "The Ginkgo archive has reference code 9124.",
+        "9124"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 9142."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 1924."
+      }
+    ],
+    "question": "What is the reference code for the Ginkgo archive? Return only the code."
+  },
+  {
+    "id": "direct-hazel",
+    "sentences": 260,
+    "position": 0.5,
+    "facts": [
+      [
+        "The Hazel archive has reference code 5681.",
+        "5681"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 5618."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 6581."
+      }
+    ],
+    "question": "What is the reference code for the Hazel archive? Return only the code."
+  },
+  {
+    "id": "direct-iris",
+    "sentences": 260,
+    "position": 0.95,
+    "facts": [
+      [
+        "The Iris archive has reference code 2749.",
+        "2749"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 2794."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 7249."
+      }
+    ],
+    "question": "What is the reference code for the Iris archive? Return only the code."
+  },
+  {
+    "id": "direct-juniper",
+    "sentences": 260,
+    "position": 0.05,
+    "facts": [
+      [
+        "The Juniper archive has reference code 6813.",
+        "6813"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 6831."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 8613."
+      }
+    ],
+    "question": "What is the reference code for the Juniper archive? Return only the code."
+  },
+  {
+    "id": "direct-kestrel",
+    "sentences": 260,
+    "position": 0.5,
+    "facts": [
+      [
+        "The Kestrel archive has reference code 9357.",
+        "9357"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 9375."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 3957."
+      }
+    ],
+    "question": "What is the reference code for the Kestrel archive? Return only the code."
+  },
+  {
+    "id": "direct-linden",
+    "sentences": 260,
+    "position": 0.95,
+    "facts": [
+      [
+        "The Linden archive has reference code 1476.",
+        "1476"
+      ]
+    ],
+    "distractors": [
+      {
+        "position": 0.25,
+        "text": "The Rowan archive has reference code 1467."
+      },
+      {
+        "position": 0.75,
+        "text": "The Spruce archive has reference code 4176."
+      }
+    ],
+    "question": "What is the reference code for the Linden archive? Return only the code."
+  }
+]
