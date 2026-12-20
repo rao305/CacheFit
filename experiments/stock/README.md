@@ -14,3 +14,5 @@ The output directory must not already exist. The runner first probes both cache 
 The cases contain a short and longer document with facts at three positions and one longer multi-fact question; its second fact is placed at approximately 80% of the document. They are development cases: no final guardrails or held-out accuracy claims are established. Strict exact match may mark a factually correct explanatory answer wrong; inspect full answers as well. Memory monitoring runs during inference and may affect timing. Prompt throughput includes the runtime's reported prompt processing; generation throughput is based on very short answers and should not be treated as a robust decode benchmark. Full tokenized lengths, per-run kernel dispatch, repeated timing, realistic documents, positive controls and evaluation sensitivity require further work.
 
 An earlier exploratory run and its raw record are [available here](results/2026-12-20-exploratory.md). It used the previous runner version, as identified in the record.
+
+A separate [small logit-divergence pilot](results/2026-12-20-kl-pilot.md) explores sensitivity beyond exact answers. It is not a held-out evaluation.
