@@ -45,6 +45,21 @@ static void check_kernels(size_t head_dim, size_t n, float key_scale) {
         }
     }
 #endif
+    /* Quantized-query kernels must match their reference bit for bit. */
+    int8_t *qq = malloc(row);
+    float *qscale = malloc(blocks * sizeof *qscale), *qref = malloc((n + 1) * 4);
+    cf_quantize_query(query, blocks, qq, qscale);
+    cf_score_q8q_ref(q, scale, blocks, n, qq, qscale, qref);
+#if defined(__aarch64__)
+    cf_score_q8q_fn q8q[] = {cf_score_q8q_neon, cf_score_q8q_asm};
+    for (size_t k = 0; k < 2; k++) {
+        got[n] = 12345.0f;
+        q8q[k](q, scale, blocks, n, qq, qscale, got);
+        CHECK(got[n] == 12345.0f);
+        CHECK(n == 0 || memcmp(got, qref, n * sizeof *got) == 0);
+    }
+#endif
+    free(qq); free(qscale); free(qref);
     /* Reference agrees with an independent double-precision dequantized dot. */
     for (size_t t = 0; t < n; t++) {
         double want = 0;
@@ -53,6 +68,25 @@ static void check_kernels(size_t head_dim, size_t n, float key_scale) {
         CHECK(close_enough(ref[t], (float)want, terms[t]));
     }
     free(q); free(scale); free(key); free(query); free(ref); free(got); free(terms);
+}
+
+static void test_quantize_query(void) {
+    float x[64] = {0};
+    x[0] = 2.54f; x[1] = -2.54f; x[2] = 0.01f; x[3] = 0.03f; /* block 0: d = 0.02 */
+    int8_t qq[64];
+    float d[2];
+    memset(qq, 0x55, sizeof qq);
+    cf_quantize_query(x, 2, qq, d);
+    CHECK(fabsf(d[0] - 0.02f) < 1e-7f && d[1] == 0.0f);
+    CHECK(qq[0] == 127 && qq[1] == -127);
+    CHECK(qq[2] == 1 && qq[3] == 2); /* 0.5 and 1.5 round away from zero */
+    for (int i = 32; i < 64; i++) CHECK(qq[i] == 0); /* all-zero block */
+    for (int i = 0; i < 64; i++) x[i] = 100.0f * uniform();
+    cf_quantize_query(x, 2, qq, d);
+    for (int i = 0; i < 64; i++) {
+        CHECK(qq[i] >= -127 && qq[i] <= 127);
+        CHECK(fabsf(d[i / 32] * qq[i] - x[i]) <= 0.5001f * d[i / 32]);
+    }
 }
 
 static void test_fp16_baseline(void) {
@@ -87,19 +121,27 @@ static void test_attend_with_kernels_matches_reference(void) {
     cf_attend_with(&c, q, scratch, out, cf_score_packed_neon);
     for (size_t i = 0; i < d; i++) CHECK(fabsf(out[i] - ref[i]) < 1e-5f);
     CHECK(cf_attend_with(&c, q, scratch, out, NULL) == -1);
+    /* Quantized query: kernels agree exactly; error versus the FP32-query path stays small. */
+    float q8ref[72];
+    CHECK(cf_attend_q8q(&c, q, scratch, q8ref, cf_score_q8q_ref) == 0);
+    cf_attend_q8q(&c, q, scratch, out, cf_score_q8q_asm);
+    CHECK(memcmp(out, q8ref, sizeof out) == 0);
+    for (size_t i = 0; i < d; i++) CHECK(fabsf(q8ref[i] - ref[i]) < 1e-2f);
+    CHECK(cf_attend_q8q(&c, q, scratch, out, NULL) == -1);
     cf_cache_free(&c);
 #endif
 }
 
 int main(void) {
     const size_t dims[] = {1, 31, 32, 33, 64, 72, 128, 256};
-    const size_t lens[] = {0, 1, 2, 17, 300};
+    const size_t lens[] = {0, 1, 2, 3, 4, 5, 7, 8, 17, 300};
     for (size_t a = 0; a < sizeof dims / sizeof *dims; a++)
         for (size_t b = 0; b < sizeof lens / sizeof *lens; b++) {
             check_kernels(dims[a], lens[b], 1.0f);
             check_kernels(dims[a], lens[b], 60000.0f); /* near FP16 max */
             check_kernels(dims[a], lens[b], 1e-4f);    /* subnormal-range scales */
         }
+    test_quantize_query();
     test_fp16_baseline();
     test_attend_with_kernels_matches_reference();
 #if !defined(__aarch64__)

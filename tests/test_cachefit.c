@@ -137,8 +137,8 @@ static void test_byte_accounting(void) {
     CHECK(b.recent_keys == 1152);
     CHECK(b.values == 14400);
     CHECK(b.fp16_keys_equivalent == 14400);
-    CHECK(b.scratch == 384);
-    CHECK(b.total == 7200 + 2400 + 600 + 1152 + 14400 + 384 + sizeof(cf_cache));
+    CHECK(b.scratch == 3 * (128 + 32 + 4)); /* FP32 padded query, INT8 query, FP32 scales */
+    CHECK(b.total == 7200 + 2400 + 600 + 1152 + 14400 + 492 + sizeof(cf_cache));
     cf_cache_free(&c);
     CHECK(cf_cache_init(&c, 128, 4096, 64) == 0);
     b = cf_cache_bytes(&c);

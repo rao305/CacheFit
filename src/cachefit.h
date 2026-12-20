@@ -24,6 +24,8 @@ typedef struct {
     cf_f16 *recent;    /* window * head_dim, slot = token % window */
     cf_f16 *values;    /* capacity * head_dim */
     float *query_pad;  /* blocks * CF_BLOCK scratch, zero beyond head_dim */
+    int8_t *query_q;   /* blocks * CF_BLOCK quantized query scratch */
+    float *query_qscale; /* blocks FP32 query scales */
 } cf_cache;
 
 typedef struct {
@@ -32,7 +34,7 @@ typedef struct {
     size_t scales;        /* FP16 block scales */
     size_t recent_keys;   /* FP16 window */
     size_t values;        /* FP16 values */
-    size_t scratch;       /* padded query buffer */
+    size_t scratch;       /* padded and quantized query buffers */
     size_t metadata;      /* sizeof(cf_cache) */
     size_t total;         /* sum of the above */
     size_t fp16_keys_equivalent; /* capacity * head_dim * 2, for comparison */
@@ -57,6 +59,11 @@ int cf_attend(cf_cache *c, const float *query, float *scratch, float *out);
 /* Packed-key scoring kernel signature (see cachefit_score.h). */
 typedef void (*cf_score_fn)(const int8_t *q, const cf_f16 *scale, size_t blocks, size_t n_tokens,
                             const float *query, float *scores);
+/* Quantized-query kernel signature: qq/qscale from cf_quantize_query. */
+typedef void (*cf_score_q8q_fn)(const int8_t *q, const cf_f16 *scale, size_t blocks, size_t n_tokens,
+                                const int8_t *qq, const float *qscale, float *scores);
+/* Attention with the query quantized per block (decision 0002). */
+int cf_attend_q8q(cf_cache *c, const float *query, float *scratch, float *out, cf_score_q8q_fn score);
 /* cf_attend with a chosen packed-key kernel; cf_attend uses the portable reference. */
 int cf_attend_with(cf_cache *c, const float *query, float *scratch, float *out, cf_score_fn score);
 

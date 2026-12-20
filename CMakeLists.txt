@@ -10,7 +10,12 @@ endif()
 set(CACHEFIT_SOURCES src/cachefit.c src/score.c)
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64|ARM64)$")
   set(CACHEFIT_AARCH64 ON)
-  list(APPEND CACHEFIT_SOURCES src/score_aarch64.S)
+  list(APPEND CACHEFIT_SOURCES src/score_aarch64.S src/score_q8q_aarch64.S)
+  # SDOT (Armv8.2 dot product) is required by the quantized-query kernels. Apple Silicon
+  # targets enable it by default; generic AArch64 toolchains need it requested.
+  if(NOT APPLE)
+    set_source_files_properties(src/score.c PROPERTIES COMPILE_OPTIONS "-march=armv8.2-a+dotprod")
+  endif()
 endif()
 add_library(cachefit ${CACHEFIT_SOURCES})
 target_include_directories(cachefit PUBLIC src)

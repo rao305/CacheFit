@@ -1,6 +1,6 @@
 /* Prints attention output error of the packed cache versus dense FP32 and an
  * all-FP16-keys baseline on seeded Gaussian fixtures. Offline, synthetic data. */
-#include "cachefit.h"
+#include "cachefit_score.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -18,7 +18,7 @@ static float gauss(void) {
 
 int main(void) {
     const size_t dims[] = {64, 128}, lens[] = {512, 4096}, windows[] = {0, 64};
-    printf("seed,head_dim,tokens,window,max_abs_err_vs_fp32,rel_l2_vs_fp32,max_abs_err_fp16_keys_vs_fp32\n");
+    printf("seed,head_dim,tokens,window,max_abs_err_vs_fp32,rel_l2_vs_fp32,max_abs_err_fp16_keys_vs_fp32,max_abs_err_q8q_vs_fp32,rel_l2_q8q_vs_fp32\n");
     for (unsigned seed = 1; seed <= 3; seed++)
     for (size_t a = 0; a < 2; a++) for (size_t b = 0; b < 2; b++) for (size_t e = 0; e < 2; e++) {
         size_t d = dims[a], n = lens[b], w = windows[e] ? windows[e] : 1;
@@ -32,20 +32,28 @@ int main(void) {
         /* A query correlated with one early key gives a peaked, retrieval-like distribution. */
         for (size_t i = 0; i < d; i++) q[i] = 2.0f * k[(n / 10) * d + i] + gauss();
         cf_attend(&c, q, s, out);
+        float *oq = malloc(d * 4);
+        if (!oq) return 1;
+        cf_attend_q8q(&c, q, s, oq, cf_score_q8q_ref);
         cf_attend_dense(k, v, n, d, q, s, ref);
         /* Stock-like baseline: FP16 keys and values, dense. */
         float *v16 = malloc(n * d * 4);
         if (!v16) return 1;
         for (size_t i = 0; i < n * d; i++) v16[i] = (float)(cf_f16)v[i];
         cf_attend_dense(k16, v16, n, d, q, s, base);
-        double mx = 0, mb = 0, num = 0, den = 0;
+        double mx = 0, mb = 0, num = 0, den = 0, mq = 0, numq = 0;
         for (size_t i = 0; i < d; i++) {
             double e1 = fabs(out[i] - ref[i]), e2 = fabs(base[i] - ref[i]);
             if (e1 > mx) mx = e1;
             if (e2 > mb) mb = e2;
             num += e1 * e1; den += (double)ref[i] * ref[i];
+            double e3 = fabs(oq[i] - ref[i]);
+            if (e3 > mq) mq = e3;
+            numq += e3 * e3;
         }
-        printf("%u,%zu,%zu,%zu,%.3g,%.3g,%.3g\n", seed, d, n, w, mx, sqrt(num / den), mb);
+        printf("%u,%zu,%zu,%zu,%.3g,%.3g,%.3g,%.3g,%.3g\n", seed, d, n, w, mx, sqrt(num / den), mb, mq,
+               sqrt(numq / den));
+        free(oq);
         cf_cache_free(&c);
         free(k); free(v); free(k16); free(v16); free(q); free(out); free(ref); free(base); free(s);
     }

@@ -1,5 +1,7 @@
 #include "cachefit_score.h"
 
+#include <math.h>
+
 #if defined(__aarch64__)
 #include <arm_neon.h>
 #endif
@@ -19,7 +21,49 @@ void cf_score_packed_ref(const int8_t *q, const cf_f16 *scale, size_t blocks, si
     }
 }
 
+void cf_quantize_query(const float *query, size_t blocks, int8_t *qq, float *qscale) {
+    for (size_t b = 0; b < blocks; b++) {
+        const float *x = query + b * CF_BLOCK;
+        float amax = 0.0f;
+        for (size_t i = 0; i < CF_BLOCK; i++) amax = fmaxf(amax, fabsf(x[i]));
+        float d = amax / 127.0f;
+        qscale[b] = d;
+        for (size_t i = 0; i < CF_BLOCK; i++) {
+            long v = d > 0.0f ? lroundf(x[i] / d) : 0;
+            qq[b * CF_BLOCK + i] = (int8_t)(v > 127 ? 127 : v < -127 ? -127 : v);
+        }
+    }
+}
+
+void cf_score_q8q_ref(const int8_t *q, const cf_f16 *scale, size_t blocks, size_t n_tokens,
+                      const int8_t *qq, const float *qscale, float *scores) {
+    for (size_t t = 0; t < n_tokens; t++) {
+        float sum = 0.0f;
+        for (size_t b = 0; b < blocks; b++) {
+            const int8_t *codes = q + (t * blocks + b) * CF_BLOCK;
+            int32_t dot = 0; /* exact: |dot| <= 32 * 127 * 127 */
+            for (size_t i = 0; i < CF_BLOCK; i++) dot += (int32_t)codes[i] * qq[b * CF_BLOCK + i];
+            sum = fmaf((float)scale[t * blocks + b], qscale[b] * (float)dot, sum);
+        }
+        scores[t] = sum;
+    }
+}
+
 #if defined(__aarch64__)
+void cf_score_q8q_neon(const int8_t *q, const cf_f16 *scale, size_t blocks, size_t n_tokens,
+                       const int8_t *qq, const float *qscale, float *scores) {
+    for (size_t t = 0; t < n_tokens; t++) {
+        float sum = 0.0f;
+        for (size_t b = 0; b < blocks; b++) {
+            const int8_t *codes = q + (t * blocks + b) * CF_BLOCK;
+            int32x4_t acc = vdotq_s32(vdupq_n_s32(0), vld1q_s8(codes), vld1q_s8(qq + b * CF_BLOCK));
+            acc = vdotq_s32(acc, vld1q_s8(codes + 16), vld1q_s8(qq + b * CF_BLOCK + 16));
+            sum = fmaf((float)scale[t * blocks + b], qscale[b] * (float)vaddvq_s32(acc), sum);
+        }
+        scores[t] = sum;
+    }
+}
+
 static inline float32x4_t widen_fma(float32x4_t acc, int16x8_t h, const float *x) {
     acc = vfmaq_f32(acc, vcvtq_f32_s32(vmovl_s16(vget_low_s16(h))), vld1q_f32(x));
     return vfmaq_f32(acc, vcvtq_f32_s32(vmovl_high_s16(h)), vld1q_f32(x + 4));
