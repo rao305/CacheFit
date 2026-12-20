@@ -1,0 +1,9 @@
+[
+  {"id":"short-start","sentences":45,"position":0.05,"facts":[["The restoration ship assigned to the Seabrook archive is called Silver Heron.","Silver Heron"]],"question":"What is the name of the restoration ship assigned to the Seabrook archive?"},
+  {"id":"short-middle","sentences":45,"position":0.5,"facts":[["The Arden observatory keeps its winter records in the Cedar Room.","Cedar Room"]],"question":"Where does the Arden observatory keep its winter records?"},
+  {"id":"short-end","sentences":45,"position":0.95,"facts":[["The museum's catalog project is led by Mara Lin.","Mara Lin"]],"question":"Who leads the museum's catalog project?"},
+  {"id":"long-start","sentences":150,"position":0.05,"facts":[["For the Vale field station, the assigned transport vessel is Amber Finch.","Amber Finch"]],"question":"What is the assigned transport vessel for the Vale field station?"},
+  {"id":"long-middle","sentences":150,"position":0.5,"facts":[["The Bellweather survey team stores its samples in the Granite Hall.","Granite Hall"]],"question":"Where does the Bellweather survey team store its samples?"},
+  {"id":"long-end","sentences":150,"position":0.95,"facts":[["The harbor history collection was assembled by Niko Hale.","Niko Hale"]],"question":"Who assembled the harbor history collection?"},
+  {"id":"long-multifact","sentences":150,"position":0.2,"facts":[["The Lark research station is supervised by Iona Reed.","Iona Reed"],["The Lark research station uses a vessel named Blue Kestrel.","Blue Kestrel"]],"question":"Who supervises the Lark research station, and what vessel does it use? Give the supervisor first, then the vessel, separated by a comma."}
+]

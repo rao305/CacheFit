@@ -17,3 +17,5 @@ jobs:
             echo 'Model files must not be committed.'
             exit 1
           fi
+      - name: Test stock evaluation utilities
+        run: python3 -m unittest discover -s experiments/stock -p 'test_*.py' -v
