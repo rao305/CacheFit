@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 import unittest
 
-from run import extract_answer, make_prompt, matches, parse_probe
+from run import FILLER, extract_answer, make_prompt, matches, parse_probe
 
 
 class StockEvaluationTests(unittest.TestCase):
@@ -74,6 +74,28 @@ class StockEvaluationTests(unittest.TestCase):
             keys = [re.search(r"R\d+", d["text"]).group() for d in case["distractors"]]
             self.assertEqual(len(keys), 2 * len(set(keys)))
             self.assertNotIn(case["facts"][0][1], keys)
+
+    def test_case_filler_override_is_used_and_validated(self):
+        case = {"id": "f", "sentences": 3, "position": 0.5, "facts": [["Fact", "x"]],
+                "filler": ["Custom filler."], "question": "Which?"}
+        self.assertIn("Custom filler.", make_prompt(case))
+        self.assertNotIn(FILLER[0], make_prompt(case))
+        with self.assertRaises(ValueError):
+            make_prompt({**case, "filler": []})
+
+    def test_heldout_cases_are_disjoint_from_development_cases(self):
+        here = Path(__file__).parent
+        heldout = json.loads((here / "heldout-linked-cases.json").read_text())
+        dev_text = " ".join((here / name).read_text() for name in
+                            ["cases.json", "challenging-cases.json", "direct-distractor-cases.json",
+                             "balanced-linked-cases.json"])
+        self.assertEqual(len(heldout), 16)
+        for case in heldout:
+            answer = case["answers"][0]
+            self.assertTrue(all(answer not in d["text"] for d in case["distractors"]))
+            self.assertNotIn(answer, dev_text)
+            self.assertTrue(all(line not in FILLER for line in case["filler"]))
+            self.assertNotIn(case["facts"][0][0].split(" was ")[0], dev_text)
 
     def test_probe_requires_cpu_and_requested_formats(self):
         output = ("load_tensors: offloaded 0/29 layers to GPU\n"

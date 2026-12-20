@@ -1,0 +1,802 @@
+[
+ {
+  "id": "heldout-varga",
+  "sentences": 150,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Hollis Varga was assigned locker L-602.",
+    "L-602"
+   ],
+   [
+    "The badge stored in locker L-602 reads PZ738.",
+    "PZ738"
+   ]
+  ],
+  "answers": [
+   "PZ738"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Clara Moss was assigned locker L-289."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-289 reads PZ378."
+   },
+   {
+    "position": 0.4,
+    "text": "Victor Hale was assigned locker L-910."
+   },
+   {
+    "position": 0.85,
+    "text": "The badge stored in locker L-910 reads ZP738."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Hollis Varga's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-lindqvist",
+  "sentences": 150,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Petra Lindqvist was assigned locker L-659.",
+    "L-659"
+   ],
+   [
+    "The badge stored in locker L-659 reads EY136.",
+    "EY136"
+   ]
+  ],
+  "answers": [
+   "EY136"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Elena Rusk was assigned locker L-502."
+   },
+   {
+    "position": 0.55,
+    "text": "The badge stored in locker L-502 reads EY316."
+   },
+   {
+    "position": 0.45,
+    "text": "Jonas Pike was assigned locker L-787."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-787 reads YE136."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Petra Lindqvist's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-castellan",
+  "sentences": 150,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Omar Castellan was assigned locker L-121.",
+    "L-121"
+   ],
+   [
+    "The badge stored in locker L-121 reads PV150.",
+    "PV150"
+   ]
+  ],
+  "answers": [
+   "PV150"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Greta Lund was assigned locker L-998."
+   },
+   {
+    "position": 0.35,
+    "text": "The badge stored in locker L-998 reads PV105."
+   },
+   {
+    "position": 0.2,
+    "text": "Mateo Brill was assigned locker L-527."
+   },
+   {
+    "position": 0.65,
+    "text": "The badge stored in locker L-527 reads VP150."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Omar Castellan's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-mbeki",
+  "sentences": 150,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Ines Mbeki was assigned locker L-514.",
+    "L-514"
+   ],
+   [
+    "The badge stored in locker L-514 reads QM190.",
+    "QM190"
+   ]
+  ],
+  "answers": [
+   "QM190"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Alma Voss was assigned locker L-485."
+   },
+   {
+    "position": 0.6,
+    "text": "The badge stored in locker L-485 reads MQ190."
+   },
+   {
+    "position": 0.5,
+    "text": "Cyrus Dent was assigned locker L-885."
+   },
+   {
+    "position": 0.9,
+    "text": "The badge stored in locker L-885 reads QM109."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Ines Mbeki's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-renn",
+  "sentences": 270,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Tobias Renn was assigned locker L-233.",
+    "L-233"
+   ],
+   [
+    "The badge stored in locker L-233 reads SQ467.",
+    "SQ467"
+   ]
+  ],
+  "answers": [
+   "SQ467"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Lena Marsh was assigned locker L-374."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-374 reads SQ476."
+   },
+   {
+    "position": 0.4,
+    "text": "Oskar Tell was assigned locker L-217."
+   },
+   {
+    "position": 0.85,
+    "text": "The badge stored in locker L-217 reads SQ647."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Tobias Renn's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-okafor",
+  "sentences": 270,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Yara Okafor was assigned locker L-448.",
+    "L-448"
+   ],
+   [
+    "The badge stored in locker L-448 reads MV025.",
+    "MV025"
+   ]
+  ],
+  "answers": [
+   "MV025"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Rita Frey was assigned locker L-209."
+   },
+   {
+    "position": 0.55,
+    "text": "The badge stored in locker L-209 reads MV052."
+   },
+   {
+    "position": 0.45,
+    "text": "Simon Cole was assigned locker L-200."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-200 reads MV205."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Yara Okafor's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-duarte",
+  "sentences": 270,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Felix Duarte was assigned locker L-666.",
+    "L-666"
+   ],
+   [
+    "The badge stored in locker L-666 reads YA265.",
+    "YA265"
+   ]
+  ],
+  "answers": [
+   "YA265"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Ada Quill was assigned locker L-582."
+   },
+   {
+    "position": 0.35,
+    "text": "The badge stored in locker L-582 reads AY265."
+   },
+   {
+    "position": 0.2,
+    "text": "Hugo Penn was assigned locker L-148."
+   },
+   {
+    "position": 0.65,
+    "text": "The badge stored in locker L-148 reads YA625."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Felix Duarte's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-sollner",
+  "sentences": 270,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Mira Sollner was assigned locker L-633.",
+    "L-633"
+   ],
+   [
+    "The badge stored in locker L-633 reads SU524.",
+    "SU524"
+   ]
+  ],
+  "answers": [
+   "SU524"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Ilse Varo was assigned locker L-754."
+   },
+   {
+    "position": 0.6,
+    "text": "The badge stored in locker L-754 reads SU254."
+   },
+   {
+    "position": 0.5,
+    "text": "Marco Tolle was assigned locker L-497."
+   },
+   {
+    "position": 0.9,
+    "text": "The badge stored in locker L-497 reads SU542."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Mira Sollner's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-arbo",
+  "sentences": 150,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Kenji Arbo was assigned locker L-598.",
+    "L-598"
+   ],
+   [
+    "The badge stored in locker L-598 reads AK293.",
+    "AK293"
+   ]
+  ],
+  "answers": [
+   "AK293"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Nina Graf was assigned locker L-777."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-777 reads AK239."
+   },
+   {
+    "position": 0.4,
+    "text": "Paul Esker was assigned locker L-279."
+   },
+   {
+    "position": 0.85,
+    "text": "The badge stored in locker L-279 reads AK923."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Kenji Arbo's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-ferrand",
+  "sentences": 150,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Lucia Ferrand was assigned locker L-628.",
+    "L-628"
+   ],
+   [
+    "The badge stored in locker L-628 reads XH924.",
+    "XH924"
+   ]
+  ],
+  "answers": [
+   "XH924"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Rosa Lind was assigned locker L-916."
+   },
+   {
+    "position": 0.55,
+    "text": "The badge stored in locker L-916 reads HX924."
+   },
+   {
+    "position": 0.45,
+    "text": "Theo Brandt was assigned locker L-839."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-839 reads XH942."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Lucia Ferrand's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-weiss",
+  "sentences": 150,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Anton Weiss was assigned locker L-444.",
+    "L-444"
+   ],
+   [
+    "The badge stored in locker L-444 reads AK572.",
+    "AK572"
+   ]
+  ],
+  "answers": [
+   "AK572"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Uma Kress was assigned locker L-689."
+   },
+   {
+    "position": 0.35,
+    "text": "The badge stored in locker L-689 reads AK752."
+   },
+   {
+    "position": 0.2,
+    "text": "Vera Holt was assigned locker L-212."
+   },
+   {
+    "position": 0.65,
+    "text": "The badge stored in locker L-212 reads KA572."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Anton Weiss's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-moreau",
+  "sentences": 150,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Dalia Moreau was assigned locker L-845.",
+    "L-845"
+   ],
+   [
+    "The badge stored in locker L-845 reads BF034.",
+    "BF034"
+   ]
+  ],
+  "answers": [
+   "BF034"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Wim Basse was assigned locker L-352."
+   },
+   {
+    "position": 0.6,
+    "text": "The badge stored in locker L-352 reads BF043."
+   },
+   {
+    "position": 0.5,
+    "text": "Zara Kell was assigned locker L-353."
+   },
+   {
+    "position": 0.9,
+    "text": "The badge stored in locker L-353 reads FB034."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Dalia Moreau's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-kuznik",
+  "sentences": 270,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Rafael Kuznik was assigned locker L-475.",
+    "L-475"
+   ],
+   [
+    "The badge stored in locker L-475 reads ST238.",
+    "ST238"
+   ]
+  ],
+  "answers": [
+   "ST238"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Ezra Hund was assigned locker L-569."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-569 reads ST283."
+   },
+   {
+    "position": 0.4,
+    "text": "Fiona Grieg was assigned locker L-772."
+   },
+   {
+    "position": 0.85,
+    "text": "The badge stored in locker L-772 reads TS238."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Rafael Kuznik's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-iqbal",
+  "sentences": 270,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Sana Iqbal was assigned locker L-252.",
+    "L-252"
+   ],
+   [
+    "The badge stored in locker L-252 reads WC024.",
+    "WC024"
+   ]
+  ],
+  "answers": [
+   "WC024"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Gil Moreno was assigned locker L-582."
+   },
+   {
+    "position": 0.55,
+    "text": "The badge stored in locker L-582 reads CW024."
+   },
+   {
+    "position": 0.45,
+    "text": "Hana Sato was assigned locker L-104."
+   },
+   {
+    "position": 0.7,
+    "text": "The badge stored in locker L-104 reads WC042."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Sana Iqbal's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-halloran",
+  "sentences": 270,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Bruno Halloran was assigned locker L-787.",
+    "L-787"
+   ],
+   [
+    "The badge stored in locker L-787 reads SU502.",
+    "SU502"
+   ]
+  ],
+  "answers": [
+   "SU502"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Ivo Rask was assigned locker L-657."
+   },
+   {
+    "position": 0.35,
+    "text": "The badge stored in locker L-657 reads SU052."
+   },
+   {
+    "position": 0.2,
+    "text": "Jana Pohl was assigned locker L-494."
+   },
+   {
+    "position": 0.65,
+    "text": "The badge stored in locker L-494 reads US502."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Bruno Halloran's locker read? Return only the badge text."
+ },
+ {
+  "id": "heldout-pirelli",
+  "sentences": 270,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Nadia Pirelli was assigned locker L-640.",
+    "L-640"
+   ],
+   [
+    "The badge stored in locker L-640 reads NA748.",
+    "NA748"
+   ]
+  ],
+  "answers": [
+   "NA748"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Karl Ebner was assigned locker L-115."
+   },
+   {
+    "position": 0.6,
+    "text": "The badge stored in locker L-115 reads AN748."
+   },
+   {
+    "position": 0.5,
+    "text": "Lia Monti was assigned locker L-158."
+   },
+   {
+    "position": 0.9,
+    "text": "The badge stored in locker L-158 reads NA784."
+   }
+  ],
+  "filler": [
+   "The harbor authority logged tide tables, crane hours and berth assignments for the week.",
+   "Volunteers sorted donated books by subject before the community sale on Saturday.",
+   "An orchestra rehearsal schedule lists string sectionals, brass warmups and a final run-through.",
+   "The bakery recorded flour deliveries, oven temperatures and the times each batch was finished.",
+   "A field survey noted soil moisture, fence repairs and the condition of the irrigation channels.",
+   "The museum catalog describes ceramic fragments, their display cases and lighting requirements.",
+   "Bus depot staff reviewed tire pressures, cleaning rotas and the revised evening timetable.",
+   "The clinic newsletter announced new opening hours and reminded patients to update addresses."
+  ],
+  "question": "What does the badge in Nadia Pirelli's locker read? Return only the badge text."
+ }
+]

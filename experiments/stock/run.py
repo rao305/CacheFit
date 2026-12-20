@@ -30,8 +30,11 @@ FILLER = [
 
 def make_prompt(case):
     # Different documents rotate the filler sequence; fact positions are deterministic.
-    offset = sum(case["id"].encode()) % len(FILLER)
-    lines = [FILLER[(i + offset) % len(FILLER)] for i in range(case["sentences"])]
+    filler = case.get("filler", FILLER)  # held-out cases supply their own filler
+    if not filler or not all(isinstance(line, str) and line for line in filler):
+        raise ValueError(f"{case['id']}: filler must be a non-empty list of sentences")
+    offset = sum(case["id"].encode()) % len(filler)
+    lines = [filler[(i + offset) % len(filler)] for i in range(case["sentences"])]
     # Optional per-fact positions; otherwise the first fact uses "position" and later links 0.8.
     positions = case.get("fact_positions")
     if positions is not None and len(positions) != len(case["facts"]):

@@ -30,3 +30,7 @@ These rules were committed before the balanced cases were run. The 16 cases are 
 - With 16 single-run pairs, no difference is treated as statistically established. Even 3 FP16-only wins and 0 reverse gives a two-sided sign-test p of 0.25. A pattern of FP16-only wins would only justify a larger, held-out test.
 
 Results: the [balanced linked-fact screen](results/2026-12-20-balanced-linked.md) gave FP16 7/16 and Q8 8/16, with no FP16-correct, Q8-wrong pair.
+
+## Held-out linked-fact set
+
+`heldout-linked-cases.json`, produced by `make_heldout_cases.py` (seed 77031), was generated and committed before any held-out run. It uses names, locker and badge identifiers, question wording and filler sentences that do not occur in the development cases. It keeps the four link layouts and the two lengths, each layout appearing twice at each length. The same rules as the balanced screen apply: the set is informative only if FP16 scores 4–14 of 16, and discordant pairs are reported without claiming significance. The cases have not been tuned on any held-out output.
