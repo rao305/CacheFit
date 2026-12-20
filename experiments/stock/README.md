@@ -28,3 +28,5 @@ These rules were committed before the balanced cases were run. The 16 cases are 
 - The set is informative only if FP16 scores between 4/16 and 14/16. Otherwise it is too hard or too easy and is used only to recalibrate case design.
 - Results report discordant pairs: cases FP16 answered exactly and Q8 did not, and the reverse.
 - With 16 single-run pairs, no difference is treated as statistically established. Even 3 FP16-only wins and 0 reverse gives a two-sided sign-test p of 0.25. A pattern of FP16-only wins would only justify a larger, held-out test.
+
+Results: the [balanced linked-fact screen](results/2026-12-20-balanced-linked.md) gave FP16 7/16 and Q8 8/16, with no FP16-correct, Q8-wrong pair.
