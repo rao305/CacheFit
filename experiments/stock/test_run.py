@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import unittest
 
 from run import extract_answer, make_prompt, matches, parse_probe
@@ -37,6 +39,15 @@ class StockEvaluationTests(unittest.TestCase):
         prompt = make_prompt(case)
         self.assertLess(prompt.index("First link"), prompt.index("Decoy"))
         self.assertLess(prompt.index("Decoy"), prompt.index("Second link"))
+
+    def test_direct_distractor_cases_have_unique_targets_and_codes(self):
+        path = Path(__file__).with_name("direct-distractor-cases.json")
+        cases = json.loads(path.read_text())
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        for case in cases:
+            answer = case["facts"][0][1]
+            self.assertIn(answer, case["facts"][0][0])
+            self.assertTrue(all(answer not in d["text"] for d in case["distractors"]))
 
     def test_probe_requires_cpu_and_requested_formats(self):
         output = ("load_tensors: offloaded 0/29 layers to GPU\n"
