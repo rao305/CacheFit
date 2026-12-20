@@ -9,7 +9,7 @@ python3 -m unittest discover -s experiments/stock -p 'test_*.py' -v
 python3 experiments/stock/run.py --model /path/to/qwen.gguf --output /path/to/new-results-directory
 ```
 
-For the linked-fact development cases with similar-looking distractors, add `--cases experiments/stock/challenging-cases.json`. The runner uses the same allocation and generation settings. These cases are synthetic, not a held-out benchmark.
+For the linked-fact development cases with similar-looking distractors, add `--cases experiments/stock/challenging-cases.json`; for direct retrieval with near-miss distractors, use `--cases experiments/stock/direct-distractor-cases.json`. The runner uses the same allocation and generation settings. These cases are synthetic, not a held-out benchmark.
 
 The output directory must not already exist. The runner first probes both cache modes for the expected CPU KV allocation and zero GPU layers, then saves generated prompts, full CLI stdout and stderr, commands, system metadata, exact answers, strict normalized exact-match scores, reported prompt and decode throughput, and peak process RSS. It alternates cache order across cases. It stops if swap is in use, sustained memory pressure is detected, or an individual run exceeds ten minutes. Metadata remains marked `running` if a run does not complete. Do not publish local paths, private prompts, or other sensitive data without reviewing the artifacts.
 
@@ -19,4 +19,4 @@ An earlier exploratory run and its raw record are [available here](results/2026-
 
 A separate [small logit-divergence pilot](results/2026-12-20-kl-pilot.md) explores sensitivity beyond exact answers. It is not a held-out evaluation.
 
-The [linked-fact distractor screen](results/2026-12-20-linked-facts.md) documents where both stock configurations failed.
+The [linked-fact distractor screen](results/2026-12-20-linked-facts.md) documents where both stock configurations failed. The [direct-retrieval distractor screen](results/2026-12-20-direct-distractors.md) documents where both succeeded.
