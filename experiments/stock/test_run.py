@@ -114,6 +114,23 @@ class StockEvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_probe(output.replace("offloaded 0/29", "offloaded 1/29"), "q8_0")
 
+    def test_probe_accepts_only_complete_cpu_layer_assignments(self):
+        output = ("print_info: n_layer = 2\n"
+                  "load_tensors: layer 0 assigned to device CPU, is_swa = 0\n"
+                  "load_tensors: layer 1 assigned to device CPU, is_swa = 0\n"
+                  "load_tensors: layer 2 assigned to device CPU, is_swa = 0\n"
+                  "llama_context: flash_attn = disabled\n"
+                  "llama_kv_cache: CPU KV buffer size = 224.00 MiB\n"
+                  "llama_kv_cache: K (f16): 112.00 MiB, V (f16): 112.00 MiB\n")
+        self.assertEqual(parse_probe(output, "f16")["gpu_layers"], 0)
+        for bad in (output.replace("layer 2 assigned", "layer 1 assigned"),
+                    output.replace("layer 2 assigned to device CPU", "layer 2 assigned to device GPU"),
+                    output.replace("layer 2 assigned to device CPU", "layer 2 assigned to device GPU") +
+                    "offloaded 0/3 layers to GPU\n",
+                    output + "offloaded 1/3 layers to GPU\n"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse_probe(bad, "f16")
+
     def test_contains_expected_tolerates_explanatory_wording(self):
         # Answer wording taken from the archived exploratory run.
         self.assertTrue(contains_expected("Niko Hale assembled the harbor history collection.", ["Niko Hale"]))

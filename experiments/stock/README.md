@@ -54,3 +54,17 @@ python3 experiments/stock/count_logged_prompts.py \
 The tool requires the pinned model checksum and tokenizer commit, records the tokenizer binary checksum and each prompt checksum, and rejects an existing output file. It accepts multiple prompt files with distinct filenames. Associate standalone log filenames with cases in the experiment record: the standalone tool does not infer that mapping. A matching commit is not a complete dynamic-library build pin. Archived runs did not capture rendered prompt logs; do not relabel their raw prompt counts as actual inference counts.
 
 A short local CPU probe with the pinned model and build captured the CLI's rendered Qwen prompt for `Return the word blue.`. Tokenizing the captured bytes with the matching tool gave 34 tokens. A separate server request with the same system and user messages produced a byte-identical logged prompt and reported 34 input tokens in its response. The [probe record](results/2026-12-21-token-count-probe.json) preserves the rendered bytes, token IDs, server usage, settings and environment. This checks one simple prompt, not every case or configuration; special-token handling and byte-level differences matter. No timing or accuracy conclusion is drawn from this probe.
+
+## Source-pinned CPU build
+
+The archived experiments used a Homebrew build; the following creates a separate research build and does not reproduce or replace those archived binaries. On the designated Apple Silicon Mac, with Git, CMake and the Apple command-line tools installed:
+
+```sh
+git clone https://github.com/ggml-org/llama.cpp.git /path/to/llama-source
+git -C /path/to/llama-source checkout --detach 1579b02545274244eb159d204218d8dfab37baf0
+python3 scripts/build_pinned_llama.py /path/to/llama-source /path/to/new-build
+```
+
+The helper requires an exact, clean checkout and a new build directory outside it. It builds `llama-cli`, `llama-tokenize` and `llama-perplexity`, explicitly disabling Metal, CUDA, Vulkan, OpenMP fetching and the prebuilt UI. Project libraries are static; system frameworks remain dynamically linked. It records the revision, requested CMake options, local `cc` and CMake versions, and executable hashes in `cachefit-build-provenance.json`; retain `CMakeCache.txt` for effective options and compiler paths. Native CPU tuning, the SDK, compiler environment and system frameworks are not pinned, so identical binaries are not guaranteed. The helper does not download source; it configures and compiles the supplied checkout and runs each built binary to record its version.
+
+A [local build and CPU smoke record](results/2026-12-21-pinned-build.json) documents the tested revision, effective options, linked system libraries, and a single paired FP16/Q8 case. Its CLI and tokenizer can be supplied to the runner with `--cli` and `--tokenizer`; the runner verifies either the original zero-offload message or complete CPU layer assignments. The smoke check is functional validation, not a timing comparison or a re-run of the archived evaluation.
