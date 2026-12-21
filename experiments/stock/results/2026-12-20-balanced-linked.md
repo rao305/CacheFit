@@ -22,7 +22,7 @@ FP16 lies inside the predeclared informative range of 4–14 correct. Under the 
 | target 0.30/0.85, decoys earlier and interleaved | 0/4 | 1/4 |
 | target 0.50/0.90, after both decoys | 0/4 | 0/4 |
 
-Seven of the nine FP16 failures copied a decoy code. Two returned the target's registry key instead of a code, and one, `balanced-harbor`, returned 1403, which does not appear in the document. Recall here depends strongly on where the target chain sits relative to the decoys. That layout effect is larger than any cache-format effect observed.
+Six of the nine FP16 failures copied a decoy code (corrected from "seven" by the [error-type classification](2026-12-21-error-types.md); the parts listed here sum to nine). Two returned the target's registry key instead of a code, and one, `balanced-harbor`, returned 1403, which does not appear in the document. Recall here depends strongly on where the target chain sits relative to the decoys. That layout effect is larger than any cache-format effect observed.
 
 ## Resources
 

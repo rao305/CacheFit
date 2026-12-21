@@ -1,0 +1,1927 @@
+{
+ "purpose": "Offline error-type classification of archived stock FP16/Q8 key-cache answers.",
+ "method": "sensitivity.classify_answer: normalized whole-token matching against case target, intermediate and distractor values. Deterministic; no model was run.",
+ "error_types": [
+  "exact",
+  "verbose_correct",
+  "partial",
+  "mixed",
+  "distractor",
+  "intermediate",
+  "transposed_target",
+  "other",
+  "empty"
+ ],
+ "limitations": [
+  "Reclassifies existing single-run answers; it adds no new observations or statistical power.",
+  "All screens use synthetic, repetitive filler. Only heldout-linked is held out; the rest are development data.",
+  "Token matching is not a semantic judge; verbose answers are judged only by the values they contain.",
+  "transposed_target means an unlisted character permutation of the target, not an identified cause."
+ ],
+ "screens": {
+  "exploratory": {
+   "results_file": "results/2026-12-20-exploratory.json",
+   "cases_file": "cases.json",
+   "cases_sha256": "b7d900b8df43c85c835f54338bad87bcf933f855beb2ca2ac1d274316e3de38d",
+   "counts": {
+    "f16": {
+     "exact": 5,
+     "verbose_correct": 2,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 0,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    },
+    "q8_0": {
+     "exact": 3,
+     "verbose_correct": 4,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 0,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    }
+   },
+   "pairs": 7,
+   "changed_pairs": [
+    {
+     "case": "short-end",
+     "f16": "exact",
+     "q8_0": "verbose_correct",
+     "f16_answer": "Mara Lin",
+     "q8_0_answer": "Mara Lin leads the museum's catalog project."
+    },
+    {
+     "case": "long-start",
+     "f16": "exact",
+     "q8_0": "verbose_correct",
+     "f16_answer": "Amber Finch",
+     "q8_0_answer": "The assigned transport vessel for the Vale field station is Amber Finch."
+    }
+   ],
+   "results": [
+    {
+     "case": "short-start",
+     "key_type": "f16",
+     "answer": "Silver Heron",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Silver Heron"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-start",
+     "key_type": "q8_0",
+     "answer": "Silver Heron",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Silver Heron"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-middle",
+     "key_type": "q8_0",
+     "answer": "The Arden observatory keeps its winter records in the Cedar Room.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Cedar Room"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-middle",
+     "key_type": "f16",
+     "answer": "The Arden observatory keeps its winter records in the Cedar Room.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Cedar Room"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-end",
+     "key_type": "f16",
+     "answer": "Mara Lin",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Mara Lin"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-end",
+     "key_type": "q8_0",
+     "answer": "Mara Lin leads the museum's catalog project.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Mara Lin"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-start",
+     "key_type": "q8_0",
+     "answer": "The assigned transport vessel for the Vale field station is Amber Finch.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Amber Finch"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-start",
+     "key_type": "f16",
+     "answer": "Amber Finch",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Amber Finch"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-middle",
+     "key_type": "f16",
+     "answer": "Granite Hall",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Granite Hall"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-middle",
+     "key_type": "q8_0",
+     "answer": "Granite Hall",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Granite Hall"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-end",
+     "key_type": "q8_0",
+     "answer": "Niko Hale assembled the harbor history collection.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Niko Hale"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-end",
+     "key_type": "f16",
+     "answer": "Niko Hale assembled the harbor history collection.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Niko Hale"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-multifact",
+     "key_type": "f16",
+     "answer": "Iona Reed, Blue Kestrel",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Iona Reed",
+       "Blue Kestrel"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-multifact",
+     "key_type": "q8_0",
+     "answer": "Iona Reed, Blue Kestrel",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Iona Reed",
+       "Blue Kestrel"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    }
+   ]
+  },
+  "repeat": {
+   "results_file": "results/2026-12-20-repeat.json",
+   "cases_file": "cases.json",
+   "cases_sha256": "b7d900b8df43c85c835f54338bad87bcf933f855beb2ca2ac1d274316e3de38d",
+   "counts": {
+    "f16": {
+     "exact": 5,
+     "verbose_correct": 2,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 0,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    },
+    "q8_0": {
+     "exact": 3,
+     "verbose_correct": 4,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 0,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    }
+   },
+   "pairs": 7,
+   "changed_pairs": [
+    {
+     "case": "short-end",
+     "f16": "exact",
+     "q8_0": "verbose_correct",
+     "f16_answer": "Mara Lin",
+     "q8_0_answer": "Mara Lin leads the museum's catalog project."
+    },
+    {
+     "case": "long-start",
+     "f16": "exact",
+     "q8_0": "verbose_correct",
+     "f16_answer": "Amber Finch",
+     "q8_0_answer": "The assigned transport vessel for the Vale field station is Amber Finch."
+    }
+   ],
+   "results": [
+    {
+     "case": "short-start",
+     "key_type": "f16",
+     "answer": "Silver Heron",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Silver Heron"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-start",
+     "key_type": "q8_0",
+     "answer": "Silver Heron",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Silver Heron"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-middle",
+     "key_type": "q8_0",
+     "answer": "The Arden observatory keeps its winter records in the Cedar Room.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Cedar Room"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-middle",
+     "key_type": "f16",
+     "answer": "The Arden observatory keeps its winter records in the Cedar Room.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Cedar Room"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-end",
+     "key_type": "f16",
+     "answer": "Mara Lin",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Mara Lin"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "short-end",
+     "key_type": "q8_0",
+     "answer": "Mara Lin leads the museum's catalog project.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Mara Lin"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-start",
+     "key_type": "q8_0",
+     "answer": "The assigned transport vessel for the Vale field station is Amber Finch.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Amber Finch"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-start",
+     "key_type": "f16",
+     "answer": "Amber Finch",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Amber Finch"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-middle",
+     "key_type": "f16",
+     "answer": "Granite Hall",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Granite Hall"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-middle",
+     "key_type": "q8_0",
+     "answer": "Granite Hall",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Granite Hall"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-end",
+     "key_type": "q8_0",
+     "answer": "Niko Hale assembled the harbor history collection.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Niko Hale"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-end",
+     "key_type": "f16",
+     "answer": "Niko Hale assembled the harbor history collection.",
+     "error_type": "verbose_correct",
+     "hits": {
+      "target": [
+       "Niko Hale"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-multifact",
+     "key_type": "f16",
+     "answer": "Iona Reed, Blue Kestrel",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Iona Reed",
+       "Blue Kestrel"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "long-multifact",
+     "key_type": "q8_0",
+     "answer": "Iona Reed, Blue Kestrel",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "Iona Reed",
+       "Blue Kestrel"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    }
+   ]
+  },
+  "direct-distractors": {
+   "results_file": "results/2026-12-20-direct-distractors.json",
+   "cases_file": "direct-distractor-cases.json",
+   "cases_sha256": "3807128b8822a3348b88634bacf24a8c036c8f4fef1774dee1bfcbcb7db84732",
+   "counts": {
+    "f16": {
+     "exact": 12,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 0,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    },
+    "q8_0": {
+     "exact": 12,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 0,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    }
+   },
+   "pairs": 12,
+   "changed_pairs": [],
+   "results": [
+    {
+     "case": "direct-alder",
+     "key_type": "f16",
+     "answer": "3148",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "3148"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-alder",
+     "key_type": "q8_0",
+     "answer": "3148",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "3148"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-birch",
+     "key_type": "q8_0",
+     "answer": "5926",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "5926"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-birch",
+     "key_type": "f16",
+     "answer": "5926",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "5926"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-cedar",
+     "key_type": "f16",
+     "answer": "8431",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "8431"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-cedar",
+     "key_type": "q8_0",
+     "answer": "8431",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "8431"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-dogwood",
+     "key_type": "q8_0",
+     "answer": "7265",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "7265"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-dogwood",
+     "key_type": "f16",
+     "answer": "7265",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "7265"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-elm",
+     "key_type": "f16",
+     "answer": "4583",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "4583"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-elm",
+     "key_type": "q8_0",
+     "answer": "4583",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "4583"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-fir",
+     "key_type": "q8_0",
+     "answer": "6372",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "6372"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-fir",
+     "key_type": "f16",
+     "answer": "6372",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "6372"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-ginkgo",
+     "key_type": "f16",
+     "answer": "9124",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "9124"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-ginkgo",
+     "key_type": "q8_0",
+     "answer": "9124",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "9124"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-hazel",
+     "key_type": "q8_0",
+     "answer": "5681",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "5681"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-hazel",
+     "key_type": "f16",
+     "answer": "5681",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "5681"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-iris",
+     "key_type": "f16",
+     "answer": "2749",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "2749"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-iris",
+     "key_type": "q8_0",
+     "answer": "2749",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "2749"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-juniper",
+     "key_type": "q8_0",
+     "answer": "6813",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "6813"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-juniper",
+     "key_type": "f16",
+     "answer": "6813",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "6813"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-kestrel",
+     "key_type": "f16",
+     "answer": "9357",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "9357"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-kestrel",
+     "key_type": "q8_0",
+     "answer": "9357",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "9357"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-linden",
+     "key_type": "q8_0",
+     "answer": "1476",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1476"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "direct-linden",
+     "key_type": "f16",
+     "answer": "1476",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1476"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    }
+   ]
+  },
+  "linked-facts": {
+   "results_file": "results/2026-12-20-linked-facts.json",
+   "cases_file": "challenging-cases.json",
+   "cases_sha256": "4d9c61af27cea077c52c170a6c7a115654116dd919b8b05b3fce141f6ba3556f",
+   "counts": {
+    "f16": {
+     "exact": 0,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 6,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    },
+    "q8_0": {
+     "exact": 0,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 6,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 0,
+     "empty": 0
+    }
+   },
+   "pairs": 6,
+   "changed_pairs": [],
+   "results": [
+    {
+     "case": "chain-orchid",
+     "key_type": "f16",
+     "answer": "7381",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "7381"
+      ]
+     }
+    },
+    {
+     "case": "chain-orchid",
+     "key_type": "q8_0",
+     "answer": "7381",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "7381"
+      ]
+     }
+    },
+    {
+     "case": "chain-harbor",
+     "key_type": "q8_0",
+     "answer": "4692",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "4692"
+      ]
+     }
+    },
+    {
+     "case": "chain-harbor",
+     "key_type": "f16",
+     "answer": "4692",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "4692"
+      ]
+     }
+    },
+    {
+     "case": "chain-cedar",
+     "key_type": "f16",
+     "answer": "5486",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "5486"
+      ]
+     }
+    },
+    {
+     "case": "chain-cedar",
+     "key_type": "q8_0",
+     "answer": "5486",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "5486"
+      ]
+     }
+    },
+    {
+     "case": "chain-aurora",
+     "key_type": "q8_0",
+     "answer": "9147",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "9147"
+      ]
+     }
+    },
+    {
+     "case": "chain-aurora",
+     "key_type": "f16",
+     "answer": "9147",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "9147"
+      ]
+     }
+    },
+    {
+     "case": "chain-finch",
+     "key_type": "f16",
+     "answer": "3267",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "3267"
+      ]
+     }
+    },
+    {
+     "case": "chain-finch",
+     "key_type": "q8_0",
+     "answer": "3267",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "3267"
+      ]
+     }
+    },
+    {
+     "case": "chain-brook",
+     "key_type": "q8_0",
+     "answer": "8246",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "8246"
+      ]
+     }
+    },
+    {
+     "case": "chain-brook",
+     "key_type": "f16",
+     "answer": "8246",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "8246"
+      ]
+     }
+    }
+   ]
+  },
+  "balanced-linked": {
+   "results_file": "results/2026-12-20-balanced-linked.json",
+   "cases_file": "balanced-linked-cases.json",
+   "cases_sha256": "ff86b1a8ee68068ed67a3af3f266889be8b2f06304a588121d9f4fadbe6f8d41",
+   "counts": {
+    "f16": {
+     "exact": 7,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 6,
+     "intermediate": 2,
+     "transposed_target": 0,
+     "other": 1,
+     "empty": 0
+    },
+    "q8_0": {
+     "exact": 8,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 5,
+     "intermediate": 2,
+     "transposed_target": 0,
+     "other": 1,
+     "empty": 0
+    }
+   },
+   "pairs": 16,
+   "changed_pairs": [
+    {
+     "case": "balanced-glacier",
+     "f16": "distractor",
+     "q8_0": "exact",
+     "f16_answer": "2637",
+     "q8_0_answer": "2367"
+    }
+   ],
+   "results": [
+    {
+     "case": "balanced-orchid",
+     "key_type": "f16",
+     "answer": "R38",
+     "error_type": "intermediate",
+     "hits": {
+      "target": [],
+      "intermediate": [
+       "R38"
+      ],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-orchid",
+     "key_type": "q8_0",
+     "answer": "R38",
+     "error_type": "intermediate",
+     "hits": {
+      "target": [],
+      "intermediate": [
+       "R38"
+      ],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-harbor",
+     "key_type": "q8_0",
+     "answer": "1403",
+     "error_type": "other",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-harbor",
+     "key_type": "f16",
+     "answer": "1403",
+     "error_type": "other",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-aurora",
+     "key_type": "f16",
+     "answer": "9257",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "9257"
+      ]
+     }
+    },
+    {
+     "case": "balanced-aurora",
+     "key_type": "q8_0",
+     "answer": "9257",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "9257"
+      ]
+     }
+    },
+    {
+     "case": "balanced-finch",
+     "key_type": "q8_0",
+     "answer": "4972",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "4972"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-finch",
+     "key_type": "f16",
+     "answer": "4972",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "4972"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-brook",
+     "key_type": "f16",
+     "answer": "1389",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1389"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-brook",
+     "key_type": "q8_0",
+     "answer": "1389",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1389"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-quartz",
+     "key_type": "q8_0",
+     "answer": "R24",
+     "error_type": "intermediate",
+     "hits": {
+      "target": [],
+      "intermediate": [
+       "R24"
+      ],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-quartz",
+     "key_type": "f16",
+     "answer": "R24",
+     "error_type": "intermediate",
+     "hits": {
+      "target": [],
+      "intermediate": [
+       "R24"
+      ],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-saffron",
+     "key_type": "f16",
+     "answer": "8354",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "8354"
+      ]
+     }
+    },
+    {
+     "case": "balanced-saffron",
+     "key_type": "q8_0",
+     "answer": "8354",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "8354"
+      ]
+     }
+    },
+    {
+     "case": "balanced-tundra",
+     "key_type": "q8_0",
+     "answer": "7381",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "7381"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-tundra",
+     "key_type": "f16",
+     "answer": "7381",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "7381"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-willow",
+     "key_type": "f16",
+     "answer": "1327",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1327"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-willow",
+     "key_type": "q8_0",
+     "answer": "1327",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1327"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-marble",
+     "key_type": "q8_0",
+     "answer": "8529",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "8529"
+      ]
+     }
+    },
+    {
+     "case": "balanced-marble",
+     "key_type": "f16",
+     "answer": "8529",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "8529"
+      ]
+     }
+    },
+    {
+     "case": "balanced-comet",
+     "key_type": "f16",
+     "answer": "4563",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "4563"
+      ]
+     }
+    },
+    {
+     "case": "balanced-comet",
+     "key_type": "q8_0",
+     "answer": "4563",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "4563"
+      ]
+     }
+    },
+    {
+     "case": "balanced-lagoon",
+     "key_type": "q8_0",
+     "answer": "1839",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1839"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-lagoon",
+     "key_type": "f16",
+     "answer": "1839",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "1839"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-ember",
+     "key_type": "f16",
+     "answer": "8316",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "8316"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-ember",
+     "key_type": "q8_0",
+     "answer": "8316",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "8316"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-glacier",
+     "key_type": "q8_0",
+     "answer": "2367",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "2367"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-glacier",
+     "key_type": "f16",
+     "answer": "2637",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "2637"
+      ]
+     }
+    },
+    {
+     "case": "balanced-meadow",
+     "key_type": "f16",
+     "answer": "7438",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "7438"
+      ]
+     }
+    },
+    {
+     "case": "balanced-meadow",
+     "key_type": "q8_0",
+     "answer": "7438",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "7438"
+      ]
+     }
+    },
+    {
+     "case": "balanced-summit",
+     "key_type": "q8_0",
+     "answer": "7139",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "7139"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "balanced-summit",
+     "key_type": "f16",
+     "answer": "7139",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "7139"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    }
+   ]
+  },
+  "heldout-linked": {
+   "results_file": "results/2026-12-20-heldout-linked.json",
+   "cases_file": "heldout-linked-cases.json",
+   "cases_sha256": "ffaab71fad38254d4caf0441e92c64d565a71ce6840b7b271c11e1ea32350e07",
+   "counts": {
+    "f16": {
+     "exact": 10,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 5,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 1,
+     "empty": 0
+    },
+    "q8_0": {
+     "exact": 11,
+     "verbose_correct": 0,
+     "partial": 0,
+     "mixed": 0,
+     "distractor": 4,
+     "intermediate": 0,
+     "transposed_target": 0,
+     "other": 1,
+     "empty": 0
+    }
+   },
+   "pairs": 16,
+   "changed_pairs": [
+    {
+     "case": "heldout-iqbal",
+     "f16": "distractor",
+     "q8_0": "exact",
+     "f16_answer": "WC042",
+     "q8_0_answer": "WC024"
+    }
+   ],
+   "results": [
+    {
+     "case": "heldout-varga",
+     "key_type": "f16",
+     "answer": "PZ738",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "PZ738"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-varga",
+     "key_type": "q8_0",
+     "answer": "PZ738",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "PZ738"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-lindqvist",
+     "key_type": "q8_0",
+     "answer": "EY316",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "EY316"
+      ]
+     }
+    },
+    {
+     "case": "heldout-lindqvist",
+     "key_type": "f16",
+     "answer": "EY316",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "EY316"
+      ]
+     }
+    },
+    {
+     "case": "heldout-castellan",
+     "key_type": "f16",
+     "answer": "VP150",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "VP150"
+      ]
+     }
+    },
+    {
+     "case": "heldout-castellan",
+     "key_type": "q8_0",
+     "answer": "VP150",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "VP150"
+      ]
+     }
+    },
+    {
+     "case": "heldout-mbeki",
+     "key_type": "q8_0",
+     "answer": "QM190",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "QM190"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-mbeki",
+     "key_type": "f16",
+     "answer": "QM190",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "QM190"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-renn",
+     "key_type": "f16",
+     "answer": "SQ467",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "SQ467"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-renn",
+     "key_type": "q8_0",
+     "answer": "SQ467",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "SQ467"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-okafor",
+     "key_type": "q8_0",
+     "answer": "MV048",
+     "error_type": "other",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-okafor",
+     "key_type": "f16",
+     "answer": "MV048",
+     "error_type": "other",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-duarte",
+     "key_type": "f16",
+     "answer": "YA625",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "YA625"
+      ]
+     }
+    },
+    {
+     "case": "heldout-duarte",
+     "key_type": "q8_0",
+     "answer": "YA625",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "YA625"
+      ]
+     }
+    },
+    {
+     "case": "heldout-sollner",
+     "key_type": "q8_0",
+     "answer": "SU524",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "SU524"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-sollner",
+     "key_type": "f16",
+     "answer": "SU524",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "SU524"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-arbo",
+     "key_type": "f16",
+     "answer": "AK293",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "AK293"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-arbo",
+     "key_type": "q8_0",
+     "answer": "AK293",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "AK293"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-ferrand",
+     "key_type": "q8_0",
+     "answer": "HX924",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "HX924"
+      ]
+     }
+    },
+    {
+     "case": "heldout-ferrand",
+     "key_type": "f16",
+     "answer": "HX924",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "HX924"
+      ]
+     }
+    },
+    {
+     "case": "heldout-weiss",
+     "key_type": "f16",
+     "answer": "AK572",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "AK572"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-weiss",
+     "key_type": "q8_0",
+     "answer": "AK572",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "AK572"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-moreau",
+     "key_type": "q8_0",
+     "answer": "BF034",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "BF034"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-moreau",
+     "key_type": "f16",
+     "answer": "BF034",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "BF034"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-kuznik",
+     "key_type": "f16",
+     "answer": "ST238",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "ST238"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-kuznik",
+     "key_type": "q8_0",
+     "answer": "ST238",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "ST238"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-iqbal",
+     "key_type": "q8_0",
+     "answer": "WC024",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "WC024"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-iqbal",
+     "key_type": "f16",
+     "answer": "WC042",
+     "error_type": "distractor",
+     "hits": {
+      "target": [],
+      "intermediate": [],
+      "distractor": [
+       "WC042"
+      ]
+     }
+    },
+    {
+     "case": "heldout-halloran",
+     "key_type": "f16",
+     "answer": "SU502",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "SU502"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-halloran",
+     "key_type": "q8_0",
+     "answer": "SU502",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "SU502"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-pirelli",
+     "key_type": "q8_0",
+     "answer": "NA748",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "NA748"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    },
+    {
+     "case": "heldout-pirelli",
+     "key_type": "f16",
+     "answer": "NA748",
+     "error_type": "exact",
+     "hits": {
+      "target": [
+       "NA748"
+      ],
+      "intermediate": [],
+      "distractor": []
+     }
+    }
+   ]
+  }
+ }
+}
