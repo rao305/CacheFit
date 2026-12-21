@@ -9,7 +9,7 @@ Two pieces, neither of which runs a model:
   that file is current.
 * ``token_logprob``, ``sequence_logprob`` and ``margin`` combine teacher-forced token
   log-probabilities into ``logP(target) - max logP(distractor)``, with explicit bounds when
-  top-N truncation hides a token. No collector feeds them yet, and no margin has been measured.
+  top-N truncation hides a token. See margins/README.md for the full-vocabulary collector.
 """
 import argparse
 import hashlib

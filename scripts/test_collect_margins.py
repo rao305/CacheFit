@@ -33,3 +33,24 @@ class Margins(unittest.TestCase):
         self.assertTrue(text.endswith('<|im_start|>assistant\n'))
         for code in collector.CODES:
             self.assertIn(code, text)
+
+    def test_archived_run(self):
+        import hashlib
+        import json
+        root = collector.STOCK / 'margins'
+        raw = json.loads((root / 'raw.json').read_text())
+        self.assertEqual(raw['revision'], collector.REVISION)
+        self.assertEqual(raw['model'], collector.MODEL)
+        self.assertEqual(raw['client'], collector.checksum(root / 'score.cpp'))
+        self.assertEqual(raw['prompt_sha256'], hashlib.sha256(collector.render().encode()).hexdigest())
+        scores = collector.summarize(raw['runs'])
+        expected = json.loads((root / 'scores.json').read_text())
+        for mode, result in scores.items():
+            self.assertAlmostEqual(result['margin'], expected[mode]['margin'], places=10)
+            answers = result['answers']
+            for code, value in answers.items():
+                self.assertAlmostEqual(value['total'], expected[mode]['answers'][code]['total'])
+            # Independent processes see identical first two digits before diverging.
+            for i in (0, 1):
+                self.assertAlmostEqual(answers['3148']['steps'][i]['logp'],
+                                       answers['3184']['steps'][i]['logp'], places=5)
