@@ -10,6 +10,11 @@ from run import MODEL_SHA256, RUNTIME_COMMIT, sha256
 
 
 def count_tokens(output):
+    """Count the tokens in exactly one llama-tokenize --ids list."""
+    return len(parse_token_ids(output))
+
+
+def parse_token_ids(output):
     """Parse exactly one llama-tokenize --ids list, rejecting ambiguous output."""
     lists = []
     for line in output.splitlines():
@@ -23,7 +28,7 @@ def count_tokens(output):
             lists.append(ids)
     if len(lists) != 1:
         raise ValueError('expected exactly one token ID list')
-    return len(lists[0])
+    return lists[0]
 
 
 def main():
