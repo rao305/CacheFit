@@ -3,7 +3,7 @@
   "id": "linked-heldout-dalgor",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dalgor uses registry key R12.",
@@ -44,15 +44,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-lumber",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Lumber uses registry key R33.",
@@ -93,15 +93,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 1504,
-  "raw_t1_distance_tokens": 2139
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-heldout-valcel",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valcel uses registry key R16.",
@@ -142,15 +142,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3648
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3649
  },
  {
   "id": "linked-heldout-valdal",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valdal uses registry key R53.",
@@ -191,15 +191,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 244,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-heldout-marbar",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Marbar uses registry key R79.",
@@ -240,15 +240,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4462,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2142
  },
  {
   "id": "linked-heldout-kirbar",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Kirbar uses registry key R55.",
@@ -289,15 +289,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 3012,
-  "raw_t1_distance_tokens": 3647
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-rosmar",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Rosmar uses registry key R27.",
@@ -338,15 +338,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 244,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-wensel",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Wensel uses registry key R52.",
@@ -387,15 +387,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3963,
-  "raw_t2_distance_tokens": 1504,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-heldout-berdal",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Berdal uses registry key R61.",
@@ -436,15 +436,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3646
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-celquin",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Celquin uses registry key R72.",
@@ -485,15 +485,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-barpel",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Barpel uses registry key R20.",
@@ -534,15 +534,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2140
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2142
  },
  {
   "id": "linked-heldout-markir",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Markir uses registry key R99.",
@@ -583,15 +583,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3649
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 3009,
+  "raw_t1_distance_tokens": 3647
  },
  {
   "id": "linked-heldout-valpel",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valpel uses registry key R67.",
@@ -632,15 +632,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 244,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-heldout-selkir",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Selkir uses registry key R72.",
@@ -681,15 +681,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 1500,
-  "raw_t1_distance_tokens": 2138
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2137
  },
  {
   "id": "linked-heldout-galpel",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Galpel uses registry key R29.",
@@ -730,15 +730,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3650
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 3012,
+  "raw_t1_distance_tokens": 3648
  },
  {
   "id": "linked-heldout-roscel",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Roscel uses registry key R41.",
@@ -779,15 +779,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-celcel",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Celcel uses registry key R64.",
@@ -828,15 +828,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2137
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2139
  },
  {
   "id": "linked-heldout-corkir",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Corkir uses registry key R44.",
@@ -877,15 +877,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3645
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3644
  },
  {
   "id": "linked-heldout-gorfir",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Gorfir uses registry key R53.",
@@ -926,15 +926,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 245,
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 246,
   "raw_t1_distance_tokens": 885
  },
  {
   "id": "linked-heldout-valber",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valber uses registry key R19.",
@@ -975,15 +975,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2142
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2139
  },
  {
   "id": "linked-heldout-galdor",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Galdor uses registry key R98.",
@@ -1024,15 +1024,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3011,
-  "raw_t1_distance_tokens": 3647
+  "raw_prompt_tokens": 4462,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3650
  },
  {
   "id": "linked-heldout-valgal",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valgal uses registry key R78.",
@@ -1073,15 +1073,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 245,
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-heldout-marnor",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Marnor uses registry key R83.",
@@ -1122,15 +1122,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1505,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-heldout-firval",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Firval uses registry key R73.",
@@ -1171,15 +1171,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3647
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-bardal",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Bardal uses registry key R37.",
@@ -1220,7 +1220,7 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3962,
+  "raw_prompt_tokens": 4464,
   "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 883
  },
@@ -1228,7 +1228,7 @@
   "id": "linked-heldout-marmar",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Marmar uses registry key R70.",
@@ -1269,15 +1269,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2139
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 1504,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-heldout-lumros",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Lumros uses registry key R68.",
@@ -1318,15 +1318,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3646
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-barcel",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Barcel uses registry key R41.",
@@ -1367,15 +1367,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3956,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-galfen",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Galfen uses registry key R14.",
@@ -1416,15 +1416,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2143
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 1504,
+  "raw_t1_distance_tokens": 2144
  },
  {
   "id": "linked-heldout-fenmar",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Fenmar uses registry key R42.",
@@ -1465,15 +1465,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3956,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3645
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3009,
+  "raw_t1_distance_tokens": 3648
  },
  {
   "id": "linked-heldout-gorhol",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Gorhol uses registry key R96.",
@@ -1514,15 +1514,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 247,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 244,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-heldout-dalcor",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dalcor uses registry key R46.",
@@ -1563,15 +1563,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2142
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-heldout-wenhol",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Wenhol uses registry key R25.",
@@ -1612,15 +1612,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3649
+  "raw_prompt_tokens": 4462,
+  "raw_t2_distance_tokens": 3012,
+  "raw_t1_distance_tokens": 3647
  },
  {
   "id": "linked-heldout-corpel",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Corpel uses registry key R29.",
@@ -1661,15 +1661,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 247,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-heldout-selcel",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Selcel uses registry key R40.",
@@ -1710,15 +1710,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2137
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2139
  },
  {
   "id": "linked-heldout-wencor",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Wencor uses registry key R21.",
@@ -1759,15 +1759,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3964,
-  "raw_t2_distance_tokens": 3011,
-  "raw_t1_distance_tokens": 3652
+  "raw_prompt_tokens": 4466,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3650
  },
  {
   "id": "linked-heldout-pelnor",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Pelnor uses registry key R20.",
@@ -1808,15 +1808,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 245,
+  "raw_prompt_tokens": 4466,
+  "raw_t2_distance_tokens": 249,
   "raw_t1_distance_tokens": 885
  },
  {
   "id": "linked-heldout-quinros",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Quinros uses registry key R45.",
@@ -1857,15 +1857,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2140
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1505,
+  "raw_t1_distance_tokens": 2142
  },
  {
   "id": "linked-heldout-torwen",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Torwen uses registry key R98.",
@@ -1906,15 +1906,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3649
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3650
  },
  {
   "id": "linked-heldout-tormar",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Tormar uses registry key R12.",
@@ -1955,15 +1955,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 249,
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 885
  },
  {
   "id": "linked-heldout-linfen",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Linfen uses registry key R50.",
@@ -2004,15 +2004,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2138
  },
  {
   "id": "linked-heldout-kirber",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Kirber uses registry key R23.",
@@ -2053,15 +2053,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3648
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3649
  },
  {
   "id": "linked-heldout-kirfir",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Kirfir uses registry key R78.",
@@ -2102,15 +2102,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 245,
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-hollin",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Hollin uses registry key R11.",
@@ -2151,15 +2151,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2139
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-heldout-dorpel",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dorpel uses registry key R37.",
@@ -2200,15 +2200,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3649
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 3009,
+  "raw_t1_distance_tokens": 3647
  },
  {
   "id": "linked-heldout-bergor",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Bergor uses registry key R10.",
@@ -2249,15 +2249,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-zancel",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Zancel uses registry key R98.",
@@ -2298,15 +2298,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2142
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-heldout-wenquin",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Wenquin uses registry key R85.",
@@ -2347,15 +2347,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3648
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3649
  },
  {
   "id": "linked-heldout-marlum",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Marlum uses registry key R14.",
@@ -2396,7 +2396,7 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3962,
+  "raw_prompt_tokens": 4464,
   "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 883
  },
@@ -2404,7 +2404,7 @@
   "id": "linked-heldout-selwen",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Selwen uses registry key R44.",
@@ -2445,15 +2445,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2139
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-heldout-firtor",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Firtor uses registry key R12.",
@@ -2494,15 +2494,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3963,
-  "raw_t2_distance_tokens": 3011,
-  "raw_t1_distance_tokens": 3651
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3649
  },
  {
   "id": "linked-heldout-torros",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Torros uses registry key R60.",
@@ -2543,15 +2543,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-galtor",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Galtor uses registry key R98.",
@@ -2592,15 +2592,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2140
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1505,
+  "raw_t1_distance_tokens": 2142
  },
  {
   "id": "linked-heldout-dalber",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dalber uses registry key R24.",
@@ -2641,15 +2641,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3646
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-dalpel",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dalpel uses registry key R41.",
@@ -2690,7 +2690,7 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3957,
+  "raw_prompt_tokens": 4459,
   "raw_t2_distance_tokens": 244,
   "raw_t1_distance_tokens": 883
  },
@@ -2698,7 +2698,7 @@
   "id": "linked-heldout-marval",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Marval uses registry key R24.",
@@ -2739,15 +2739,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2142
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2137
  },
  {
   "id": "linked-heldout-wenfir",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Wenfir uses registry key R25.",
@@ -2788,15 +2788,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 3012,
-  "raw_t1_distance_tokens": 3647
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-holdor",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Holdor uses registry key R72.",
@@ -2837,15 +2837,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-dalkir",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dalkir uses registry key R79.",
@@ -2886,15 +2886,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3963,
-  "raw_t2_distance_tokens": 1505,
-  "raw_t1_distance_tokens": 2142
+  "raw_prompt_tokens": 4466,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2144
  },
  {
   "id": "linked-heldout-quinwen",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Quinwen uses registry key R98.",
@@ -2935,15 +2935,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3650
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 3011,
+  "raw_t1_distance_tokens": 3651
  },
  {
   "id": "linked-heldout-pelcor",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Pelcor uses registry key R41.",
@@ -2984,15 +2984,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 247,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-dorval",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dorval uses registry key R60.",
@@ -3033,15 +3033,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2137
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2139
  },
  {
   "id": "linked-heldout-lumkir",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Lumkir uses registry key R57.",
@@ -3082,15 +3082,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3648
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3646
  },
  {
   "id": "linked-heldout-pelmar",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Pelmar uses registry key R96.",
@@ -3131,15 +3131,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3956,
-  "raw_t2_distance_tokens": 244,
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-heldout-lumdor",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Lumdor uses registry key R29.",
@@ -3180,15 +3180,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 1504,
-  "raw_t1_distance_tokens": 2144
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2139
  },
  {
   "id": "linked-heldout-pelzan",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Pelzan uses registry key R32.",
@@ -3229,15 +3229,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3646
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-heldout-lummar",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Lummar uses registry key R71.",
@@ -3278,7 +3278,7 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3962,
+  "raw_prompt_tokens": 4464,
   "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 884
  },
@@ -3286,7 +3286,7 @@
   "id": "linked-heldout-valfir",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valfir uses registry key R72.",
@@ -3327,15 +3327,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2143
+  "raw_prompt_tokens": 4462,
+  "raw_t2_distance_tokens": 1501,
+  "raw_t1_distance_tokens": 2140
  },
  {
   "id": "linked-heldout-firzan",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Firzan uses registry key R31.",
@@ -3376,15 +3376,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3645
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3644
  },
  {
   "id": "linked-heldout-norsel",
   "split": "heldout",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Norsel uses registry key R51.",
@@ -3425,15 +3425,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 885
  },
  {
   "id": "linked-heldout-berfen",
   "split": "heldout",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Berfen uses registry key R32.",
@@ -3474,15 +3474,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 1500,
-  "raw_t1_distance_tokens": 2138
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2137
  },
  {
   "id": "linked-heldout-pelros",
   "split": "heldout",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Pelros uses registry key R25.",
@@ -3523,8 +3523,8 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3649
+  "raw_prompt_tokens": 4462,
+  "raw_t2_distance_tokens": 3012,
+  "raw_t1_distance_tokens": 3647
  }
 ]

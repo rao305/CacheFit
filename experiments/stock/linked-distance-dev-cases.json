@@ -3,7 +3,7 @@
   "id": "linked-dev-selfir",
   "split": "dev",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Selfir uses registry key R39.",
@@ -44,15 +44,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 245,
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-dev-valgor",
   "split": "dev",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Valgor uses registry key R56.",
@@ -93,15 +93,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4462,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2142
  },
  {
   "id": "linked-dev-lumpel",
   "split": "dev",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Lumpel uses registry key R84.",
@@ -142,15 +142,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3956,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3645
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3009,
+  "raw_t1_distance_tokens": 3648
  },
  {
   "id": "linked-dev-quingal",
   "split": "dev",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Quingal uses registry key R48.",
@@ -191,15 +191,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 245,
   "raw_t1_distance_tokens": 885
  },
  {
   "id": "linked-dev-dordor",
   "split": "dev",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dordor uses registry key R63.",
@@ -240,15 +240,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 1503,
-  "raw_t1_distance_tokens": 2143
+  "raw_prompt_tokens": 4461,
+  "raw_t2_distance_tokens": 1501,
+  "raw_t1_distance_tokens": 2140
  },
  {
   "id": "linked-dev-celkir",
   "split": "dev",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Celkir uses registry key R77.",
@@ -289,15 +289,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 3009,
-  "raw_t1_distance_tokens": 3648
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3646
  },
  {
   "id": "linked-dev-bardor",
   "split": "dev",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Bardor uses registry key R47.",
@@ -338,15 +338,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 248,
+  "raw_prompt_tokens": 4460,
+  "raw_t2_distance_tokens": 244,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-dev-bercor",
   "split": "dev",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Bercor uses registry key R69.",
@@ -387,15 +387,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1505,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-dev-holtor",
   "split": "dev",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Holtor uses registry key R74.",
@@ -436,15 +436,15 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 3010,
-  "raw_t1_distance_tokens": 3645
+  "raw_prompt_tokens": 4459,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3644
  },
  {
   "id": "linked-dev-dalgal",
   "split": "dev",
   "bin": "near",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Dalgal uses registry key R76.",
@@ -485,15 +485,15 @@
    48,
    12
   ],
-  "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 245,
+  "raw_prompt_tokens": 4464,
+  "raw_t2_distance_tokens": 248,
   "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-dev-fircor",
   "split": "dev",
   "bin": "mid",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Fircor uses registry key R97.",
@@ -534,15 +534,15 @@
    123,
    87
   ],
-  "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1505,
-  "raw_t1_distance_tokens": 2141
+  "raw_prompt_tokens": 4465,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-dev-barfen",
   "split": "dev",
   "bin": "far",
-  "sentences": 230,
+  "sentences": 260,
   "facts": [
    [
     "Project Barfen uses registry key R18.",
@@ -583,8 +583,8 @@
    213,
    177
   ],
-  "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3008,
-  "raw_t1_distance_tokens": 3644
+  "raw_prompt_tokens": 4463,
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3649
  }
 ]

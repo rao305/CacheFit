@@ -1,7 +1,7 @@
 {
  "generator": "make_linked_distance_cases.py",
  "gap": 12,
- "sentences": 230,
+ "sentences": 260,
  "bins": [
   {
    "name": "near",
@@ -41,6 +41,6 @@
  "tokenizer_version": "version: 1.1.1 (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
  "tokenizer_sha256": "3411acd8bc3a42ed09b561332fedf41506ac9e5f9278961d039599e0773a6d94",
  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
- "dev_cases_sha256": "ed2547f8a34d9d58661b85efe80f63f4dcec89839839698c3c9e2703e3c8f2de",
- "heldout_cases_sha256": "13128ba04e3cd515e4affbf75194305b73b7187c254fcd494aaf8277082e8b63"
+ "dev_cases_sha256": "38d0af495e96465b2e67443b6d4be2c55fd9efbbe22473b9db545f19655f704d",
+ "heldout_cases_sha256": "237482ec4794e67b192e4448252629bae68ba60eafc997820540b899755f18a6"
 }

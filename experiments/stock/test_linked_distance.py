@@ -86,6 +86,7 @@ class CommittedCaseTests(unittest.TestCase):
         bases = mld.all_base_cases(mld.existing_project_names())
         rules = {n: (r, l) for n, r, l in mld.BINS}
         self.assertEqual(provenance["gap"], mld.GAP)
+        self.assertEqual(provenance["sentences"], mld.SENTENCES)
         self.assertEqual(provenance["block_order"], list(mld.BLOCK_ORDER))
         self.assertEqual(provenance["splits"], mld.SPLITS)
         for split in mld.SPLITS:

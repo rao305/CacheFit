@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 GAP = 12            # filler sentences between neighbouring block items (calibration knob)
 # Calibration round 2: round 1 used T1 A1 B1 T2 A2 B2 and FP16 scored 12/12 on development cases.
 BLOCK_ORDER = ("A1", "T1", "B1", "A2", "T2", "B2")
-SENTENCES = 230     # filler sentences per document
+SENTENCES = 260     # round 3: more filler while retaining the fixed block and bin rules
 # Bin rules on the raw distance from the start of T2: "near" places the last block item directly before the
 # question (tail 0); the others pick the smallest tail whose distance reaches the limit.
 BINS = [("near", "zero", 0), ("mid", "min", 1500), ("far", "min", 3000)]
