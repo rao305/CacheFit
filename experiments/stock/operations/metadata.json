@@ -1,0 +1,41 @@
+{
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "llama_version": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+  "llama_binary_sha256": "720785abd5454a85c7e697948497c8c71cc262694970a59d2e8c9d5db64b39e2",
+  "runner_sha256": "4cdb8f7972149e236dae234c9f173f9a655763286cbf0eb8d26c8d72ae1b82eb",
+  "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "model_filename": "qwen.gguf",
+  "cases_sha256": "a1a28889a2b8a2f109518332cb102104ba8d13b59400945509db2fdb395900f6",
+  "hardware": "Apple M5 Pro",
+  "memory_bytes": 51539607552,
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+  "context": 8192,
+  "threads": 4,
+  "batch": 128,
+  "microbatch": 128,
+  "note": "Exploratory synthetic cases; one run per configuration and case.",
+  "started_utc": "2026-12-21T04:02:10Z",
+  "status": "complete",
+  "runtime_probe": {
+    "f16": {
+      "kv_mib": 224.0,
+      "key_mib": 112.0,
+      "value_mib": 112.0,
+      "device": "CPU",
+      "gpu_layers": 0
+    },
+    "q8_0": {
+      "kv_mib": 171.5,
+      "key_mib": 59.5,
+      "value_mib": 112.0,
+      "device": "CPU",
+      "gpu_layers": 0
+    }
+  },
+  "swap_used_mib_at_start": 0.0,
+  "swapouts_at_start": 0,
+  "tokenizer_version": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+  "tokenizer_sha256": "51cb88782924dd0ffa65b56613ff28ccd472ce81a4218e20d95789ed9c5558cc",
+  "swapouts_at_finish": 0,
+  "finished_utc": "2026-12-21T04:02:27Z"
+}

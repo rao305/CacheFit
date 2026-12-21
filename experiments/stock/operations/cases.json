@@ -1,0 +1,78 @@
+[
+  {
+    "id": "freight",
+    "position": 0.2,
+    "sentences": 5,
+    "filler": [
+      "Dispatch handover, Thursday afternoon. Friday's grocery truck is now due before the regular parcel delivery, so leave the east approach clear until the driver checks in.",
+      "Keep the insulated curtains closed between loads. A replacement strip for the torn corner is in the tool crib beside the scanner chargers.",
+      "Dry goods will continue through Willow until the broken scale in the main receiving hall has been calibrated and signed off.",
+      "The printed carrier sheet still directs every grocery vehicle to Cedar. Gate staff should annotate the driver's copy by hand because the overnight print queue has already closed.",
+      "Record the trailer temperature before breaking the seal and photograph any crushed cartons while they are still on the truck."
+    ],
+    "facts": [
+      [
+        "The refrigeration contractor released Birch for chilled deliveries starting Friday morning, superseding the temporary assignment to Cedar.",
+        "Birch"
+      ]
+    ],
+    "question": "Which dock should receive the chilled pallets on Friday? Give the dock name only."
+  },
+  {
+    "id": "gallery",
+    "position": 0.8,
+    "sentences": 5,
+    "filler": [
+      "The registrar will leave a signed list of approved specialists in the locked drawer under the radio. Confirm a photo identity document before issuing restricted credentials.",
+      "After the exhibition opens, standard blue credentials will cover all conservation areas again. Return unused temporary badges to security in a sealed envelope.",
+      "Installation week access notes for front desk volunteers. The public tour now ends at the staircase because the west corridor is being used for unpacking large frames.",
+      "Blue passes admit visiting conservators to the painting studio and the photography bay. Please collect these at the end of each shift.",
+      "A contractor wearing a green badge may enter the print room with an escort to check the humidity recorder but cannot handle works on paper."
+    ],
+    "facts": [
+      [
+        "During installation, visiting conservators must wear an amber pass inside the print room even when accompanied by a curator.",
+        "amber"
+      ]
+    ],
+    "question": "What color pass does a visiting conservator need for the print room during installation? Answer with one color."
+  },
+  {
+    "id": "ferry",
+    "position": 0.8,
+    "sentences": 5,
+    "filler": [
+      "The final departure from the island at 19:10 on Saturday will use the passenger launch, which has no rack and cannot take cycles.",
+      "Sunday's late crossing at 19:25 will operate with the regular vessel and can accommodate loaded touring bikes without advance reservations.",
+      "Weekend service bulletin for the island ticket office. Saturday's road race will bring additional foot passengers to the pier shortly after the awards ceremony.",
+      "The mainland departure at 18:50 will carry bicycles in the stern rack, with space allocated in order of arrival at the terminal.",
+      "Tickets from the canceled afternoon sailing remain valid on any return crossing with room. Ask groups to separate luggage from sports equipment before boarding."
+    ],
+    "facts": [
+      [
+        "Cyclists returning from the island on Saturday must catch the vehicle ferry at 18:35 or an earlier boat.",
+        "18:35"
+      ]
+    ],
+    "question": "When does the last Saturday ferry accepting bicycles leave the island? Give only HH:MM."
+  },
+  {
+    "id": "bakery",
+    "position": 0.2,
+    "sentences": 5,
+    "filler": [
+      "For seeded wheat, keep the half batch at 220 grams of salt and soak the sunflower kernels overnight in the covered tub.",
+      "Label both tubs with mixing time and initials. Move the smaller one away from the oven door if the surface begins to dry during the first rest.",
+      "The afternoon team has asked for a sample loaf from each mix to compare crumb structure after cooling. Leave these on the wire rack beside the slicer.",
+      "Production correction for the morning team. The rye dough sheet posted above the mixer was printed before the change in flour supplier and should be replaced after service.",
+      "The full rye batch for tomorrow's wholesale order still needs a separate trial. Do not double the revised quantities until the head baker has checked the dough."
+    ],
+    "facts": [
+      [
+        "For today's half batch of rye use 240 grams of salt, replacing the old amount of 260 grams on the sheet.",
+        "240"
+      ]
+    ],
+    "question": "How many grams of salt go into a half batch of rye bread today? Give the number only."
+  }
+]
