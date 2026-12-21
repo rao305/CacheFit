@@ -16,9 +16,9 @@ CacheFit set out to test whether a mixed-precision key cache with recent keys in
 | OS | macOS 26.7.3 (build 25G342) |
 | Compiler and build | Apple clang 21.0.0 (clang-2100.1.1.101), CMake 4.5.2, Release |
 | Python | 3.14.8 |
-| Swap | 0 at every recorded check; runs stop automatically if swap appears |
+| Swap | 0 at every recorded check in the stock screens; the stock runner monitors swap and memory pressure during inference |
 
-The environment captured by the reproduce run is in [`results/2026-12-20-reproduce/environment.txt`](results/2026-12-20-reproduce/environment.txt). That run used commit `839e181` plus the then-uncommitted `scripts/reproduce.sh`; this is the "dirty: 1 files" entry. The script is committed unchanged with this report.
+The environment captured by the reproduce run is in [`results/2026-12-20-reproduce/environment.txt`](results/2026-12-20-reproduce/environment.txt). That run used commit `839e181` plus the then-uncommitted `scripts/reproduce.sh`; this is the "dirty: 1 files" entry. The script was committed with the report and its comments were subsequently clarified; its commands are unchanged.
 
 ## Stock baseline (exact)
 
@@ -106,7 +106,7 @@ scripts/reproduce.sh /tmp/cachefit-repro
 scripts/reproduce.sh /tmp/cachefit-repro --model /path/to/qwen2.5-1.5b-instruct-q4_k_m.gguf --cli "$(command -v llama-cli)"
 ```
 
-The script refuses an existing output directory, records the environment, and writes CSVs and logs. The stock runner checks the model checksum and runtime commit, alternates cache order, and stops if swap appears or a run exceeds ten minutes. Individual screens can be rerun with `python3 experiments/stock/run.py --cases ...`; see [`experiments/stock/README.md`](../experiments/stock/README.md).
+The script refuses an existing output directory, records the environment, and writes CSVs and logs. Its standalone measurements do not automatically monitor swap or memory pressure: monitor the machine and stop the run if swapping begins or memory pressure is sustained. The stock runner checks the model checksum and runtime commit, alternates cache order, and monitors swap and memory pressure during inference; it also stops a case after ten minutes. Individual screens can be rerun with `python3 experiments/stock/run.py --cases ...`; see [`experiments/stock/README.md`](../experiments/stock/README.md).
 
 ## Status
 

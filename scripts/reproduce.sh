@@ -4,8 +4,10 @@
 #   scripts/reproduce.sh OUTPUT_DIR                 # standalone: build, tests, error report, kernel benchmark
 #   scripts/reproduce.sh OUTPUT_DIR --model FILE    # also rerun the stock llama.cpp held-out and balanced screens
 #
-# OUTPUT_DIR must not exist. Close other heavy applications first; the stock screens
-# take about 40 minutes each and stop automatically if swap appears.
+# OUTPUT_DIR must not exist. Close other heavy applications first. Monitor the
+# standalone measurements and stop them if swapping or sustained memory pressure
+# occurs; they do not have an automatic guard. Stock screens take about 40 minutes
+# each and monitor swap and memory pressure during inference.
 set -euo pipefail
 
 usage() { echo "usage: $0 OUTPUT_DIR [--model FILE] [--cli PATH]" >&2; exit 2; }
