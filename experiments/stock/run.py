@@ -159,6 +159,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path, help="new output directory")
     parser.add_argument("--cli", default="llama-cli")
     parser.add_argument("--cases", type=Path, default=HERE / "cases.json")
+    parser.add_argument("--tokenizer", help="optional matching llama-tokenize; captures and counts rendered prompts")
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("this experiment currently requires macOS")
@@ -173,6 +174,14 @@ def main():
     version = subprocess.check_output([cli_path, "--version"], text=True, stderr=subprocess.STDOUT).strip()
     if f"commit {RUNTIME_COMMIT}" not in version:
         parser.error(f"llama-cli must report commit {RUNTIME_COMMIT}")
+    tokenizer = None
+    if args.tokenizer:
+        tokenizer = shutil.which(args.tokenizer)
+        if not tokenizer:
+            parser.error("llama-tokenize not found")
+        token_version = subprocess.check_output([tokenizer, "--version"], text=True, stderr=subprocess.STDOUT).strip()
+        if f"commit {RUNTIME_COMMIT}" not in token_version:
+            parser.error(f"llama-tokenize must report commit {RUNTIME_COMMIT}")
     cases = json.loads(args.cases.read_text())
     # Probe before creating the output directory so a failed probe leaves nothing behind.
     runtime_probe = {mode: inspect_runtime(cli_path, args.model, mode) for mode in ("f16", "q8_0")}
@@ -197,10 +206,13 @@ def main():
         "swap_used_mib_at_start": swap_used_mib(),
         "swapouts_at_start": baseline_swapouts,
     }
+    if tokenizer:
+        metadata["tokenizer_version"] = token_version
+        metadata["tokenizer_sha256"] = sha256(tokenizer)
     write_metadata = lambda: (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     write_metadata()
     try:
-        records = run_cases(args, cli_path, cases, baseline_swapouts)
+        records = run_cases(args, cli_path, cases, baseline_swapouts, tokenizer)
     except BaseException as error:
         metadata["status"] = "aborted"
         metadata["abort_reason"] = f"{type(error).__name__}: {error}"
@@ -214,7 +226,21 @@ def main():
     print(f"Wrote {len(records)} results to {args.output}")
 
 
-def run_cases(args, cli_path, cases, baseline_swapouts):
+def count_logged_prompt(log_dir, tokenizer, model):
+    from count_logged_prompts import count_tokens
+
+    logs = list(log_dir.glob("*.txt"))
+    if len(logs) != 1:
+        raise ValueError("expected exactly one rendered prompt log per case and cache mode")
+    with logs[0].open("rb") as prompt:
+        result = subprocess.run([tokenizer, "-m", str(model), "--offline", "--stdin", "--ids"],
+                                stdin=prompt, capture_output=True, text=True, check=True, timeout=120)
+    return {"prompt_tokens": count_tokens(result.stdout),
+            "rendered_prompt_sha256": sha256(logs[0]),
+            "rendered_prompt_log": str(logs[0].relative_to(log_dir.parent.parent))}
+
+
+def run_cases(args, cli_path, cases, baseline_swapouts, tokenizer=None):
     records = []
     for index, case in enumerate(cases):
         prompt_path = args.output / (case["id"] + ".txt")
@@ -229,6 +255,9 @@ def run_cases(args, cli_path, cases, baseline_swapouts):
                        "-ctk", mode, "-ctv", "f16", "-fa", "off", "--no-context-shift",
                        "--temp", "0", "-s", "42", "-n", "32", "--perf", "-st", "--simple-io",
                        "--no-display-prompt", "-f", str(prompt_path)]
+            log_dir = args.output / "prompt-logs" / f"{case['id']}-{mode}"
+            if tokenizer:
+                command += ["--log-prompts-dir", str(log_dir)]
             print(f"Running {case['id']} / {mode}", flush=True)
             stdout_path = args.output / f"{case['id']}-{mode}.stdout"
             stderr_path = args.output / f"{case['id']}-{mode}.stderr"
@@ -254,12 +283,15 @@ def run_cases(args, cli_path, cases, baseline_swapouts):
             if not rss:
                 raise ValueError("Cannot find peak resident memory")
             expected = case.get("answers", [fact[1] for fact in case["facts"]])
-            records.append({"case": case["id"], "key_type": mode, "answer": answer,
+            record = {"case": case["id"], "key_type": mode, "answer": answer,
                             "expected": expected, "correct": matches(answer, expected),
                             "contains_expected": contains_expected(answer, expected),
                             "prefill_tokens_per_second": prefill_tps,
                             "decode_tokens_per_second": decode_tps, "peak_rss_bytes": int(rss.group(1)),
-                            "command": command})
+                            "command": command}
+            if tokenizer:
+                record.update(count_logged_prompt(log_dir, tokenizer, args.model))
+            records.append(record)
             (args.output / "results.json").write_text(json.dumps(records, indent=2) + "\n")
     return records
 

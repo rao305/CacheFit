@@ -1,0 +1,69 @@
+{
+  "purpose": "One synthetic case validates the per-case prompt counting path; no timing or quality claim.",
+  "case": {
+    "id": "token-count-smoke",
+    "sentences": 5,
+    "position": 0.5,
+    "facts": [
+      [
+        "The observatory room is Cedar.",
+        "Cedar"
+      ]
+    ],
+    "question": "What is the room?"
+  },
+  "metadata": {
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "llama_version": "version: 1.1.1 (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+    "llama_binary_sha256": "454f7ad2ba72283577d537eebf1fbb5b97970891f0df0fd66e67d8d9617b05bb",
+    "runner_sha256": "8f49f41c7e5fda1b19bb733cb8b6c2b46d96a98fa076e70ff9543e35e6ed6d30",
+    "tokenizer_version": "version: 1.1.1 (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+    "tokenizer_sha256": "3411acd8bc3a42ed09b561332fedf41506ac9e5f9278961d039599e0773a6d94",
+    "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "hardware": "Apple M5 Pro",
+    "memory_bytes": 51539607552,
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+    "context": 8192,
+    "threads": 4,
+    "batch": 128,
+    "microbatch": 128,
+    "runtime_probe": {
+      "f16": {
+        "kv_mib": 224.0,
+        "key_mib": 112.0,
+        "value_mib": 112.0,
+        "device": "CPU",
+        "gpu_layers": 0
+      },
+      "q8_0": {
+        "kv_mib": 171.5,
+        "key_mib": 59.5,
+        "value_mib": 112.0,
+        "device": "CPU",
+        "gpu_layers": 0
+      }
+    },
+    "swap_used_mib_at_start": 0.0,
+    "swapouts_at_start": 0,
+    "swapouts_at_finish": 0,
+    "status": "complete",
+    "started_utc": "2026-12-21T03:39:23Z",
+    "finished_utc": "2026-12-21T03:39:28Z"
+  },
+  "results": [
+    {
+      "case": "token-count-smoke",
+      "key_type": "f16",
+      "prompt_tokens": 144,
+      "rendered_prompt_sha256": "9d2e34a4768835bedbe75cfc7f41adb306b1e23108cd61dda1175d928a0e8559"
+    },
+    {
+      "case": "token-count-smoke",
+      "key_type": "q8_0",
+      "prompt_tokens": 144,
+      "rendered_prompt_sha256": "9d2e34a4768835bedbe75cfc7f41adb306b1e23108cd61dda1175d928a0e8559"
+    }
+  ],
+  "monitoring": "Outer guard and runner reported no swapout or sustained memory pressure.",
+  "limitations": "One case on one Mac; archived experiments did not capture rendered prompts."
+}
