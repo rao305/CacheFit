@@ -148,11 +148,11 @@ def swap_used_mib():
 def swapouts():
     # A cumulative counter: an increase means pages were swapped out during the run.
     # Allocated swap alone can persist long after unrelated earlier pressure.
-    return parse_swapouts(subprocess.check_output(["vm_stat"], text=True))
+    return parse_swapouts(subprocess.check_output(["vm_stat"], text=True, timeout=5))
 
 
 def free_memory_percent():
-    output = subprocess.check_output(["memory_pressure"], text=True)
+    output = subprocess.check_output(["memory_pressure"], text=True, timeout=5)
     match = re.search(r"System-wide memory free percentage:\s*(\d+)%", output)
     if not match:
         raise RuntimeError("Cannot determine memory pressure")
@@ -167,37 +167,176 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def inspect_runtime(cli, model, mode):
+STOP_GRACE_SECONDS = 2.0  # llama-cli treats TERM as a soft interrupt it ignores during prefill
+STOP_SETTLE_SECONDS = 5.0
+
+
+def group_empty(proc):
+    """True once no process remains in the group led by our start_new_session child.
+
+    Reaping the leader first keeps its zombie from holding the group open. While any
+    member survives, the kernel does not reuse the group ID, so signals sent while this
+    returns False cannot reach an unrelated process.
+    """
+    if proc.pid <= 1:
+        raise ValueError(f"refusing to signal process group {proc.pid}")
+    proc.poll()
+    try:
+        os.killpg(proc.pid, 0)
+    except ProcessLookupError:
+        return True
+    return False
+
+
+def wait_group_empty(proc, seconds):
+    deadline = time.monotonic() + seconds
+    while not group_empty(proc):
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.05)
+    return True
+
+
+def stop_group(proc):
+    """TERM, then KILL, our child's whole process group; True only if confirmed empty.
+
+    /usr/bin/time leads the group and dies on TERM without forwarding it, so waiting on
+    the leader alone would miss a llama-cli that is still prefilling.
+    """
+    for sig, seconds in ((signal.SIGTERM, STOP_GRACE_SECONDS), (signal.SIGKILL, STOP_SETTLE_SECONDS)):
+        if group_empty(proc):
+            return True
+        try:
+            os.killpg(proc.pid, sig)
+        except ProcessLookupError:
+            return True
+        if wait_group_empty(proc, seconds):
+            return True
+    return False
+
+
+def running_pids(names):
+    """PIDs of processes whose name exactly matches one of the runtime binaries."""
+    found = {}
+    for name in names:
+        result = subprocess.run(["pgrep", "-x", name], capture_output=True, text=True, timeout=5)
+        if result.returncode not in (0, 1):
+            raise RuntimeError(f"pgrep failed for {name}: {result.returncode}")
+        pids = sorted(int(pid) for pid in result.stdout.split())
+        if pids:
+            found[name] = pids
+    return found
+
+
+class ScreenGuard:
+    """One cumulative counter and pressure sampling clock for a whole screen."""
+
+    def __init__(self, watched=()):
+        self.watched = list(watched)
+        self.baseline = swapouts()
+        self.low_samples = 0
+        self.next_sample = 0
+        self.unconfirmed_groups = []
+
+    def check(self):
+        if time.monotonic() >= self.next_sample:
+            self.low_samples = self.low_samples + 1 if free_memory_percent() < 10 else 0
+            self.next_sample = time.monotonic() + 2
+            if self.low_samples >= 3:
+                raise RuntimeError("sustained memory pressure")
+        current = swapouts()
+        if current != self.baseline:
+            raise RuntimeError(f"swapout counter changed from {self.baseline} to {current}")
+        return current
+
+    def require_no_leftovers(self):
+        # Never signals these: they are not ours, so the screen refuses to measure instead.
+        leftovers = running_pids(self.watched)
+        if leftovers:
+            raise RuntimeError(f"runtime processes already running: {leftovers}")
+
+    def _cleanup(self, proc):
+        try:
+            emptied = stop_group(proc)
+        except Exception:
+            emptied = False
+        finally:
+            for pipe in (proc.stdout, proc.stderr):
+                if pipe is not None:
+                    pipe.close()
+        if not emptied:
+            self.unconfirmed_groups.append(proc.pid)
+        return emptied
+
+    def run(self, command, timeout, *, stdin=None, stdout=subprocess.PIPE, stderr=subprocess.PIPE):
+        self.check()
+        self.require_no_leftovers()
+        deadline = time.monotonic() + timeout
+        proc = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=stderr,
+                                text=True, start_new_session=True)
+        try:
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError(f"{command[0]} exceeded {timeout} seconds")
+                try:
+                    output, _ = proc.communicate(timeout=min(2, remaining))
+                    break
+                except subprocess.TimeoutExpired:
+                    self.check()
+            lingering = not group_empty(proc)
+        except BaseException:
+            self._cleanup(proc)
+            raise
+        if not self._cleanup(proc):
+            raise RuntimeError(f"process group {proc.pid} not confirmed empty after cleanup")
+        if lingering:
+            raise RuntimeError(f"{command[0]} exited but left processes in its group")
+        self.check()
+        if proc.returncode:
+            raise RuntimeError(f"{command[0]} failed: {proc.returncode}")
+        return output
+
+
+def inspect_runtime(cli, model, mode, guard):
     """Verify CPU placement and reserved KV bytes using a short verbose probe."""
     command = [cli, "-m", str(model), "--offline", "--device", "none", "-ngl", "0",
                "--no-op-offload", "-fit", "off", "-c", str(CONTEXT), "-b", "128", "-ub", "128",
                "-t", "4", "-tb", "4", "-ctk", mode, "-ctv", "f16", "-fa", "off",
                "--no-context-shift", "--temp", "0", "-n", "1", "-st", "--simple-io", "-v", "-p", "Hi"]
-    output = subprocess.check_output(command, stderr=subprocess.STDOUT, text=True, timeout=120)
+    output = guard.run(command, 120, stderr=subprocess.STDOUT)
     return parse_probe(output, mode)
 
 
 def parse_probe(output, mode):
+    """Check all placement evidence for the pinned Qwen model and 8192 cells."""
     offloads = re.findall(r"offloaded (\d+)/(\d+) layers to GPU", output)
-    layer_count = re.search(r"\bn_layer\s*=\s*(\d+)", output)
+    counts = re.findall(r"\bn_layer\s*=\s*(\d+)", output)
     assignments = re.findall(r"layer\s+(\d+) assigned to device ([^\s,]+)", output)
-    cpu_assignments = (layer_count is not None and int(layer_count.group(1)) > 0 and
-                       len(assignments) == int(layer_count.group(1)) + 1 and
-                       {int(index) for index, device in assignments if device == "CPU"} ==
-                       set(range(int(layer_count.group(1)) + 1)) and
-                       all(device == "CPU" for _, device in assignments))
-    if (any(int(count) != 0 for count, _ in offloads) or
-            any(device != "CPU" for _, device in assignments) or not (offloads or cpu_assignments)):
+    if (not (offloads or assignments) or len(offloads) != output.count("offloaded ") or
+            any(pair != ("0", "29") for pair in offloads) or
+            re.search(r"offloading (?:output layer|[1-9]\d* repeating layers) to GPU", output) or
+            any(count != "28" for count in counts) or
+            len(assignments) != output.count("assigned to device") or
+            (assignments and (not counts or len(assignments) != 29 or
+                              {int(i) for i, device in assignments if device == "CPU"} != set(range(29))))):
         raise ValueError("Could not verify zero model layers offloaded")
-    if not re.search(r"flash_attn\s*= disabled", output):
+    if re.findall(r"\bflash_attn\s*=\s*(\S+)", output) != ["disabled"]:
         raise ValueError("Could not verify Flash Attention is disabled")
-    pattern = r"CPU KV buffer size =\s*([0-9.]+) MiB"
-    allocation = re.search(pattern, output)
-    types = re.search(r"K \(([^)]+)\):\s*([0-9.]+) MiB, V \(([^)]+)\):\s*([0-9.]+) MiB", output)
-    if not allocation or not types or types.group(1) != mode or types.group(3) != "f16":
-        raise ValueError("Could not verify CPU KV allocation and cache types")
-    return {"kv_mib": float(allocation.group(1)), "key_mib": float(types.group(2)),
-            "value_mib": float(types.group(4)), "device": "CPU", "gpu_layers": 0}
+
+    buffers = re.findall(r"(\S+) KV buffer size =\s*([0-9.]+) MiB", output)
+    types = re.findall(r"K \(([^)]+)\):\s*([0-9.]+) MiB, V \(([^)]+)\):\s*([0-9.]+) MiB", output)
+    if (len(buffers) != 1 or output.count("KV buffer size") != 1 or
+            len(types) != 1 or output.count("K (") != 1 or output.count("V (") != 1):
+        raise ValueError("Missing or ambiguous KV evidence")
+    device, size = buffers[0]
+    key_type, key, value_type, value = types[0]
+    expected_key = {"f16": 112.0, "q8_0": 59.5}.get(mode)
+    if (device != "CPU" or key_type != mode or value_type != "f16" or
+            float(key) != expected_key or float(value) != 112 or float(size) != float(key) + float(value)):
+        raise ValueError("Unexpected CPU KV allocation or cache types")
+    return {"kv_mib": float(size), "key_mib": float(key), "value_mib": float(value),
+            "device": "CPU", "gpu_layers": 0}
 
 
 def main():
@@ -230,9 +369,7 @@ def main():
         if f"commit {RUNTIME_COMMIT}" not in token_version:
             parser.error(f"llama-tokenize must report commit {RUNTIME_COMMIT}")
     cases = json.loads(args.cases.read_text())
-    # Probe before creating the output directory so a failed probe leaves nothing behind.
-    runtime_probe = {mode: inspect_runtime(cli_path, args.model, mode) for mode in ("f16", "q8_0")}
-    baseline_swapouts = swapouts()
+    guard = ScreenGuard([Path(cli_path).name] + ([Path(tokenizer).name] if tokenizer else []))
     args.output.mkdir(parents=True, exist_ok=False)
     metadata = {
         "model_sha256": model_hash,
@@ -249,9 +386,9 @@ def main():
         "note": "Exploratory synthetic cases; one run per configuration and case.",
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "status": "running",
-        "runtime_probe": runtime_probe,
+        "runtime_probe": {},
         "swap_used_mib_at_start": swap_used_mib(),
-        "swapouts_at_start": baseline_swapouts,
+        "swapouts_at_start": guard.baseline,
     }
     if tokenizer:
         metadata["tokenizer_version"] = token_version
@@ -259,43 +396,52 @@ def main():
     write_metadata = lambda: (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     write_metadata()
     try:
-        records = run_cases(args, cli_path, cases, baseline_swapouts, tokenizer)
+        for mode in ("f16", "q8_0"):
+            metadata["runtime_probe"][mode] = inspect_runtime(cli_path, args.model, mode, guard)
+        write_metadata()
+        records = run_cases(args, cli_path, cases, guard, tokenizer)
+        metadata["swapouts_at_finish"] = guard.check()
+        guard.require_no_leftovers()
+        metadata["runtime_processes_at_finish"] = {}
     except BaseException as error:
         metadata["status"] = "aborted"
         metadata["abort_reason"] = f"{type(error).__name__}: {error}"
+        try:
+            metadata["runtime_processes_at_finish"] = running_pids(guard.watched)
+        except Exception as lookup:
+            metadata["runtime_processes_at_finish"] = f"unknown: {lookup}"
+        metadata["unconfirmed_process_groups"] = guard.unconfirmed_groups
         metadata["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         write_metadata()
         raise
     metadata["status"] = "complete"
-    metadata["swapouts_at_finish"] = swapouts()
+    metadata["unconfirmed_process_groups"] = guard.unconfirmed_groups
     metadata["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     write_metadata()
     print(f"Wrote {len(records)} results to {args.output}")
 
 
-def count_logged_prompt(log_dir, tokenizer, model):
+def count_logged_prompt(log_dir, tokenizer, model, guard):
     from count_logged_prompts import count_tokens
 
     logs = list(log_dir.glob("*.txt"))
     if len(logs) != 1:
         raise ValueError("expected exactly one rendered prompt log per case and cache mode")
     with logs[0].open("rb") as prompt:
-        result = subprocess.run([tokenizer, "-m", str(model), "--offline", "--stdin", "--ids"],
-                                stdin=prompt, capture_output=True, text=True, check=True, timeout=120)
-    return {"prompt_tokens": count_tokens(result.stdout),
+        command = [tokenizer, "-m", str(model), "--offline", "--stdin", "--ids"]
+        output = guard.run(command, 120, stdin=prompt)
+    return {"prompt_tokens": count_tokens(output),
             "rendered_prompt_sha256": sha256(logs[0]),
             "rendered_prompt_log": str(logs[0].relative_to(log_dir.parent.parent))}
 
 
-def run_cases(args, cli_path, cases, baseline_swapouts, tokenizer=None):
+def run_cases(args, cli_path, cases, guard, tokenizer=None):
     records = []
     for index, case in enumerate(cases):
         prompt_path = args.output / (case["id"] + ".txt")
         prompt_path.write_text(make_prompt(case))
         # Alternate order to reduce, but not eliminate, order effects.
         for mode in (["f16", "q8_0"] if index % 2 == 0 else ["q8_0", "f16"]):
-            if swapouts() != baseline_swapouts:
-                raise RuntimeError("swapping began; stopping")
             command = ["/usr/bin/time", "-l", cli_path, "-m", str(args.model), "--offline",
                        "--device", "none", "-ngl", "0", "--no-op-offload", "-fit", "off",
                        "-c", str(CONTEXT), "-b", "128", "-ub", "128", "-t", "4", "-tb", "4",
@@ -309,22 +455,8 @@ def run_cases(args, cli_path, cases, baseline_swapouts, tokenizer=None):
             stdout_path = args.output / f"{case['id']}-{mode}.stdout"
             stderr_path = args.output / f"{case['id']}-{mode}.stderr"
             with stdout_path.open("w") as out, stderr_path.open("w") as err:
-                proc = subprocess.Popen(command, stdout=out, stderr=err, text=True, start_new_session=True)
-                try:
-                    low_memory_samples = 0
-                    start = time.monotonic()
-                    while proc.poll() is None:
-                        time.sleep(2)
-                        low_memory_samples = low_memory_samples + 1 if free_memory_percent() < 10 else 0
-                        if swapouts() != baseline_swapouts or low_memory_samples >= 3 or time.monotonic() - start > 600:
-                            raise RuntimeError("swap, sustained memory pressure, or timeout; stopped")
-                finally:
-                    if proc.poll() is None:
-                        os.killpg(proc.pid, signal.SIGTERM)
-                        proc.wait()
+                guard.run(command, 600, stdout=out, stderr=err)
             stdout, stderr = stdout_path.read_text(), stderr_path.read_text()
-            if proc.returncode:
-                raise RuntimeError(f"llama-cli failed: {proc.returncode}")
             answer, prefill_tps, decode_tps = extract_answer(stdout)
             rss = re.search(r"(\d+)\s+maximum resident set size", stderr)
             if not rss:
@@ -337,7 +469,7 @@ def run_cases(args, cli_path, cases, baseline_swapouts, tokenizer=None):
                             "decode_tokens_per_second": decode_tps, "peak_rss_bytes": int(rss.group(1)),
                             "command": command}
             if tokenizer:
-                record.update(count_logged_prompt(log_dir, tokenizer, args.model))
+                record.update(count_logged_prompt(log_dir, tokenizer, args.model, guard))
             records.append(record)
             (args.output / "results.json").write_text(json.dumps(records, indent=2) + "\n")
     return records
