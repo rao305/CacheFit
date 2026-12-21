@@ -118,7 +118,7 @@ The [window-distance screen](results/2026-12-21-distance-screen.md) hit the ceil
 - `mid`: T2 at 1,500 or more raw tokens (1,500–1,505 in round 2).
 - `far`: T2 at 3,000 or more raw tokens (3,008–3,012 in round 2).
 
-**Splits.** Development cases (`linked-distance-dev-cases.json`, seed 4001, 4 per bin) and held-out cases (`linked-distance-heldout-cases.json`, seed 4002, 24 per bin) use disjoint project names, target codes and seeds. Neither split reuses project names from earlier case files. Both share the template, filler and generator, so that pilot calibration carries over. `linked-distance-provenance.json` records the tokenizer, model and case checksums.
+**Splits.** Development cases (`linked-distance-dev-cases.json`, seed 4001, 4 per bin) and held-out cases (`linked-distance-heldout-cases.json`, seed 4002, 24 per bin) use disjoint project names, registry keys, storage codes and seeds, including names, keys and codes in the decoy chains. Neither split reuses project names from earlier case files. Both share the template, filler and generator, so that pilot calibration carries over. `linked-distance-provenance.json` records the tokenizer, model and case checksums.
 
 **Frozen procedure.**
 
@@ -140,6 +140,7 @@ The [window-distance screen](results/2026-12-21-distance-screen.md) hit the ceil
   - **Deviation from the rule above:** the round-1 rule named only gap, filler count and bin limits as adjustable. Block order is recorded here as a development-only change, made before any held-out run.
   - **Unchanged:** gap, filler count, bins, gates, analysis and splits. Both splits were regenerated with the same seeds.
   - **Runs before the held-out screen:** a new FP16 development pilot must pass the 3–9/12 gate first.
+  - **Split correction for #40:** review found 29 registry-key values shared by the two splits. The generator now replaces conflicting held-out keys using a separate deterministic random stream, preserving the development case file and the held-out project names and storage codes. Both case files were regenerated with the pinned tokenizer before the held-out screen.
 
 **Power note** (`analyze_linked_distance.py --power`, exact enumeration). The calculation assumes FP16 is correct on half the pairs and that Q8 recovers 5% of the FP16 failures. Detecting a per-bin deficit at α = 0.05/3 with 24 pairs needs, for example, at least 7 discordant pairs all going against Q8. The probability of detection, given the fraction of FP16-correct answers that Q8 loses in that bin, is:
 

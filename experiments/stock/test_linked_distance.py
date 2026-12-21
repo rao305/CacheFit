@@ -37,19 +37,26 @@ class GeneratorTests(unittest.TestCase):
 
     def test_splits_are_disjoint_and_deterministic(self):
         self.assertEqual(self.bases, mld.all_base_cases())
-        names = {s: {c["facts"][0][0].split()[1] for c in cases} for s, cases in self.bases.items()}
-        codes = {s: {c["answers"][0] for c in cases} for s, cases in self.bases.items()}
-        self.assertFalse(names["dev"] & names["heldout"])
-        self.assertFalse(codes["dev"] & codes["heldout"])
+        names, keys, codes = {}, {}, {}
         for split, cases in self.bases.items():
+            names[split], keys[split], codes[split] = set(), set(), set()
             self.assertEqual(len(cases), mld.SPLITS[split]["per_bin"] * len(mld.BINS))
             for name, _, _ in mld.BINS:
                 self.assertEqual(sum(c["bin"] == name for c in cases), mld.SPLITS[split]["per_bin"])
             for case in cases:
                 code, decoys = case["answers"][0], [d["text"].split()[-1].rstrip(".") for d in case["distractors"][2:]]
                 self.assertTrue(all(sorted(d) == sorted(code) and d != code for d in decoys))
-                self.assertEqual(len({case["facts"][0][1]} | {d["text"].split()[-1].rstrip(".")
-                                                              for d in case["distractors"][:2]}), 3)
+                projects = [case["facts"][0][0], *(d["text"] for d in case["distractors"][:2])]
+                names[split].update(text.split()[1] for text in projects)
+                case_keys = [text.split()[-1].rstrip(".") for text in projects]
+                self.assertEqual(len(set(case_keys)), 3)
+                code_facts = [case["facts"][1][0], *(d["text"] for d in case["distractors"][2:])]
+                self.assertEqual(case_keys, [text.split()[2] for text in code_facts])
+                keys[split].update(case_keys)
+                codes[split].update([code, *decoys])
+        for values in (names, keys, codes):
+            self.assertTrue(values["dev"].isdisjoint(values["heldout"]))
+        self.assertNotEqual(mld.SPLITS["dev"]["seed"], mld.SPLITS["heldout"]["seed"])
 
     def test_existing_names_are_excluded(self):
         existing = mld.existing_project_names()
