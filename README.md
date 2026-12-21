@@ -10,7 +10,9 @@ The proposed cache retains recent keys in FP16, stores older keys in INT8, and k
 - In stock llama.cpp, Q8 keys reserve 23.4% less KV memory than FP16 and showed no recall penalty on development or held-out synthetic screens.
 - The FP16 recent window, the part that distinguishes CacheFit from stock `q8_0`, showed no demonstrated benefit.
 
-No integrated model or portfolio replay exists. `scripts/reproduce.sh` reproduces the measurements.
+No integrated model exists. Open [the static replay](replay/index.html) locally to explore recorded results; it does not run a model or benchmark. `scripts/reproduce.sh` reproduces the standalone measurements.
+
+The replay is generated from committed records with `python3 replay/generate.py`; run `python3 replay/generate.py --check` to verify it is up to date.
 
 ## Standalone reference
 

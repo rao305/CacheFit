@@ -19,6 +19,10 @@ jobs:
           fi
       - name: Test stock evaluation utilities
         run: python3 -m unittest discover -s experiments/stock -p 'test_*.py' -v
+      - name: Verify static replay
+        run: |
+          python3 -m unittest discover -s replay -p 'test_*.py' -v
+          python3 replay/generate.py --check
       - name: Build and test the C reference
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
