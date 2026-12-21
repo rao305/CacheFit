@@ -7,8 +7,14 @@ The proposed cache retains recent keys in FP16, stores older keys in INT8, and k
 **Result:** the project is published as a standalone result; see **[the report](docs/report.md)**. By maintainer decision, llama.cpp integration was not pursued. In short:
 
 - The packed INT8 key cache and its NEON and handwritten AArch64 scoring kernels work, and they are tested against a portable reference. The SDOT kernel scores keys about 2.5× faster than FP16 keys in an isolated microbenchmark. That says nothing about model inference speed.
-- In stock llama.cpp, Q8 keys reserve 23.4% less KV memory than FP16 and showed no recall penalty on development or held-out synthetic screens.
+- In stock llama.cpp, Q8 keys reserve 23.4% less KV memory than FP16 and showed no recall penalty on the original development and held-out synthetic screens.
 - The FP16 recent window, the part that distinguishes CacheFit from stock `q8_0`, showed no demonstrated benefit.
+
+**[Stock follow-up · 2026-12-21 UTC](docs/report.md#stock-follow-up)**
+
+- [Controlled CPU timing](docs/report.md#controlled-cpu-timing) found lower prefill and higher decode throughput with Q8 keys. These stock runs demonstrate neither a CacheFit inference speedup nor a recent-window benefit.
+- [Held-out shift notes](docs/report.md#held-out-shift-notes) exposed a weak baseline. FP16 failed the reliability gate, so matching Q8 answers cannot establish equivalence.
+- [Candidate scoring](docs/report.md#candidate-scoring) found a larger Q8 margin on one development prompt. The result does not establish a general quality improvement.
 
 No integrated model exists. Open [the static replay](replay/index.html) locally to explore recorded results; it does not run a model or benchmark. `scripts/reproduce.sh` reproduces the standalone measurements.
 
