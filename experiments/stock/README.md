@@ -84,7 +84,7 @@ python3 experiments/stock/sensitivity.py --check   # exits non-zero if the recor
 
 On `direct-alder`, both cache modes favored `3148` over `3184` and `1348`. The [measured margins](margins/scores.json) were **4.778 nats for FP16 keys** and **5.273 nats for Q8_0 keys**, with FP16 values in both modes. The [pilot](margins/README.md) used one repetitive development prompt with custom chat formatting and one run per candidate and mode. It cannot establish a general quality difference, repeatability or a benefit from a recent FP16 window.
 
-## Window-distance cases (generated; not yet run)
+## Window-distance cases
 
 CacheFit's only feature beyond stock `q8_0` is the FP16 recent window. [Decision 0001](../../docs/decisions/0001-int8-key-format.md) uses 64 tokens as its worked example. `distance-cases.json` places the target fact at a measured token distance from the end of the prompt, so a screen can ask whether any Q8 key error depends on that distance. Stock llama.cpp has no FP16 window: these cases can show whether stock Q8 errors depend on distance, but **they cannot show that a window helps**. That would require an integration, which the maintainer has not approved.
 
@@ -104,6 +104,6 @@ python3 experiments/stock/make_distance_cases.py --tokenizer /path/to/llama-toke
 - With four cases per bin, no difference is treated as established. Q8-only failures (FP16 correct, Q8 wrong) concentrated in one bin would justify only a larger, held-out test. If they appear only beyond the window, a 64-token window could not address them for this task. If they appear inside it, a window remains plausible but untested.
 - At the archived roughly 90 prefill tokens/s, the 48 runs would take more than an hour. That is an estimate, not a measurement.
 
-Result: the [guarded screen](results/2026-12-21-distance-screen.md) gave FP16 24/24 and Q8 24/24 exact, with rendered distances of 51–55 to 6,149–6,166 tokens. It reached the ceiling, so it shows no distance-dependent Q8 error at this difficulty and says nothing about a window. The analysis tool is `analyze_distance_screen.py`.
+Result: the [guarded screen](results/2026-12-21-distance-screen.md) gave FP16 24/24 and Q8 24/24 exact, with rendered distances of 51–55 to 6,149–6,166 tokens. It reached the ceiling, so it shows no distance-dependent Q8 error at this difficulty and says nothing about a window. The analysis tool is `analyze_distance_screen.py`. Its per-run CLI throughput (Q8 prefill faster) is single observations taken with guard polling and contradicts the [controlled timing](results/timing/README.md), which found Q8 prefill 25.2% slower; the controlled timing remains the timing evidence. An earlier attempt starting at 04:12Z was stopped after 2 of 48 runs because the guards then had the gaps fixed in #35; it is marked aborted and excluded.
 
-Limitations: the filler is the same repetitive synthetic text as the earlier screens (realistic documents are tracked separately in #24); there is one model, one task type and one decoy layout; and distance is measured on the raw prompt, not the rendered one.
+Limitations: the filler is the same repetitive synthetic text as the earlier screens (realistic documents are tracked separately in #24); there is one model, one task type and one decoy layout; and the bins were tuned on raw-prompt distances, with rendered distances (raw plus 5 tokens in every case) checked only afterwards.

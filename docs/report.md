@@ -138,3 +138,18 @@ Each process ran three timed repetitions after warm-up. Percentages use unrounde
 ### Candidate scoring
 
 On the single repetitive development prompt `direct-alder`, the [collector](../experiments/stock/margins/README.md) summed full-vocabulary token log-probabilities for each candidate and subtracted the strongest distractor score from the target score. Both modes favored `3148` over the closest rival, `3184`. The [measured margins](../experiments/stock/margins/scores.json) were **4.778 nats for FP16** and **5.273 nats for Q8**. The [raw token record](../experiments/stock/margins/raw.json) covers one run per candidate and mode using custom chat formatting. This difference cannot establish repeatability or a general accuracy improvement.
+
+### Window-distance screen
+
+The [window-distance screen](../experiments/stock/results/2026-12-21-distance-screen.md) asked whether stock Q8 key errors depend on how far the target fact sits from the question. Its 24 development cases placed one target code and two near-miss decoys in 7,470–7,474-token rendered prompts. The [screening rules](../experiments/stock/README.md#window-distance-cases) were frozen before any run, and each case ran once per mode with greedy decoding.
+
+| Rendered distance (tokens) | 51–55 | 101–104 | 268–273 | 1,037–1,043 | 4,104–4,109 | 6,149–6,166 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FP16 exact | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | **24/24** |
+| Q8 exact | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | **24/24** |
+
+**FP16 and Q8 each scored 24/24** in the [archived record](../experiments/stock/results/2026-12-21-distance-screen.json), with no discordant pairs. This is a ceiling result. It shows no distance-dependent Q8 error at this difficulty and cannot rule out smaller Q8 effects that never changed an answer. It is not evidence for or against an FP16 window, which stock llama.cpp lacks. Testing a window would require an integration.
+
+The screen reported per-run CLI throughput in which Q8 prefill was faster than FP16. Those rates are single observations taken while guard polling and prompt logging ran. They contradict the controlled timing study above, which found Q8 prefill 25.2% slower. The controlled timing remains the timing evidence.
+
+The screen ran from 04:32:34Z to 06:21:37Z with the runner after the [guard fix](https://github.com/rao305/CacheFit/pull/37) for #35. That runner keeps one swapout baseline and one memory-pressure history across probes, prompt counting and timed runs, rejects inconsistent CPU placement and cache-size evidence, and confirms that every child process group is empty. The swapout counter stayed at 0. An earlier attempt starting at 04:12Z is excluded: it was stopped after 2 of 48 runs because the guards then had the gaps fixed in #35, and it is marked aborted.
