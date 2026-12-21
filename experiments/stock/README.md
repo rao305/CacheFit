@@ -107,3 +107,35 @@ python3 experiments/stock/make_distance_cases.py --tokenizer /path/to/llama-toke
 Result: the [guarded screen](results/2026-12-21-distance-screen.md) gave FP16 24/24 and Q8 24/24 exact, with rendered distances of 51–55 to 6,149–6,166 tokens. It reached the ceiling, so it shows no distance-dependent Q8 error at this difficulty and says nothing about a window. The analysis tool is `analyze_distance_screen.py`.
 
 Limitations: the filler is the same repetitive synthetic text as the earlier screens (realistic documents are tracked separately in #24); there is one model, one task type and one decoy layout; and distance is measured on the raw prompt, not the rendered one.
+
+## Harder linked-fact distance screen (rules frozen before any model run)
+
+The [window-distance screen](results/2026-12-21-distance-screen.md) hit the ceiling. This screen (#40) asks the same question with a task that previously left FP16 in the mid-range: does a stock Q8 key error depend on how far the answer is from the question? **Stock llama.cpp has no FP16 recent window, so no result here can show a window benefit.**
+
+**Design.** `make_linked_distance_cases.py` builds balanced linked-fact cases: Project → registry key (T1) → storage code (T2). Two decoy chains (A and B) have their own keys, and their codes swap two adjacent digits of the target code. The six sentences always appear in the same interleaved order, T1 A1 B1 T2 A2 B2, with 12 filler sentences between neighbours. The block moves as a unit and only its distance from the question changes. Every document has 230 filler sentences (raw prompts of 3,956–3,964 tokens). The distance is measured with the pinned tokenizer from the start of T2 to the end of the raw prompt, and the analyzer re-measures it on the captured chat-templated prompt:
+
+- `near`: B2 directly before the question; T2 at 461–462 raw tokens.
+- `mid`: T2 at 1,500 or more raw tokens (1,500–1,517).
+- `far`: T2 at 3,000 or more raw tokens (3,007–3,008).
+
+**Splits.** Development cases (`linked-distance-dev-cases.json`, seed 4001, 4 per bin) and held-out cases (`linked-distance-heldout-cases.json`, seed 4002, 24 per bin) use disjoint project names, target codes and seeds. Neither split reuses project names from earlier case files. Both share the template, filler and generator, so that pilot calibration carries over. `linked-distance-provenance.json` records the tokenizer, model and case checksums.
+
+**Frozen procedure.**
+
+1. **Development pilot (FP16 only).** Run `run.py --cases experiments/stock/linked-distance-dev-cases.json --tokenizer ... --key-types f16`, then `analyze_linked_distance.py --mode pilot`. The calibration gate passes if FP16 scores 3–9 of 12. If it does not, only the development difficulty may change (block gap, filler count or bin limits), and that change is regenerated for both splits and re-frozen in a merged PR before another pilot. Held-out cases are never run before the gate passes.
+2. **Time budget.** If the pilot's median FP16 wall time per run, multiplied by 144, exceeds 2.75 hours, the held-out screen does not run as frozen. The design is reduced and re-frozen first.
+3. **Held-out screen.** Run `run.py --cases experiments/stock/linked-distance-heldout-cases.json --tokenizer ...` (both modes, alternating order), then `analyze_linked_distance.py --mode screen`. Only one screen is run; a partial directory is never resumed.
+4. **FP16 reliability gate.** The held-out FP16 score must be 18–54 of 72, and 3–21 of 24 in every bin. If it is not, no conclusion about distance dependence is drawn.
+5. **Analysis.** For each bin, compute an exact two-sided sign test on discordant pairs (FP16 correct and Q8 wrong, versus the reverse), significant at the Bonferroni threshold of 0.05/3. Also report an overall sign test.
+   - A distance-dependent Q8 deficit is reported only if at least one bin, but not every bin, shows significantly more FP16-only-correct pairs.
+   - A significant deficit in every bin is reported as distance-independent.
+   - Otherwise the result is "not detected".
+   - Exact and `contains_expected` scores, error types, every discordant pair and the rendered T1/T2 distances are archived.
+
+**Power note** (`analyze_linked_distance.py --power`, exact enumeration). The calculation assumes FP16 is correct on half the pairs and that Q8 recovers 5% of the FP16 failures. Detecting a per-bin deficit at α = 0.05/3 with 24 pairs needs, for example, at least 7 discordant pairs all going against Q8. The probability of detection, given the fraction of FP16-correct answers that Q8 loses in that bin, is:
+
+| Q8 loses this share of FP16-correct answers in a bin | 25% | 50% | 75% | 100% |
+|---|---:|---:|---:|---:|
+| Probability the bin is flagged | 0.015 | 0.25 | 0.62 | 0.87 |
+
+**The design can detect only large, concentrated effects.** Losing roughly three quarters of the FP16-correct answers in one bin is detected about 60% of the time. It cannot detect Q8 effects of the size suggested by earlier screens, where Q8 was never worse on any pair; a "not detected" result is therefore weak evidence of absence. The overall test across 72 pairs at α = 0.05 has a power of 0.31 for a uniform 20% loss.

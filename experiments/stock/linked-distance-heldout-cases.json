@@ -1,0 +1,3530 @@
+[
+ {
+  "id": "linked-heldout-dalgor",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dalgor uses registry key R47.",
+    "R47"
+   ],
+   [
+    "Registry key R47 has storage code 7456.",
+    "7456"
+   ]
+  ],
+  "answers": [
+   "7456"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Seltor uses registry key R72.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Dorbar uses registry key R10.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R72 has storage code 4756.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R10 has storage code 7465.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Dalgor? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1093
+ },
+ {
+  "id": "linked-heldout-lumber",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Lumber uses registry key R33.",
+    "R33"
+   ],
+   [
+    "Registry key R33 has storage code 3814.",
+    "3814"
+   ]
+  ],
+  "answers": [
+   "3814"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Lincel uses registry key R51.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Norcor uses registry key R24.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R51 has storage code 8314.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R24 has storage code 3841.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Lumber? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 1501,
+  "raw_t1_distance_tokens": 2133
+ },
+ {
+  "id": "linked-heldout-valcel",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Valcel uses registry key R93.",
+    "R93"
+   ],
+   [
+    "Registry key R93 has storage code 6952.",
+    "6952"
+   ]
+  ],
+  "answers": [
+   "6952"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Zannor uses registry key R63.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Galnor uses registry key R83.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R63 has storage code 9652.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R83 has storage code 6592.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Valcel? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3640
+ },
+ {
+  "id": "linked-heldout-valdal",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Valdal uses registry key R53.",
+    "R53"
+   ],
+   [
+    "Registry key R53 has storage code 9216.",
+    "9216"
+   ]
+  ],
+  "answers": [
+   "9216"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Roszan uses registry key R82.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Dalfen uses registry key R42.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R82 has storage code 9126.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R42 has storage code 2916.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Valdal? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-marbar",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Marbar uses registry key R79.",
+    "R79"
+   ],
+   [
+    "Registry key R79 has storage code 2169.",
+    "2169"
+   ]
+  ],
+  "answers": [
+   "2169"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Dortor uses registry key R31.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Valcor uses registry key R77.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R31 has storage code 2619.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R77 has storage code 2196.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Marbar? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2132
+ },
+ {
+  "id": "linked-heldout-kirbar",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Kirbar uses registry key R55.",
+    "R55"
+   ],
+   [
+    "Registry key R55 has storage code 2957.",
+    "2957"
+   ]
+  ],
+  "answers": [
+   "2957"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Holros uses registry key R96.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Dorhol uses registry key R18.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R96 has storage code 9257.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R18 has storage code 2975.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Kirbar? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3641
+ },
+ {
+  "id": "linked-heldout-rosmar",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Rosmar uses registry key R27.",
+    "R27"
+   ],
+   [
+    "Registry key R27 has storage code 8923.",
+    "8923"
+   ]
+  ],
+  "answers": [
+   "8923"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Selbar uses registry key R58.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Marsel uses registry key R66.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R58 has storage code 8932.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R66 has storage code 8293.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Rosmar? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1096
+ },
+ {
+  "id": "linked-heldout-wensel",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Wensel uses registry key R52.",
+    "R52"
+   ],
+   [
+    "Registry key R52 has storage code 2416.",
+    "2416"
+   ]
+  ],
+  "answers": [
+   "2416"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Selros uses registry key R15.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Barzan uses registry key R43.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R15 has storage code 2146.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R43 has storage code 4216.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Wensel? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3963,
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2135
+ },
+ {
+  "id": "linked-heldout-berdal",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Berdal uses registry key R61.",
+    "R61"
+   ],
+   [
+    "Registry key R61 has storage code 4753.",
+    "4753"
+   ]
+  ],
+  "answers": [
+   "4753"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Kirgor uses registry key R18.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Lincor uses registry key R51.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R18 has storage code 4735.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R51 has storage code 7453.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Berdal? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-celquin",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Celquin uses registry key R94.",
+    "R94"
+   ],
+   [
+    "Registry key R94 has storage code 4891.",
+    "4891"
+   ]
+  ],
+  "answers": [
+   "4891"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Gorkir uses registry key R87.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Holcor uses registry key R59.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R87 has storage code 8491.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R59 has storage code 4819.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Celquin? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1093
+ },
+ {
+  "id": "linked-heldout-barpel",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Barpel uses registry key R63.",
+    "R63"
+   ],
+   [
+    "Registry key R63 has storage code 3842.",
+    "3842"
+   ]
+  ],
+  "answers": [
+   "3842"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Norros uses registry key R44.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Firlin uses registry key R71.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R44 has storage code 3824.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R71 has storage code 3482.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Barpel? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2134
+ },
+ {
+  "id": "linked-heldout-markir",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Markir uses registry key R38.",
+    "R38"
+   ],
+   [
+    "Registry key R38 has storage code 9834.",
+    "9834"
+   ]
+  ],
+  "answers": [
+   "9834"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Valbar uses registry key R60.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirgal uses registry key R26.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R60 has storage code 9843.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R26 has storage code 9384.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Markir? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3642
+ },
+ {
+  "id": "linked-heldout-valpel",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Valpel uses registry key R67.",
+    "R67"
+   ],
+   [
+    "Registry key R67 has storage code 2415.",
+    "2415"
+   ]
+  ],
+  "answers": [
+   "2415"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Kirlin uses registry key R48.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Zankir uses registry key R60.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R48 has storage code 4215.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R60 has storage code 2145.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Valpel? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1098
+ },
+ {
+  "id": "linked-heldout-selkir",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Selkir uses registry key R74.",
+    "R74"
+   ],
+   [
+    "Registry key R74 has storage code 1743.",
+    "1743"
+   ]
+  ],
+  "answers": [
+   "1743"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Roslin uses registry key R11.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Zantor uses registry key R51.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R11 has storage code 1734.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R51 has storage code 7143.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Selkir? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 1514,
+  "raw_t1_distance_tokens": 2148
+ },
+ {
+  "id": "linked-heldout-galpel",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Galpel uses registry key R29.",
+    "R29"
+   ],
+   [
+    "Registry key R29 has storage code 6132.",
+    "6132"
+   ]
+  ],
+  "answers": [
+   "6132"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Fenfir uses registry key R69.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirdal uses registry key R23.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R69 has storage code 6123.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R23 has storage code 1632.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Galpel? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3643
+ },
+ {
+  "id": "linked-heldout-roscel",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Roscel uses registry key R41.",
+    "R41"
+   ],
+   [
+    "Registry key R41 has storage code 4168.",
+    "4168"
+   ]
+  ],
+  "answers": [
+   "4168"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Peldor uses registry key R86.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Pelkir uses registry key R59.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R86 has storage code 1468.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R59 has storage code 4186.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Roscel? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1093
+ },
+ {
+  "id": "linked-heldout-celcel",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Celcel uses registry key R64.",
+    "R64"
+   ],
+   [
+    "Registry key R64 has storage code 8641.",
+    "8641"
+   ]
+  ],
+  "answers": [
+   "8641"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Berros uses registry key R11.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Corsel uses registry key R39.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R11 has storage code 8461.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R39 has storage code 8614.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Celcel? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 1516,
+  "raw_t1_distance_tokens": 2147
+ },
+ {
+  "id": "linked-heldout-corkir",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Corkir uses registry key R47.",
+    "R47"
+   ],
+   [
+    "Registry key R47 has storage code 1659.",
+    "1659"
+   ]
+  ],
+  "answers": [
+   "1659"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Corlum uses registry key R53.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Holhol uses registry key R33.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R53 has storage code 6159.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R33 has storage code 1695.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Corkir? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-gorfir",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Gorfir uses registry key R53.",
+    "R53"
+   ],
+   [
+    "Registry key R53 has storage code 8274.",
+    "8274"
+   ]
+  ],
+  "answers": [
+   "8274"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Peltor uses registry key R62.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Fengal uses registry key R28.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R62 has storage code 8724.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R28 has storage code 2874.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Gorfir? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 462,
+  "raw_t1_distance_tokens": 1095
+ },
+ {
+  "id": "linked-heldout-valber",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Valber uses registry key R91.",
+    "R91"
+   ],
+   [
+    "Registry key R91 has storage code 4976.",
+    "4976"
+   ]
+  ],
+  "answers": [
+   "4976"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Kircor uses registry key R68.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Wengor uses registry key R22.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R68 has storage code 4796.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R22 has storage code 9476.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Valber? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 1516,
+  "raw_t1_distance_tokens": 2153
+ },
+ {
+  "id": "linked-heldout-galdor",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Galdor uses registry key R93.",
+    "R93"
+   ],
+   [
+    "Registry key R93 has storage code 3412.",
+    "3412"
+   ]
+  ],
+  "answers": [
+   "3412"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Bermar uses registry key R66.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Pelquin uses registry key R95.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R66 has storage code 4312.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R95 has storage code 3142.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Galdor? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3640
+ },
+ {
+  "id": "linked-heldout-valgal",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Valgal uses registry key R62.",
+    "R62"
+   ],
+   [
+    "Registry key R62 has storage code 5396.",
+    "5396"
+   ]
+  ],
+  "answers": [
+   "5396"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Norgal uses registry key R27.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Valfen uses registry key R87.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R27 has storage code 5936.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R87 has storage code 5369.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Valgal? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1095
+ },
+ {
+  "id": "linked-heldout-marnor",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Marnor uses registry key R83.",
+    "R83"
+   ],
+   [
+    "Registry key R83 has storage code 5491.",
+    "5491"
+   ]
+  ],
+  "answers": [
+   "5491"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Fenlin uses registry key R15.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Galros uses registry key R71.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R15 has storage code 4591.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R71 has storage code 5419.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Marnor? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2134
+ },
+ {
+  "id": "linked-heldout-firval",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Firval uses registry key R73.",
+    "R73"
+   ],
+   [
+    "Registry key R73 has storage code 2791.",
+    "2791"
+   ]
+  ],
+  "answers": [
+   "2791"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Gorcor uses registry key R67.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Selhol uses registry key R39.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R67 has storage code 7291.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R39 has storage code 2971.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Firval? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3642
+ },
+ {
+  "id": "linked-heldout-bardal",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Bardal uses registry key R76.",
+    "R76"
+   ],
+   [
+    "Registry key R76 has storage code 4298.",
+    "4298"
+   ]
+  ],
+  "answers": [
+   "4298"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Zanros uses registry key R33.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Lumcel uses registry key R74.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R33 has storage code 4289.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R74 has storage code 2498.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Bardal? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-marmar",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Marmar uses registry key R70.",
+    "R70"
+   ],
+   [
+    "Registry key R70 has storage code 9723.",
+    "9723"
+   ]
+  ],
+  "answers": [
+   "9723"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Lumcor uses registry key R99.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Rosval uses registry key R22.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R99 has storage code 9273.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R22 has storage code 9732.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Marmar? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2132
+ },
+ {
+  "id": "linked-heldout-lumros",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Lumros uses registry key R68.",
+    "R68"
+   ],
+   [
+    "Registry key R68 has storage code 9624.",
+    "9624"
+   ]
+  ],
+  "answers": [
+   "9624"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Holpel uses registry key R41.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Torlum uses registry key R17.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R41 has storage code 6924.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R17 has storage code 9642.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Lumros? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-barcel",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Barcel uses registry key R41.",
+    "R41"
+   ],
+   [
+    "Registry key R41 has storage code 6513.",
+    "6513"
+   ]
+  ],
+  "answers": [
+   "6513"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Berfir uses registry key R49.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Lingal uses registry key R92.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R49 has storage code 6153.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R92 has storage code 6531.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Barcel? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3956,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1092
+ },
+ {
+  "id": "linked-heldout-galfen",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Galfen uses registry key R14.",
+    "R14"
+   ],
+   [
+    "Registry key R14 has storage code 4329.",
+    "4329"
+   ]
+  ],
+  "answers": [
+   "4329"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Zanfen uses registry key R26.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Norpel uses registry key R12.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R26 has storage code 3429.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R12 has storage code 4239.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Galfen? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 1501,
+  "raw_t1_distance_tokens": 2135
+ },
+ {
+  "id": "linked-heldout-fenmar",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Fenmar uses registry key R42.",
+    "R42"
+   ],
+   [
+    "Registry key R42 has storage code 1783.",
+    "1783"
+   ]
+  ],
+  "answers": [
+   "1783"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Celmar uses registry key R35.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Berwen uses registry key R81.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R35 has storage code 1738.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R81 has storage code 1873.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Fenmar? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3956,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3638
+ },
+ {
+  "id": "linked-heldout-gorhol",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Gorhol uses registry key R94.",
+    "R94"
+   ],
+   [
+    "Registry key R94 has storage code 2759.",
+    "2759"
+   ]
+  ],
+  "answers": [
+   "2759"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Zanlin uses registry key R49.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Roslum uses registry key R70.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R49 has storage code 7259.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R70 has storage code 2579.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Gorhol? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-dalcor",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dalcor uses registry key R38.",
+    "R38"
+   ],
+   [
+    "Registry key R38 has storage code 7596.",
+    "7596"
+   ]
+  ],
+  "answers": [
+   "7596"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wendal uses registry key R37.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Lumsel uses registry key R89.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R37 has storage code 5796.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R89 has storage code 7569.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Dalcor? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2133
+ },
+ {
+  "id": "linked-heldout-wenhol",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Wenhol uses registry key R84.",
+    "R84"
+   ],
+   [
+    "Registry key R84 has storage code 1365.",
+    "1365"
+   ]
+  ],
+  "answers": [
+   "1365"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Pellin uses registry key R35.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Normar uses registry key R17.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R35 has storage code 1635.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R17 has storage code 1356.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Wenhol? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3642
+ },
+ {
+  "id": "linked-heldout-corpel",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Corpel uses registry key R29.",
+    "R29"
+   ],
+   [
+    "Registry key R29 has storage code 6843.",
+    "6843"
+   ]
+  ],
+  "answers": [
+   "6843"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Zancor uses registry key R61.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Valdor uses registry key R97.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R61 has storage code 8643.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R97 has storage code 6483.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Corpel? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1098
+ },
+ {
+  "id": "linked-heldout-selcel",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Selcel uses registry key R40.",
+    "R40"
+   ],
+   [
+    "Registry key R40 has storage code 2486.",
+    "2486"
+   ]
+  ],
+  "answers": [
+   "2486"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Gorzan uses registry key R95.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Dalquin uses registry key R88.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R95 has storage code 4286.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R88 has storage code 2846.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Selcel? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 1516,
+  "raw_t1_distance_tokens": 2147
+ },
+ {
+  "id": "linked-heldout-wencor",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Wencor uses registry key R21.",
+    "R21"
+   ],
+   [
+    "Registry key R21 has storage code 9312.",
+    "9312"
+   ]
+  ],
+  "answers": [
+   "9312"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Selgor uses registry key R39.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Quingor uses registry key R20.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R39 has storage code 9132.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R20 has storage code 3912.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Wencor? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3964,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3645
+ },
+ {
+  "id": "linked-heldout-pelnor",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Pelnor uses registry key R20.",
+    "R20"
+   ],
+   [
+    "Registry key R20 has storage code 8579.",
+    "8579"
+   ]
+  ],
+  "answers": [
+   "8579"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Peldal uses registry key R66.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Barwen uses registry key R48.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R66 has storage code 8759.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R48 has storage code 8597.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Pelnor? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 462,
+  "raw_t1_distance_tokens": 1095
+ },
+ {
+  "id": "linked-heldout-quinros",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Quinros uses registry key R93.",
+    "R93"
+   ],
+   [
+    "Registry key R93 has storage code 5236.",
+    "5236"
+   ]
+  ],
+  "answers": [
+   "5236"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Rospel uses registry key R79.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Galdal uses registry key R34.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R79 has storage code 5263.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R34 has storage code 5326.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Quinros? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 1517,
+  "raw_t1_distance_tokens": 2150
+ },
+ {
+  "id": "linked-heldout-torwen",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Torwen uses registry key R98.",
+    "R98"
+   ],
+   [
+    "Registry key R98 has storage code 5486.",
+    "5486"
+   ]
+  ],
+  "answers": [
+   "5486"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Rosros uses registry key R69.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Zanber uses registry key R18.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R69 has storage code 5468.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R18 has storage code 5846.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Torwen? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3640
+ },
+ {
+  "id": "linked-heldout-tormar",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Tormar uses registry key R77.",
+    "R77"
+   ],
+   [
+    "Registry key R77 has storage code 4538.",
+    "4538"
+   ]
+  ],
+  "answers": [
+   "4538"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wenfen uses registry key R13.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Lumlin uses registry key R57.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R13 has storage code 5438.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R57 has storage code 4358.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Tormar? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 462,
+  "raw_t1_distance_tokens": 1098
+ },
+ {
+  "id": "linked-heldout-linfen",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Linfen uses registry key R50.",
+    "R50"
+   ],
+   [
+    "Registry key R50 has storage code 6174.",
+    "6174"
+   ]
+  ],
+  "answers": [
+   "6174"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Fenquin uses registry key R85.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Firfir uses registry key R61.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R85 has storage code 6714.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R61 has storage code 6147.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Linfen? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 1516,
+  "raw_t1_distance_tokens": 2151
+ },
+ {
+  "id": "linked-heldout-kirber",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Kirber uses registry key R23.",
+    "R23"
+   ],
+   [
+    "Registry key R23 has storage code 4175.",
+    "4175"
+   ]
+  ],
+  "answers": [
+   "4175"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Torval uses registry key R94.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Barquin uses registry key R97.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R94 has storage code 4157.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R97 has storage code 1475.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Kirber? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-kirfir",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Kirfir uses registry key R78.",
+    "R78"
+   ],
+   [
+    "Registry key R78 has storage code 1246.",
+    "1246"
+   ]
+  ],
+  "answers": [
+   "1246"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Quinlum uses registry key R98.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Berpel uses registry key R29.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R98 has storage code 1264.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R29 has storage code 2146.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Kirfir? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1095
+ },
+ {
+  "id": "linked-heldout-hollin",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Hollin uses registry key R88.",
+    "R88"
+   ],
+   [
+    "Registry key R88 has storage code 6274.",
+    "6274"
+   ]
+  ],
+  "answers": [
+   "6274"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Torkir uses registry key R81.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirzan uses registry key R89.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R81 has storage code 6247.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R89 has storage code 2674.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Hollin? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2134
+ },
+ {
+  "id": "linked-heldout-dorpel",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dorpel uses registry key R17.",
+    "R17"
+   ],
+   [
+    "Registry key R17 has storage code 2869.",
+    "2869"
+   ]
+  ],
+  "answers": [
+   "2869"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Celfir uses registry key R82.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Holcel uses registry key R29.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R82 has storage code 8269.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R29 has storage code 2689.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Dorpel? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3643
+ },
+ {
+  "id": "linked-heldout-bergor",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Bergor uses registry key R10.",
+    "R10"
+   ],
+   [
+    "Registry key R10 has storage code 1596.",
+    "1596"
+   ]
+  ],
+  "answers": [
+   "1596"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Mardal uses registry key R21.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Firquin uses registry key R38.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R21 has storage code 1569.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R38 has storage code 5196.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Bergor? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1093
+ },
+ {
+  "id": "linked-heldout-zancel",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Zancel uses registry key R98.",
+    "R98"
+   ],
+   [
+    "Registry key R98 has storage code 8367.",
+    "8367"
+   ]
+  ],
+  "answers": [
+   "8367"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wenber uses registry key R36.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Galfir uses registry key R70.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R36 has storage code 3867.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R70 has storage code 8376.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Zancel? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2133
+ },
+ {
+  "id": "linked-heldout-wenquin",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Wenquin uses registry key R47.",
+    "R47"
+   ],
+   [
+    "Registry key R47 has storage code 3496.",
+    "3496"
+   ]
+  ],
+  "answers": [
+   "3496"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Corbar uses registry key R13.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Holkir uses registry key R92.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R13 has storage code 3469.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R92 has storage code 3946.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Wenquin? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-marlum",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Marlum uses registry key R14.",
+    "R14"
+   ],
+   [
+    "Registry key R14 has storage code 8513.",
+    "8513"
+   ]
+  ],
+  "answers": [
+   "8513"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Fendal uses registry key R93.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Selquin uses registry key R89.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R93 has storage code 8531.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R89 has storage code 5813.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Marlum? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-selwen",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Selwen uses registry key R44.",
+    "R44"
+   ],
+   [
+    "Registry key R44 has storage code 1437.",
+    "1437"
+   ]
+  ],
+  "answers": [
+   "1437"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Barsel uses registry key R93.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Barval uses registry key R29.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R93 has storage code 1473.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R29 has storage code 1347.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Selwen? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2133
+ },
+ {
+  "id": "linked-heldout-firtor",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Firtor uses registry key R12.",
+    "R12"
+   ],
+   [
+    "Registry key R12 has storage code 3491.",
+    "3491"
+   ]
+  ],
+  "answers": [
+   "3491"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Gorquin uses registry key R91.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Berbar uses registry key R92.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R91 has storage code 3941.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R92 has storage code 3419.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Firtor? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3963,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3644
+ },
+ {
+  "id": "linked-heldout-torros",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Torros uses registry key R60.",
+    "R60"
+   ],
+   [
+    "Registry key R60 has storage code 6257.",
+    "6257"
+   ]
+  ],
+  "answers": [
+   "6257"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Zanbar uses registry key R74.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Cortor uses registry key R92.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R74 has storage code 6527.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R92 has storage code 2657.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Torros? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1093
+ },
+ {
+  "id": "linked-heldout-galtor",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Galtor uses registry key R98.",
+    "R98"
+   ],
+   [
+    "Registry key R98 has storage code 5839.",
+    "5839"
+   ]
+  ],
+  "answers": [
+   "5839"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Firnor uses registry key R29.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Zanpel uses registry key R45.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R29 has storage code 5893.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R45 has storage code 8539.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Galtor? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 1517,
+  "raw_t1_distance_tokens": 2150
+ },
+ {
+  "id": "linked-heldout-dalber",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dalber uses registry key R24.",
+    "R24"
+   ],
+   [
+    "Registry key R24 has storage code 5968.",
+    "5968"
+   ]
+  ],
+  "answers": [
+   "5968"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Linwen uses registry key R68.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Seldor uses registry key R66.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R68 has storage code 5986.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R66 has storage code 9568.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Dalber? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-dalpel",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dalpel uses registry key R41.",
+    "R41"
+   ],
+   [
+    "Registry key R41 has storage code 4973.",
+    "4973"
+   ]
+  ],
+  "answers": [
+   "4973"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Dalbar uses registry key R48.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Holbar uses registry key R20.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R48 has storage code 9473.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R20 has storage code 4793.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Dalpel? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1092
+ },
+ {
+  "id": "linked-heldout-marval",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Marval uses registry key R24.",
+    "R24"
+   ],
+   [
+    "Registry key R24 has storage code 8462.",
+    "8462"
+   ]
+  ],
+  "answers": [
+   "8462"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Marlin uses registry key R16.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Valquin uses registry key R48.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R16 has storage code 8426.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R48 has storage code 4862.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Marval? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2135
+ },
+ {
+  "id": "linked-heldout-wenfir",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Wenfir uses registry key R25.",
+    "R25"
+   ],
+   [
+    "Registry key R25 has storage code 2648.",
+    "2648"
+   ]
+  ],
+  "answers": [
+   "2648"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Gortor uses registry key R90.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Fenfen uses registry key R85.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R90 has storage code 6248.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R85 has storage code 2684.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Wenfir? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3642
+ },
+ {
+  "id": "linked-heldout-holdor",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Holdor uses registry key R72.",
+    "R72"
+   ],
+   [
+    "Registry key R72 has storage code 8621.",
+    "8621"
+   ]
+  ],
+  "answers": [
+   "8621"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Celdal uses registry key R46.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Wenkir uses registry key R83.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R46 has storage code 8612.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R83 has storage code 6821.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Holdor? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1093
+ },
+ {
+  "id": "linked-heldout-dalkir",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dalkir uses registry key R79.",
+    "R79"
+   ],
+   [
+    "Registry key R79 has storage code 1254.",
+    "1254"
+   ]
+  ],
+  "answers": [
+   "1254"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Holwen uses registry key R81.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Celnor uses registry key R54.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R81 has storage code 1245.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R54 has storage code 1524.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Dalkir? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3963,
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2135
+ },
+ {
+  "id": "linked-heldout-quinwen",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Quinwen uses registry key R84.",
+    "R84"
+   ],
+   [
+    "Registry key R84 has storage code 4378.",
+    "4378"
+   ]
+  ],
+  "answers": [
+   "4378"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Margor uses registry key R24.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Galcel uses registry key R38.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R24 has storage code 4738.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R38 has storage code 4387.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Quinwen? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3641
+ },
+ {
+  "id": "linked-heldout-pelcor",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Pelcor uses registry key R41.",
+    "R41"
+   ],
+   [
+    "Registry key R41 has storage code 7564.",
+    "7564"
+   ]
+  ],
+  "answers": [
+   "7564"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Torsel uses registry key R31.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Pelval uses registry key R79.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R31 has storage code 7654.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R79 has storage code 7546.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Pelcor? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3960,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-dorval",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Dorval uses registry key R60.",
+    "R60"
+   ],
+   [
+    "Registry key R60 has storage code 6784.",
+    "6784"
+   ]
+  ],
+  "answers": [
+   "6784"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Fenpel uses registry key R57.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Pelwen uses registry key R17.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R57 has storage code 6748.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R17 has storage code 6874.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Dorval? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 1516,
+  "raw_t1_distance_tokens": 2147
+ },
+ {
+  "id": "linked-heldout-lumkir",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Lumkir uses registry key R57.",
+    "R57"
+   ],
+   [
+    "Registry key R57 has storage code 8451.",
+    "8451"
+   ]
+  ],
+  "answers": [
+   "8451"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Torzan uses registry key R36.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Celfen uses registry key R94.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R36 has storage code 8415.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R94 has storage code 4851.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Lumkir? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3643
+ },
+ {
+  "id": "linked-heldout-pelmar",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Pelmar uses registry key R96.",
+    "R96"
+   ],
+   [
+    "Registry key R96 has storage code 3198.",
+    "3198"
+   ]
+  ],
+  "answers": [
+   "3198"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Valnor uses registry key R40.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Zanmar uses registry key R85.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R40 has storage code 3189.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R85 has storage code 3918.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Pelmar? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3956,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1092
+ },
+ {
+  "id": "linked-heldout-lumdor",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Lumdor uses registry key R29.",
+    "R29"
+   ],
+   [
+    "Registry key R29 has storage code 1627.",
+    "1627"
+   ]
+  ],
+  "answers": [
+   "1627"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Pelcel uses registry key R69.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Wennor uses registry key R70.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R69 has storage code 1267.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R70 has storage code 1672.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Lumdor? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 1501,
+  "raw_t1_distance_tokens": 2137
+ },
+ {
+  "id": "linked-heldout-pelzan",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Pelzan uses registry key R32.",
+    "R32"
+   ],
+   [
+    "Registry key R32 has storage code 5294.",
+    "5294"
+   ]
+  ],
+  "answers": [
+   "5294"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Fenwen uses registry key R84.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Gorgor uses registry key R75.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R84 has storage code 5249.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R75 has storage code 5924.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Pelzan? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3639
+ },
+ {
+  "id": "linked-heldout-lummar",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Lummar uses registry key R39.",
+    "R39"
+   ],
+   [
+    "Registry key R39 has storage code 7815.",
+    "7815"
+   ]
+  ],
+  "answers": [
+   "7815"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Norlin uses registry key R31.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Gornor uses registry key R73.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R31 has storage code 7185.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R73 has storage code 8715.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Lummar? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3962,
+  "raw_t2_distance_tokens": 461,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-valfir",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Valfir uses registry key R72.",
+    "R72"
+   ],
+   [
+    "Registry key R72 has storage code 3219.",
+    "3219"
+   ]
+  ],
+  "answers": [
+   "3219"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Quinzan uses registry key R26.",
+    "tail_sentences": 110
+   },
+   {
+    "role": "B1",
+    "text": "Project Marwen uses registry key R22.",
+    "tail_sentences": 98
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R26 has storage code 3129.",
+    "tail_sentences": 74
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R22 has storage code 2319.",
+    "tail_sentences": 62
+   }
+  ],
+  "question": "What is the storage code for Project Valfir? Return only the code.",
+  "fact_tail_sentences": [
+   122,
+   86
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 1500,
+  "raw_t1_distance_tokens": 2137
+ },
+ {
+  "id": "linked-heldout-firzan",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Firzan uses registry key R31.",
+    "R31"
+   ],
+   [
+    "Registry key R31 has storage code 3752.",
+    "3752"
+   ]
+  ],
+  "answers": [
+   "3752"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Corhol uses registry key R58.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Norfen uses registry key R33.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R58 has storage code 7352.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R33 has storage code 3572.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Firzan? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3957,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3638
+ },
+ {
+  "id": "linked-heldout-norsel",
+  "split": "heldout",
+  "bin": "near",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Norsel uses registry key R51.",
+    "R51"
+   ],
+   [
+    "Registry key R51 has storage code 1462.",
+    "1462"
+   ]
+  ],
+  "answers": [
+   "1462"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Torlin uses registry key R28.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Selmar uses registry key R35.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R28 has storage code 1642.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R35 has storage code 1426.",
+    "tail_sentences": 0
+   }
+  ],
+  "question": "What is the storage code for Project Norsel? Return only the code.",
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "raw_prompt_tokens": 3961,
+  "raw_t2_distance_tokens": 462,
+  "raw_t1_distance_tokens": 1097
+ },
+ {
+  "id": "linked-heldout-berfen",
+  "split": "heldout",
+  "bin": "mid",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Berfen uses registry key R76.",
+    "R76"
+   ],
+   [
+    "Registry key R76 has storage code 6237.",
+    "6237"
+   ]
+  ],
+  "answers": [
+   "6237"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Tordor uses registry key R31.",
+    "tail_sentences": 111
+   },
+   {
+    "role": "B1",
+    "text": "Project Corwen uses registry key R34.",
+    "tail_sentences": 99
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R31 has storage code 6273.",
+    "tail_sentences": 75
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R34 has storage code 6327.",
+    "tail_sentences": 63
+   }
+  ],
+  "question": "What is the storage code for Project Berfen? Return only the code.",
+  "fact_tail_sentences": [
+   123,
+   87
+  ],
+  "raw_prompt_tokens": 3958,
+  "raw_t2_distance_tokens": 1514,
+  "raw_t1_distance_tokens": 2149
+ },
+ {
+  "id": "linked-heldout-pelros",
+  "split": "heldout",
+  "bin": "far",
+  "sentences": 230,
+  "facts": [
+   [
+    "Project Pelros uses registry key R36.",
+    "R36"
+   ],
+   [
+    "Registry key R36 has storage code 9486.",
+    "9486"
+   ]
+  ],
+  "answers": [
+   "9486"
+  ],
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Norval uses registry key R82.",
+    "tail_sentences": 200
+   },
+   {
+    "role": "B1",
+    "text": "Project Berber uses registry key R72.",
+    "tail_sentences": 188
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R82 has storage code 9846.",
+    "tail_sentences": 164
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R72 has storage code 4986.",
+    "tail_sentences": 152
+   }
+  ],
+  "question": "What is the storage code for Project Pelros? Return only the code.",
+  "fact_tail_sentences": [
+   212,
+   176
+  ],
+  "raw_prompt_tokens": 3959,
+  "raw_t2_distance_tokens": 3007,
+  "raw_t1_distance_tokens": 3642
+ }
+]

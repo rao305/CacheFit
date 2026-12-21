@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 CONTEXT = 8192
 MODEL_SHA256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
 RUNTIME_COMMIT = "1579b0254"
+KEY_TYPES = ("f16", "q8_0")
 FILLER = [
     "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
     "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
@@ -346,7 +347,11 @@ def main():
     parser.add_argument("--cli", default="llama-cli")
     parser.add_argument("--cases", type=Path, default=HERE / "cases.json")
     parser.add_argument("--tokenizer", help="optional matching llama-tokenize; captures and counts rendered prompts")
+    parser.add_argument("--key-types", nargs="+", choices=KEY_TYPES, default=list(KEY_TYPES),
+                        help="cache modes to run (default both; a single mode is for calibration pilots only)")
     args = parser.parse_args()
+    if len(set(args.key_types)) != len(args.key_types):
+        parser.error("--key-types must not repeat a mode")
     if sys.platform != "darwin":
         parser.error("this experiment currently requires macOS")
     if free_memory_percent() < 10:
@@ -384,6 +389,7 @@ def main():
         "os": subprocess.check_output(["sw_vers"], text=True).strip(),
         "context": CONTEXT, "threads": 4, "batch": 128, "microbatch": 128,
         "note": "Exploratory synthetic cases; one run per configuration and case.",
+        "key_types": list(args.key_types),
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "status": "running",
         "runtime_probe": {},
@@ -435,13 +441,21 @@ def count_logged_prompt(log_dir, tokenizer, model, guard):
             "rendered_prompt_log": str(logs[0].relative_to(log_dir.parent.parent))}
 
 
+def case_modes(index, key_types=None):
+    """Cache modes for one case, alternating order across cases to reduce order effects."""
+    modes = list(key_types or KEY_TYPES)
+    if not modes or len(set(modes)) != len(modes) or not set(modes) <= set(KEY_TYPES):
+        raise ValueError(f"invalid key types: {modes}")
+    return modes if index % 2 == 0 else modes[::-1]
+
+
 def run_cases(args, cli_path, cases, guard, tokenizer=None):
     records = []
     for index, case in enumerate(cases):
         prompt_path = args.output / (case["id"] + ".txt")
         prompt_path.write_text(make_prompt(case))
         # Alternate order to reduce, but not eliminate, order effects.
-        for mode in (["f16", "q8_0"] if index % 2 == 0 else ["q8_0", "f16"]):
+        for mode in case_modes(index, getattr(args, "key_types", None)):
             command = ["/usr/bin/time", "-l", cli_path, "-m", str(args.model), "--offline",
                        "--device", "none", "-ngl", "0", "--no-op-offload", "-fit", "off",
                        "-c", str(CONTEXT), "-b", "128", "-ub", "128", "-t", "4", "-tb", "4",
