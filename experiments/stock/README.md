@@ -19,6 +19,8 @@ An earlier exploratory run and its raw record are [available here](results/2026-
 
 A separate [small logit-divergence pilot](results/2026-12-20-kl-pilot.md) explores sensitivity beyond exact answers. It is not a held-out evaluation.
 
+A [Q4 follow-up](results/2026-12-21-q4-repeat.md) repeated the reported divergence and tried a different requested microbatch; it did not establish a cause.
+
 The [linked-fact distractor screen](results/2026-12-20-linked-facts.md) documents where both stock configurations failed. The [direct-retrieval distractor screen](results/2026-12-20-direct-distractors.md) documents where both succeeded.
 
 ## Balanced linked-fact screen: rules fixed before running
