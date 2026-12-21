@@ -85,10 +85,17 @@ class CommittedCaseTests(unittest.TestCase):
         provenance = json.loads((HERE / "linked-distance-provenance.json").read_text())
         bases = mld.all_base_cases(mld.existing_project_names())
         rules = {n: (r, l) for n, r, l in mld.BINS}
+        self.assertEqual(mld.BLOCK_ORDER, ("T1", "A1", "B1", "A2", "T2", "B2"))
+        self.assertEqual((mld.GAP, mld.SENTENCES, mld.RENDERED_LIMIT), (12, 126, 2280))
+        self.assertEqual(mld.BINS, [("near", "zero", 0), ("mid", "min", 750), ("far", "min", 1250)])
+        self.assertEqual(provenance["rendered_prompt_limit"], mld.RENDERED_LIMIT)
+        self.assertEqual([(b["name"], b["rule"], b["raw_t2_distance_limit"]) for b in provenance["bins"]],
+                         mld.BINS)
         self.assertEqual(provenance["gap"], mld.GAP)
         self.assertEqual(provenance["sentences"], mld.SENTENCES)
         self.assertEqual(provenance["block_order"], list(mld.BLOCK_ORDER))
         self.assertEqual(provenance["splits"], mld.SPLITS)
+        max_raw = 0
         for split in mld.SPLITS:
             path = HERE / f"linked-distance-{split}-cases.json"
             self.assertEqual(provenance[f"{split}_cases_sha256"], sha256(path))
@@ -98,7 +105,17 @@ class CommittedCaseTests(unittest.TestCase):
                         {"distractors": [{k: v for k, v in d.items() if k != "tail_sentences"} for d in c["distractors"]]}
                         for c in cases]
             self.assertEqual(stripped, bases[split])
-            for case in cases:
+            for name in rules:
+                self.assertEqual(sum(c["bin"] == name for c in cases), 4 if split == "dev" else 24)
+            for case, base in zip(cases, bases[split]):
+                max_raw = max(max_raw, case["raw_prompt_tokens"])
+                tail = case["fact_tail_sentences"][1] - mld.GAP
+                self.assertGreaterEqual(tail, 0)
+                expected = mld.place(base, tail)
+                self.assertEqual(case["distractors"], expected["distractors"])
+                self.assertEqual(case["fact_tail_sentences"], expected["fact_tail_sentences"])
+                self.assertLessEqual(case["raw_prompt_tokens"] + mld.TEMPLATE_PREFIX_MAX + mld.TEMPLATE_SUFFIX_MAX,
+                                     mld.RENDERED_LIMIT)
                 rule, limit = rules[case["bin"]]
                 if rule == "min":
                     self.assertGreaterEqual(case["raw_t2_distance_tokens"], limit)
@@ -107,6 +124,7 @@ class CommittedCaseTests(unittest.TestCase):
                                      (len(mld.BLOCK_ORDER) - 1 - mld.BLOCK_ORDER.index("T2")) * mld.GAP)
                 self.assertLess(case["raw_prompt_tokens"] + 69, 8192)
                 make_prompt(case)
+        self.assertEqual(max_raw + 29, ald.OFFLINE_MAX_TOKENS)
 
 
 class StatsTests(unittest.TestCase):
@@ -148,15 +166,56 @@ def rows_for(outcomes):
 
 
 class SummaryTests(unittest.TestCase):
-    def test_pilot_gate(self):
-        rows = [{"case": f"c{i}", "bin": b, "key_type": "f16", "answer": "", "correct": i < k,
-                 "contains_expected": i < k, "error_type": "exact" if i < k else "other"}
-                for k in (6,) for i, b in enumerate(["near", "mid", "far"] * 4)]
-        self.assertTrue(ald.summarize_pilot(rows)["gate_passed"])
-        for value in (True, False):
-            for row in rows:
-                row["correct"] = value
-            self.assertFalse(ald.summarize_pilot(rows)["gate_passed"])
+    def pilot(self, score=6, wall=60):
+        rows = [{"case": f"c{i}", "bin": b, "key_type": "f16", "correct": i < score,
+                 "contains_expected": i < score, "error_type": "exact" if i < score else "other",
+                 "prefill_tokens_per_second": 70, "rendered_prompt_tokens": 2280}
+                for i, b in enumerate(["near", "mid", "far"] * 4)]
+        raw = {f"c{i}-f16.stderr": f"  {wall} real  222.08 user   1.11 sys\n   999 maximum resident set size"
+               for i in range(12)}
+        return rows, raw
+
+    def test_pilot_gates(self):
+        for score in (2, 3, 9, 10):
+            summary = ald.summarize_pilot(*self.pilot(score, 68.75))
+            self.assertEqual(summary["gate_passed"], score in (3, 9))
+            self.assertEqual(summary["all_passed"], score in (3, 9))
+            self.assertTrue(summary["budget"]["median_passed"])
+            self.assertAlmostEqual(summary["budget"]["sustained_projection_seconds"], 9054.54545, places=4)
+        slow = ald.summarize_pilot(*self.pilot(wall=68.76))
+        self.assertTrue(slow["gate_passed"])
+        self.assertFalse(slow["budget"]["median_passed"])
+        self.assertFalse(slow["all_passed"])
+
+    def test_late_slowdown_and_token_limit(self):
+        rows, raw = self.pilot()
+        for r in rows[-3:]:
+            r["prefill_tokens_per_second"] = 39
+        summary = ald.summarize_pilot(rows, raw)
+        self.assertTrue(summary["budget"]["median_passed"])
+        self.assertEqual(summary["budget"]["assumed_f16_tps"], 39)
+        self.assertFalse(summary["budget"]["sustained_passed"])
+        self.assertFalse(summary["all_passed"])
+        self.assertEqual(rows[0]["user_seconds"], 222.08)
+        rows, raw = self.pilot()
+        for row in rows:
+            row["rendered_prompt_tokens"] = 2249
+        self.assertEqual(ald.summarize_pilot(rows, raw)["budget"]["planning_tokens"], 2251)
+        rows[0]["rendered_prompt_tokens"] = 2281
+        self.assertFalse(ald.summarize_pilot(rows, raw)["all_passed"])
+
+    def test_invalid_pilot_evidence(self):
+        rows, raw = self.pilot()
+        with self.assertRaises(ValueError):
+            ald.summarize_pilot(rows[:-1], raw)
+        for bad in (0, None, float("nan")):
+            rows[0]["prefill_tokens_per_second"] = bad
+            with self.assertRaises(ValueError):
+                ald.summarize_pilot(rows, raw)
+        rows, raw = self.pilot()
+        raw["c0-f16.stderr"] = "missing timing"
+        with self.assertRaises(ValueError):
+            ald.summarize_pilot(rows, raw)
 
     def base(self):
         half = [(True, True)] * 12 + [(False, False)] * 12
