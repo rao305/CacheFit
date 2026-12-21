@@ -35,6 +35,10 @@ def make_prompt(case):
         raise ValueError(f"{case['id']}: filler must be a non-empty list of sentences")
     offset = sum(case["id"].encode()) % len(filler)
     lines = [filler[(i + offset) % len(filler)] for i in range(case["sentences"])]
+    if "fact_tail_sentences" in case:
+        return render_prompt(_place_by_tail(case, lines), case["question"])
+    if any("tail_sentences" in d for d in case.get("distractors", [])):
+        raise ValueError(f"{case['id']}: distractor tail_sentences requires fact_tail_sentences")
     # Optional per-fact positions; otherwise the first fact uses "position" and later links 0.8.
     positions = case.get("fact_positions")
     if positions is not None and len(positions) != len(case["facts"]):
@@ -46,8 +50,42 @@ def make_prompt(case):
         lines.insert(round(position * len(lines)), fact)
     for distractor in case.get("distractors", []):
         lines.insert(round(distractor["position"] * len(lines)), distractor["text"])
+    return render_prompt(lines, case["question"])
+
+
+def render_prompt(lines, question):
     return ("Read the document and answer using only its contents. Give only the answer.\n"
-            "DOCUMENT:\n" + "\n".join(lines) + "\nQUESTION: " + case["question"] + "\n")
+            "DOCUMENT:\n" + "\n".join(lines) + "\nQUESTION: " + question + "\n")
+
+
+def _place_by_tail(case, lines):
+    """Insert each item with exactly `tail` filler sentences between it and the question.
+
+    Tails count filler sentences only, so items never shift one another. Items with equal tails
+    keep their listed order (facts first, then distractors).
+    """
+    tails = case["fact_tail_sentences"]
+    if "position" in case or "fact_positions" in case:
+        raise ValueError(f"{case['id']}: use either fact_tail_sentences or fractional positions")
+    if not isinstance(tails, list) or len(tails) != len(case["facts"]):
+        raise ValueError(f"{case['id']}: fact_tail_sentences must match facts")
+    items = [(tail, fact) for tail, (fact, _) in zip(tails, case["facts"])]
+    for distractor in case.get("distractors", []):
+        if "tail_sentences" not in distractor or "position" in distractor:
+            raise ValueError(f"{case['id']}: every distractor needs tail_sentences and no position")
+        items.append((distractor["tail_sentences"], distractor["text"]))
+    for tail, _ in items:
+        if type(tail) is not int or not 0 <= tail <= len(lines):
+            raise ValueError(f"{case['id']}: tail_sentences must be integers from 0 to sentences")
+    before = {}
+    for tail, text in items:
+        before.setdefault(len(lines) - tail, []).append(text)
+    placed = []
+    for index in range(len(lines) + 1):
+        placed += before.get(index, [])
+        if index < len(lines):
+            placed.append(lines[index])
+    return placed
 
 
 def extract_answer(output):
