@@ -30,10 +30,10 @@ class GeneratorTests(unittest.TestCase):
                      **{d["role"]: d["text"] for d in case["distractors"]}}
             index = {role: lines.index(text) for role, text in texts.items()}
             order = sorted(index, key=index.get)
-            self.assertEqual(order, ["T1", "A1", "B1", "T2", "A2", "B2"])
+            self.assertEqual(order, list(mld.BLOCK_ORDER))
             for a, b in zip(order, order[1:]):
                 self.assertEqual(index[b] - index[a] - 1, mld.GAP)
-            self.assertEqual(len(lines) - 1 - index["B2"], tail)
+            self.assertEqual(len(lines) - 1 - index[mld.BLOCK_ORDER[-1]], tail)
 
     def test_splits_are_disjoint_and_deterministic(self):
         self.assertEqual(self.bases, mld.all_base_cases())
@@ -79,6 +79,7 @@ class CommittedCaseTests(unittest.TestCase):
         bases = mld.all_base_cases(mld.existing_project_names())
         rules = {n: (r, l) for n, r, l in mld.BINS}
         self.assertEqual(provenance["gap"], mld.GAP)
+        self.assertEqual(provenance["block_order"], list(mld.BLOCK_ORDER))
         self.assertEqual(provenance["splits"], mld.SPLITS)
         for split in mld.SPLITS:
             path = HERE / f"linked-distance-{split}-cases.json"
@@ -94,7 +95,8 @@ class CommittedCaseTests(unittest.TestCase):
                 if rule == "min":
                     self.assertGreaterEqual(case["raw_t2_distance_tokens"], limit)
                 else:
-                    self.assertEqual(case["fact_tail_sentences"][1], 2 * mld.GAP)
+                    self.assertEqual(case["fact_tail_sentences"][1],
+                                     (len(mld.BLOCK_ORDER) - 1 - mld.BLOCK_ORDER.index("T2")) * mld.GAP)
                 self.assertLess(case["raw_prompt_tokens"] + 69, 8192)
                 make_prompt(case)
 

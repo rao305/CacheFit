@@ -21,7 +21,7 @@
    {
     "role": "A1",
     "text": "Project Galsel uses registry key R30.",
-    "tail_sentences": 48
+    "tail_sentences": 60
    },
    {
     "role": "B1",
@@ -31,7 +31,7 @@
    {
     "role": "A2",
     "text": "Registry key R30 has storage code 9124.",
-    "tail_sentences": 12
+    "tail_sentences": 24
    },
    {
     "role": "B2",
@@ -41,12 +41,12 @@
   ],
   "question": "What is the storage code for Project Selfir? Return only the code.",
   "fact_tail_sentences": [
-   60,
-   24
+   48,
+   12
   ],
   "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 461,
-  "raw_t1_distance_tokens": 1094
+  "raw_t2_distance_tokens": 245,
+  "raw_t1_distance_tokens": 883
  },
  {
   "id": "linked-dev-valgor",
@@ -70,32 +70,32 @@
    {
     "role": "A1",
     "text": "Project Linval uses registry key R28.",
-    "tail_sentences": 110
+    "tail_sentences": 135
    },
    {
     "role": "B1",
     "text": "Project Firber uses registry key R59.",
-    "tail_sentences": 98
+    "tail_sentences": 111
    },
    {
     "role": "A2",
     "text": "Registry key R28 has storage code 8256.",
-    "tail_sentences": 74
+    "tail_sentences": 99
    },
    {
     "role": "B2",
     "text": "Registry key R59 has storage code 2586.",
-    "tail_sentences": 62
+    "tail_sentences": 75
    }
   ],
   "question": "What is the storage code for Project Valgor? Return only the code.",
   "fact_tail_sentences": [
-   122,
-   86
+   123,
+   87
   ],
   "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 1500,
-  "raw_t1_distance_tokens": 2132
+  "raw_t2_distance_tokens": 1502,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-dev-lumpel",
@@ -119,32 +119,32 @@
    {
     "role": "A1",
     "text": "Project Wentor uses registry key R77.",
-    "tail_sentences": 200
+    "tail_sentences": 225
    },
    {
     "role": "B1",
     "text": "Project Rosfir uses registry key R90.",
-    "tail_sentences": 188
+    "tail_sentences": 201
    },
    {
     "role": "A2",
     "text": "Registry key R77 has storage code 2395.",
-    "tail_sentences": 164
+    "tail_sentences": 189
    },
    {
     "role": "B2",
     "text": "Registry key R90 has storage code 2539.",
-    "tail_sentences": 152
+    "tail_sentences": 165
    }
   ],
   "question": "What is the storage code for Project Lumpel? Return only the code.",
   "fact_tail_sentences": [
-   212,
-   176
+   213,
+   177
   ],
   "raw_prompt_tokens": 3956,
-  "raw_t2_distance_tokens": 3007,
-  "raw_t1_distance_tokens": 3638
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-dev-quingal",
@@ -168,7 +168,7 @@
    {
     "role": "A1",
     "text": "Project Fengor uses registry key R54.",
-    "tail_sentences": 48
+    "tail_sentences": 60
    },
    {
     "role": "B1",
@@ -178,7 +178,7 @@
    {
     "role": "A2",
     "text": "Registry key R54 has storage code 9217.",
-    "tail_sentences": 12
+    "tail_sentences": 24
    },
    {
     "role": "B2",
@@ -188,12 +188,12 @@
   ],
   "question": "What is the storage code for Project Quingal? Return only the code.",
   "fact_tail_sentences": [
-   60,
-   24
+   48,
+   12
   ],
   "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 462,
-  "raw_t1_distance_tokens": 1097
+  "raw_t2_distance_tokens": 248,
+  "raw_t1_distance_tokens": 885
  },
  {
   "id": "linked-dev-dordor",
@@ -217,32 +217,32 @@
    {
     "role": "A1",
     "text": "Project Cordal uses registry key R86.",
-    "tail_sentences": 110
+    "tail_sentences": 135
    },
    {
     "role": "B1",
     "text": "Project Holzan uses registry key R87.",
-    "tail_sentences": 98
+    "tail_sentences": 111
    },
    {
     "role": "A2",
     "text": "Registry key R86 has storage code 8297.",
-    "tail_sentences": 74
+    "tail_sentences": 99
    },
    {
     "role": "B2",
     "text": "Registry key R87 has storage code 8972.",
-    "tail_sentences": 62
+    "tail_sentences": 75
    }
   ],
   "question": "What is the storage code for Project Dordor? Return only the code.",
   "fact_tail_sentences": [
-   122,
-   86
+   123,
+   87
   ],
   "raw_prompt_tokens": 3960,
-  "raw_t2_distance_tokens": 1500,
-  "raw_t1_distance_tokens": 2136
+  "raw_t2_distance_tokens": 1503,
+  "raw_t1_distance_tokens": 2143
  },
  {
   "id": "linked-dev-celkir",
@@ -266,32 +266,32 @@
    {
     "role": "A1",
     "text": "Project Norbar uses registry key R28.",
-    "tail_sentences": 200
+    "tail_sentences": 225
    },
    {
     "role": "B1",
     "text": "Project Quinquin uses registry key R91.",
-    "tail_sentences": 188
+    "tail_sentences": 201
    },
    {
     "role": "A2",
     "text": "Registry key R28 has storage code 8615.",
-    "tail_sentences": 164
+    "tail_sentences": 189
    },
    {
     "role": "B2",
     "text": "Registry key R91 has storage code 8156.",
-    "tail_sentences": 152
+    "tail_sentences": 165
    }
   ],
   "question": "What is the storage code for Project Celkir? Return only the code.",
   "fact_tail_sentences": [
-   212,
-   176
+   213,
+   177
   ],
   "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 3007,
-  "raw_t1_distance_tokens": 3643
+  "raw_t2_distance_tokens": 3009,
+  "raw_t1_distance_tokens": 3648
  },
  {
   "id": "linked-dev-bardor",
@@ -315,7 +315,7 @@
    {
     "role": "A1",
     "text": "Project Rosbar uses registry key R93.",
-    "tail_sentences": 48
+    "tail_sentences": 60
    },
    {
     "role": "B1",
@@ -325,7 +325,7 @@
    {
     "role": "A2",
     "text": "Registry key R93 has storage code 5842.",
-    "tail_sentences": 12
+    "tail_sentences": 24
    },
    {
     "role": "B2",
@@ -335,12 +335,12 @@
   ],
   "question": "What is the storage code for Project Bardor? Return only the code.",
   "fact_tail_sentences": [
-   60,
-   24
+   48,
+   12
   ],
   "raw_prompt_tokens": 3959,
-  "raw_t2_distance_tokens": 461,
-  "raw_t1_distance_tokens": 1097
+  "raw_t2_distance_tokens": 248,
+  "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-dev-bercor",
@@ -364,32 +364,32 @@
    {
     "role": "A1",
     "text": "Project Valzan uses registry key R94.",
-    "tail_sentences": 110
+    "tail_sentences": 135
    },
    {
     "role": "B1",
     "text": "Project Lumdal uses registry key R62.",
-    "tail_sentences": 98
+    "tail_sentences": 111
    },
    {
     "role": "A2",
     "text": "Registry key R94 has storage code 6795.",
-    "tail_sentences": 74
+    "tail_sentences": 99
    },
    {
     "role": "B2",
     "text": "Registry key R62 has storage code 6579.",
-    "tail_sentences": 62
+    "tail_sentences": 75
    }
   ],
   "question": "What is the storage code for Project Bercor? Return only the code.",
   "fact_tail_sentences": [
-   122,
-   86
+   123,
+   87
   ],
   "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2134
+  "raw_t2_distance_tokens": 1505,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-dev-holtor",
@@ -413,32 +413,32 @@
    {
     "role": "A1",
     "text": "Project Dorlin uses registry key R76.",
-    "tail_sentences": 200
+    "tail_sentences": 225
    },
    {
     "role": "B1",
     "text": "Project Torbar uses registry key R95.",
-    "tail_sentences": 188
+    "tail_sentences": 201
    },
    {
     "role": "A2",
     "text": "Registry key R76 has storage code 7682.",
-    "tail_sentences": 164
+    "tail_sentences": 189
    },
    {
     "role": "B2",
     "text": "Registry key R95 has storage code 6872.",
-    "tail_sentences": 152
+    "tail_sentences": 165
    }
   ],
   "question": "What is the storage code for Project Holtor? Return only the code.",
   "fact_tail_sentences": [
-   212,
-   176
+   213,
+   177
   ],
   "raw_prompt_tokens": 3957,
-  "raw_t2_distance_tokens": 3007,
-  "raw_t1_distance_tokens": 3638
+  "raw_t2_distance_tokens": 3010,
+  "raw_t1_distance_tokens": 3645
  },
  {
   "id": "linked-dev-dalgal",
@@ -462,7 +462,7 @@
    {
     "role": "A1",
     "text": "Project Linpel uses registry key R17.",
-    "tail_sentences": 48
+    "tail_sentences": 60
    },
    {
     "role": "B1",
@@ -472,7 +472,7 @@
    {
     "role": "A2",
     "text": "Registry key R17 has storage code 8725.",
-    "tail_sentences": 12
+    "tail_sentences": 24
    },
    {
     "role": "B2",
@@ -482,12 +482,12 @@
   ],
   "question": "What is the storage code for Project Dalgal? Return only the code.",
   "fact_tail_sentences": [
-   60,
-   24
+   48,
+   12
   ],
   "raw_prompt_tokens": 3961,
-  "raw_t2_distance_tokens": 461,
-  "raw_t1_distance_tokens": 1094
+  "raw_t2_distance_tokens": 245,
+  "raw_t1_distance_tokens": 884
  },
  {
   "id": "linked-dev-fircor",
@@ -511,32 +511,32 @@
    {
     "role": "A1",
     "text": "Project Kirquin uses registry key R49.",
-    "tail_sentences": 110
+    "tail_sentences": 135
    },
    {
     "role": "B1",
     "text": "Project Celzan uses registry key R81.",
-    "tail_sentences": 98
+    "tail_sentences": 111
    },
    {
     "role": "A2",
     "text": "Registry key R49 has storage code 5437.",
-    "tail_sentences": 74
+    "tail_sentences": 99
    },
    {
     "role": "B2",
     "text": "Registry key R81 has storage code 4573.",
-    "tail_sentences": 62
+    "tail_sentences": 75
    }
   ],
   "question": "What is the storage code for Project Fircor? Return only the code.",
   "fact_tail_sentences": [
-   122,
-   86
+   123,
+   87
   ],
   "raw_prompt_tokens": 3962,
-  "raw_t2_distance_tokens": 1502,
-  "raw_t1_distance_tokens": 2134
+  "raw_t2_distance_tokens": 1505,
+  "raw_t1_distance_tokens": 2141
  },
  {
   "id": "linked-dev-barfen",
@@ -560,31 +560,31 @@
    {
     "role": "A1",
     "text": "Project Wenbar uses registry key R39.",
-    "tail_sentences": 200
+    "tail_sentences": 225
    },
    {
     "role": "B1",
     "text": "Project Wenlin uses registry key R43.",
-    "tail_sentences": 188
+    "tail_sentences": 201
    },
    {
     "role": "A2",
     "text": "Registry key R39 has storage code 7841.",
-    "tail_sentences": 164
+    "tail_sentences": 189
    },
    {
     "role": "B2",
     "text": "Registry key R43 has storage code 8714.",
-    "tail_sentences": 152
+    "tail_sentences": 165
    }
   ],
   "question": "What is the storage code for Project Barfen? Return only the code.",
   "fact_tail_sentences": [
-   212,
-   176
+   213,
+   177
   ],
   "raw_prompt_tokens": 3958,
-  "raw_t2_distance_tokens": 3007,
-  "raw_t1_distance_tokens": 3638
+  "raw_t2_distance_tokens": 3008,
+  "raw_t1_distance_tokens": 3644
  }
 ]
