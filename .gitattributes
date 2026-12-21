@@ -1,0 +1,4 @@
+# Language stats: count the C/assembly kernel, not the experiment harnesses.
+experiments/** linguist-detectable=false
+replay/** linguist-detectable=false
+scripts/*.py linguist-detectable=false
