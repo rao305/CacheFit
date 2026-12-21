@@ -36,3 +36,17 @@ Results: the [balanced linked-fact screen](results/2026-12-20-balanced-linked.md
 `heldout-linked-cases.json`, produced by `make_heldout_cases.py` (seed 77031), was generated and committed before any held-out run. It uses names, locker and badge identifiers, question wording and filler sentences that do not occur in the development cases. It keeps the four link layouts and the two lengths, each layout appearing twice at each length. The same rules as the balanced screen apply: the set is informative only if FP16 scores 4–14 of 16, and discordant pairs are reported without claiming significance. The cases have not been tuned on any held-out output.
 
 Result: the [held-out screen](results/2026-12-20-heldout-linked.md) gave FP16 10/16 and Q8 11/16, with no FP16-correct, Q8-wrong pair.
+
+## Counting captured chat prompts
+
+The raw prompt lengths in the archived reports exclude chat templating. For a new run, use the pinned `llama-cli` with `--log-prompts-dir` to capture the actual rendered prompt, keeping a separate log directory for each case and cache mode so the generated filenames can be mapped to cases. These logs contain full prompt text; review them before sharing. Then count the captured files without reconstructing the template:
+
+```sh
+python3 experiments/stock/count_logged_prompts.py \
+  --model /path/to/qwen.gguf --tokenizer /path/to/llama-tokenize \
+  --output /path/to/new-counts.json /path/to/logged-prompt.txt
+```
+
+The tool requires the pinned model checksum and tokenizer commit, records the tokenizer binary checksum and each prompt checksum, and rejects an existing output file. It accepts multiple prompt files with distinct filenames. Associate the generated filenames with cases in the experiment record: the tool does not infer that mapping. A matching commit is not a complete dynamic-library build pin. The existing runner does not yet collect these logs automatically, and archived runs did not capture them; do not relabel their raw prompt counts as actual inference counts.
+
+A short local CPU probe with the pinned model and build captured the CLI's rendered Qwen prompt for `Return the word blue.`. Tokenizing the captured bytes with the matching tool gave 34 tokens. A separate server request with the same system and user messages produced a byte-identical logged prompt and reported 34 input tokens in its response. The [probe record](results/2026-12-21-token-count-probe.json) preserves the rendered bytes, token IDs, server usage, settings and environment. This checks one simple prompt, not every case or configuration; special-token handling and byte-level differences matter. No timing or accuracy conclusion is drawn from this probe.
