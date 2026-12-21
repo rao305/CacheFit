@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="178" viewBox="0 0 760 178" role="img" aria-labelledby="title desc">
+  <title id="title">Two paths to attention scores</title>
+  <desc id="desc">SDOT scores older packed keys directly with a quantized query. Recent keys retain FP16 precision and use the FP32 query.</desc>
+  <rect width="760" height="178" rx="12" fill="#f4f7fb"/>
+  <g fill="none" stroke="#5a7187" stroke-width="2" stroke-linejoin="round">
+    <path d="M242 49h54l-7 -7m7 7-7 7 M242 129h54l-7 -7m7 7-7 7"/>
+    <path d="M503 49h41v80h-41 M544 89h40l-7 -7m7 7-7 7"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">
+    <g fill="#00675d">
+      <text x="22" y="38">Older keys · INT8</text>
+      <path d="M23 65h204" stroke="#00796d" stroke-width="23" stroke-dasharray="9 4"/>
+      <rect x="308" y="17" width="195" height="64" rx="8" fill="#d6f1eb"/>
+      <text x="405" y="44" text-anchor="middle">SDOT</text>
+      <text x="405" y="66" text-anchor="middle" font-weight="normal" font-size="17">INT8 query</text>
+    </g>
+    <g fill="#284e76">
+      <text x="22" y="118">Recent keys · FP16</text>
+      <path d="M23 145h204" stroke="#44668c" stroke-width="23" stroke-dasharray="22 4"/>
+      <rect x="308" y="97" width="195" height="64" rx="8" fill="#e0eaf6"/>
+      <text x="405" y="124" text-anchor="middle">Dot product</text>
+      <text x="405" y="146" text-anchor="middle" font-weight="normal" font-size="17">FP32 query</text>
+    </g>
+    <rect x="596" y="56" width="142" height="66" rx="8" fill="#142e47"/>
+    <text x="667" y="85" text-anchor="middle" fill="white">Attention</text>
+    <text x="667" y="107" text-anchor="middle" fill="white">scores</text>
+  </g>
+</svg>
