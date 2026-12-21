@@ -1,27 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="238" viewBox="0 0 760 238" role="img" aria-labelledby="title desc">
-  <title id="title">Standalone scoring on Apple M5 Pro</title>
-  <desc id="desc">Apple M5 Pro, 1,048,576 keys, head dimension 128, one thread. Median nanoseconds per token. FP16 NEON 5.555, packed INT8 SDOT assembly 2.191, a 2.54× ratio. Query conversion is outside the timer.</desc>
-  <rect width="760" height="238" rx="12" fill="#f4f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
+  <title id="title">Standalone key scoring on Apple M5 Pro</title>
+  <desc id="desc">Apple M5 Pro, 1,048,576 keys, head dimension 128, one thread, median of 15 trials. FP16 NEON 5.555 ns/key. INT8 SDOT 2.191 ns/key, a 2.54× speedup vs. tested FP16. INT8 query quantized before timing.</desc>
+  <rect width="760" height="260" rx="12" fill="#f4f7fb"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#142e47">
-    <text x="22" y="32" font-size="19" font-weight="bold">Median ns per key (token)</text>
-    <text x="738" y="32" text-anchor="end" font-size="17" fill="#425a72">Query conversion excluded · Lower is better</text>
-    <path d="M240 53v115 M390 53v115 M540 53v115 M690 53v115" stroke="#ccd8e4"/>
+    <text x="22" y="32" font-size="19" font-weight="bold">Median ns/key · lower is better</text>
+    <text x="738" y="32" text-anchor="end" font-size="19" font-weight="bold" fill="#00675d">2.54× speedup vs. tested FP16</text>
+    <path d="M240 53v115 M370 53v115 M500 53v115 M630 53v115" stroke="#ccd8e4"/>
     <g font-size="16" text-anchor="middle" fill="#425a72">
-      <text x="240" y="191">0</text><text x="390" y="191">2</text>
-      <text x="540" y="191">4</text><text x="690" y="191">6</text>
+      <text x="240" y="191">0</text><text x="370" y="191">2</text>
+      <text x="500" y="191">4</text><text x="630" y="191">6</text>
     </g>
     <g font-size="19" font-weight="bold">
       <text x="22" y="75">FP16 keys</text>
-      <text x="22" y="137">Packed INT8 keys</text>
-      <rect x="240" y="61" width="416.625" height="36" rx="4" fill="#44668c"/>
-      <rect x="240" y="123" width="164.325" height="36" rx="4" fill="#00796d"/>
-      <text x="669" y="86">5.555</text>
-      <text x="417" y="148" fill="#00675d">2.191 · 2.54× lower</text>
+      <text x="22" y="137">INT8 keys</text>
+      <rect x="240" y="61" width="361.075" height="36" rx="4" fill="#44668c"/>
+      <rect x="240" y="123" width="142.415" height="36" rx="4" fill="#00796d"/>
+      <text x="612" y="86">5.555 ns/key</text>
+      <text x="394" y="148" fill="#00675d">2.191 ns/key</text>
     </g>
     <g font-size="16" fill="#425a72">
       <text x="22" y="97">NEON · FP32 query</text>
-      <text x="22" y="159">SDOT assembly · INT8 query</text>
+      <text x="22" y="159">SDOT · INT8 query</text>
     </g>
     <text x="22" y="222" font-size="15" fill="#425a72">Apple M5 Pro · 1,048,576 keys · head dim 128 · 1 thread · median of 15 trials</text>
+    <text x="22" y="244" font-size="15" fill="#425a72">INT8 query quantized before timing · scoring kernel only, not full-model inference</text>
   </g>
 </svg>

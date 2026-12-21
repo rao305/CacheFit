@@ -1,4 +1,4 @@
-# Standalone release complete; llama.cpp integration not pursued.
+# Standalone project complete; llama.cpp integration not pursued.
 
 The [report](report.md) covers the completed stock feasibility and standalone milestones. [Open locally](../replay/index.html) to explore the recorded results.
 
