@@ -18,19 +18,20 @@ class TokenCountTests(unittest.TestCase):
 
     def test_case_log_mapping_and_ambiguous_log_rejection(self):
         with tempfile.TemporaryDirectory() as tmp:
+            guard = mock.Mock()
             log_dir = Path(tmp) / 'prompt-logs' / 'case-f16'
             log_dir.mkdir(parents=True)
             with self.assertRaises(ValueError):
-                count_logged_prompt(log_dir, 'tokenizer', 'model')
+                count_logged_prompt(log_dir, 'tokenizer', 'model', guard)
             (log_dir / 'one.txt').write_text('rendered')
-            with mock.patch('run.subprocess.run') as call:
-                call.return_value.stdout = '[1, 2, 3]\n'
-                result = count_logged_prompt(log_dir, 'tokenizer', 'model')
+            guard.run.return_value = '[1, 2, 3]\n'
+            result = count_logged_prompt(log_dir, 'tokenizer', 'model', guard)
+            guard.run.assert_called_once()
             self.assertEqual(result['prompt_tokens'], 3)
             self.assertEqual(result['rendered_prompt_log'], 'prompt-logs/case-f16/one.txt')
             (log_dir / 'two.txt').write_text('extra')
             with self.assertRaises(ValueError):
-                count_logged_prompt(log_dir, 'tokenizer', 'model')
+                count_logged_prompt(log_dir, 'tokenizer', 'model', guard)
 
 
 if __name__ == '__main__':

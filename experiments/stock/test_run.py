@@ -115,10 +115,9 @@ class StockEvaluationTests(unittest.TestCase):
             parse_probe(output.replace("offloaded 0/29", "offloaded 1/29"), "q8_0")
 
     def test_probe_accepts_only_complete_cpu_layer_assignments(self):
-        output = ("print_info: n_layer = 2\n"
-                  "load_tensors: layer 0 assigned to device CPU, is_swa = 0\n"
-                  "load_tensors: layer 1 assigned to device CPU, is_swa = 0\n"
-                  "load_tensors: layer 2 assigned to device CPU, is_swa = 0\n"
+        layers = "".join(f"load_tensors: layer {i} assigned to device CPU, is_swa = 0\n"
+                         for i in range(29))
+        output = ("print_info: n_layer = 28\n" + layers +
                   "llama_context: flash_attn = disabled\n"
                   "llama_kv_cache: CPU KV buffer size = 224.00 MiB\n"
                   "llama_kv_cache: K (f16): 112.00 MiB, V (f16): 112.00 MiB\n")
@@ -180,6 +179,7 @@ class StockEvaluationTests(unittest.TestCase):
                                    side_effect=lambda cmd, **_: f"commit {run.RUNTIME_COMMIT}" if "--version" in cmd else "0"), \
                  mock.patch.object(run, "inspect_runtime", return_value={}), \
                  mock.patch.object(run, "swapouts", return_value=0), \
+                 mock.patch.object(run, "running_pids", return_value={}), \
                  mock.patch.object(run, "swap_used_mib", return_value=0.0), \
                  mock.patch.object(run, "run_cases", side_effect=RuntimeError("swapping began; stopping")):
                 with self.assertRaises(RuntimeError):
