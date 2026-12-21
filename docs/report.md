@@ -39,6 +39,8 @@ The environment captured by the reproduce run is in [`results/2026-12-20-reprodu
 
 Each screen is a set of synthetic documents with a question. Every case was run once per cache mode with greedy decoding and scored by strict exact match. The decision rules were committed in `dbbd6d7` before the balanced and held-out runs: a set is informative only if FP16 scores 4–14 of 16, discordant pairs are reported, and no significance is claimed at this size.
 
+The archived screens used the runner versions identified by the checksums in their records. The current runner includes subsequent swap-monitoring and scoring fixes; its optional stock reproduction path has not been rerun end to end with those changes.
+
 | Screen (raw record) | Role | Cases | Prompt tokens | FP16 | Q8 | FP16-only correct | Q8-only correct |
 |---|---|---|---|---|---|---|---|
 | [Direct retrieval with near-miss codes](../experiments/stock/results/2026-12-20-direct-distractors.md) | development | 12 | ~2.6K / 4.4K | 12 | 12 | 0 | 0 |
@@ -106,7 +108,7 @@ scripts/reproduce.sh /tmp/cachefit-repro
 scripts/reproduce.sh /tmp/cachefit-repro --model /path/to/qwen2.5-1.5b-instruct-q4_k_m.gguf --cli "$(command -v llama-cli)"
 ```
 
-The script refuses an existing output directory, records the environment, and writes CSVs and logs. Its standalone measurements do not automatically monitor swap or memory pressure: monitor the machine and stop the run if swapping begins or memory pressure is sustained. The stock runner checks the model checksum and runtime commit, alternates cache order, and monitors swap and memory pressure during inference; it also stops a case after ten minutes. Individual screens can be rerun with `python3 experiments/stock/run.py --cases ...`; see [`experiments/stock/README.md`](../experiments/stock/README.md).
+The script refuses an existing output directory, records the environment, and writes CSVs and logs. Its standalone measurements do not automatically monitor swap or memory pressure: monitor the machine and stop the run if swapping begins or memory pressure is sustained. The stock runner checks the model checksum and runtime commit, alternates cache order, and monitors swapouts and memory pressure during inference; it also stops a case after ten minutes. Individual screens can be rerun with `python3 experiments/stock/run.py --cases ...`; see [`experiments/stock/README.md`](../experiments/stock/README.md).
 
 ## Status
 

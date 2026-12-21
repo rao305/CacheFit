@@ -59,18 +59,58 @@ def extract_answer(output):
     return match.group(1).strip(), float(match.group(2)), float(match.group(3))
 
 
+def _tokens(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
 def matches(answer, expected):
     # Exact match after case, punctuation and whitespace normalization; no substring credit.
-    normalize = lambda s: " ".join(re.findall(r"[a-z0-9]+", s.lower()))
-    return normalize(answer) == normalize(", ".join(expected))
+    return _tokens(answer) == _tokens(", ".join(expected))
 
 
-def swap_used():
-    output = subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True)
-    match = re.search(r"used =\s*([0-9.]+)([MG])", output)
+def contains_expected(answer, expected):
+    """Secondary score: every expected answer appears, in order, as whole normalized tokens.
+
+    Unlike `matches`, this tolerates explanatory wording around the answer. It is not a
+    semantic judge: an answer that names the right value alongside wrong ones still passes.
+    """
+    words = _tokens(answer)
+    start = 0
+    for item in expected:
+        target = _tokens(item)
+        if not target:
+            raise ValueError("expected answers must contain letters or digits")
+        for i in range(start, len(words) - len(target) + 1):
+            if words[i:i + len(target)] == target:
+                start = i + len(target)
+                break
+        else:
+            return False
+    return True
+
+
+def parse_swap_used_mib(output):
+    match = re.search(r"used =\s*([0-9.]+)([KMG])", output)
     if not match:
         raise RuntimeError("Cannot determine swap usage")
-    return float(match.group(1))
+    return float(match.group(1)) * {"K": 1 / 1024, "M": 1, "G": 1024}[match.group(2)]
+
+
+def parse_swapouts(output):
+    match = re.search(r"^Swapouts:\s*(\d+)\.?\s*$", output, re.MULTILINE)
+    if not match:
+        raise RuntimeError("Cannot determine swapouts")
+    return int(match.group(1))
+
+
+def swap_used_mib():
+    return parse_swap_used_mib(subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True))
+
+
+def swapouts():
+    # A cumulative counter: an increase means pages were swapped out during the run.
+    # Allocated swap alone can persist long after unrelated earlier pressure.
+    return parse_swapouts(subprocess.check_output(["vm_stat"], text=True))
 
 
 def free_memory_percent():
@@ -122,8 +162,6 @@ def main():
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("this experiment currently requires macOS")
-    if swap_used() != 0:
-        parser.error("swap is in use; stop before benchmarking")
     if free_memory_percent() < 10:
         parser.error("memory pressure is high; stop before benchmarking")
     model_hash = sha256(args.model)
@@ -136,6 +174,9 @@ def main():
     if f"commit {RUNTIME_COMMIT}" not in version:
         parser.error(f"llama-cli must report commit {RUNTIME_COMMIT}")
     cases = json.loads(args.cases.read_text())
+    # Probe before creating the output directory so a failed probe leaves nothing behind.
+    runtime_probe = {mode: inspect_runtime(cli_path, args.model, mode) for mode in ("f16", "q8_0")}
+    baseline_swapouts = swapouts()
     args.output.mkdir(parents=True, exist_ok=False)
     metadata = {
         "model_sha256": model_hash,
@@ -152,17 +193,36 @@ def main():
         "note": "Exploratory synthetic cases; one run per configuration and case.",
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "status": "running",
-        "runtime_probe": {mode: inspect_runtime(cli_path, args.model, mode) for mode in ("f16", "q8_0")},
+        "runtime_probe": runtime_probe,
+        "swap_used_mib_at_start": swap_used_mib(),
+        "swapouts_at_start": baseline_swapouts,
     }
-    (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    write_metadata = lambda: (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    write_metadata()
+    try:
+        records = run_cases(args, cli_path, cases, baseline_swapouts)
+    except BaseException as error:
+        metadata["status"] = "aborted"
+        metadata["abort_reason"] = f"{type(error).__name__}: {error}"
+        metadata["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        write_metadata()
+        raise
+    metadata["status"] = "complete"
+    metadata["swapouts_at_finish"] = swapouts()
+    metadata["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    write_metadata()
+    print(f"Wrote {len(records)} results to {args.output}")
+
+
+def run_cases(args, cli_path, cases, baseline_swapouts):
     records = []
     for index, case in enumerate(cases):
         prompt_path = args.output / (case["id"] + ".txt")
         prompt_path.write_text(make_prompt(case))
         # Alternate order to reduce, but not eliminate, order effects.
         for mode in (["f16", "q8_0"] if index % 2 == 0 else ["q8_0", "f16"]):
-            if swap_used() != 0:
-                raise RuntimeError("swap in use; stopping")
+            if swapouts() != baseline_swapouts:
+                raise RuntimeError("swapping began; stopping")
             command = ["/usr/bin/time", "-l", cli_path, "-m", str(args.model), "--offline",
                        "--device", "none", "-ngl", "0", "--no-op-offload", "-fit", "off",
                        "-c", str(CONTEXT), "-b", "128", "-ub", "128", "-t", "4", "-tb", "4",
@@ -180,7 +240,7 @@ def main():
                     while proc.poll() is None:
                         time.sleep(2)
                         low_memory_samples = low_memory_samples + 1 if free_memory_percent() < 10 else 0
-                        if swap_used() != 0 or low_memory_samples >= 3 or time.monotonic() - start > 600:
+                        if swapouts() != baseline_swapouts or low_memory_samples >= 3 or time.monotonic() - start > 600:
                             raise RuntimeError("swap, sustained memory pressure, or timeout; stopped")
                 finally:
                     if proc.poll() is None:
@@ -196,14 +256,12 @@ def main():
             expected = case.get("answers", [fact[1] for fact in case["facts"]])
             records.append({"case": case["id"], "key_type": mode, "answer": answer,
                             "expected": expected, "correct": matches(answer, expected),
+                            "contains_expected": contains_expected(answer, expected),
                             "prefill_tokens_per_second": prefill_tps,
                             "decode_tokens_per_second": decode_tps, "peak_rss_bytes": int(rss.group(1)),
                             "command": command})
             (args.output / "results.json").write_text(json.dumps(records, indent=2) + "\n")
-    metadata["status"] = "complete"
-    metadata["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    print(f"Wrote {len(records)} results to {args.output}")
+    return records
 
 
 if __name__ == "__main__":
