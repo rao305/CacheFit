@@ -39,7 +39,9 @@ Result: the [held-out screen](results/2026-12-20-heldout-linked.md) gave FP16 10
 
 ## Counting captured chat prompts
 
-The raw prompt lengths in the archived reports exclude chat templating. For a new run, use the pinned `llama-cli` with `--log-prompts-dir` to capture the actual rendered prompt, keeping a separate log directory for each case and cache mode so the generated filenames can be mapped to cases. These logs contain full prompt text; review them before sharing. Then count the captured files without reconstructing the template:
+The raw prompt lengths in the archived reports exclude chat templating. For a new run, pass `--tokenizer /path/to/llama-tokenize` to the runner. It captures each rendered prompt in a separate case/mode directory and records its token count, checksum and relative path in each result, along with tokenizer version and checksum in metadata. Both binaries must report the pinned commit. The logs contain full prompt text; review them before sharing. Logging and tokenization add overhead, so do not use this mode to make latency claims. A [two-mode smoke run](results/2026-12-21-token-count-smoke.json) recorded 144 tokens in each mode for one synthetic case.
+
+To count already captured prompt files separately:
 
 ```sh
 python3 experiments/stock/count_logged_prompts.py \
@@ -47,6 +49,6 @@ python3 experiments/stock/count_logged_prompts.py \
   --output /path/to/new-counts.json /path/to/logged-prompt.txt
 ```
 
-The tool requires the pinned model checksum and tokenizer commit, records the tokenizer binary checksum and each prompt checksum, and rejects an existing output file. It accepts multiple prompt files with distinct filenames. Associate the generated filenames with cases in the experiment record: the tool does not infer that mapping. A matching commit is not a complete dynamic-library build pin. The existing runner does not yet collect these logs automatically, and archived runs did not capture them; do not relabel their raw prompt counts as actual inference counts.
+The tool requires the pinned model checksum and tokenizer commit, records the tokenizer binary checksum and each prompt checksum, and rejects an existing output file. It accepts multiple prompt files with distinct filenames. Associate standalone log filenames with cases in the experiment record: the standalone tool does not infer that mapping. A matching commit is not a complete dynamic-library build pin. Archived runs did not capture rendered prompt logs; do not relabel their raw prompt counts as actual inference counts.
 
 A short local CPU probe with the pinned model and build captured the CLI's rendered Qwen prompt for `Return the word blue.`. Tokenizing the captured bytes with the matching tool gave 34 tokens. A separate server request with the same system and user messages produced a byte-identical logged prompt and reported 34 input tokens in its response. The [probe record](results/2026-12-21-token-count-probe.json) preserves the rendered bytes, token IDs, server usage, settings and environment. This checks one simple prompt, not every case or configuration; special-token handling and byte-level differences matter. No timing or accuracy conclusion is drawn from this probe.
