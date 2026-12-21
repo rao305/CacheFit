@@ -1,42 +1,48 @@
 # CacheFit
 
-CacheFit is a CPU-only research project investigating whether an age-based, mixed-precision key cache and an inspectable ARM64 attention-score kernel can offer a useful tradeoff on Apple Silicon. It is not an inference implementation.
+CacheFit is a standalone Apple Silicon experiment: score attention keys directly from packed INT8 data instead of unpacking them first.
 
-The proposed cache retains recent keys in FP16, stores older keys in INT8, and keeps values in FP16. The kernel must read compressed keys without reconstructing the whole old cache. KV quantization and recent full-precision windows are established ideas; the project's contribution is its implementation and evaluation.
+**2.54× faster key scoring on an M5 Pro: 5.555 → 2.191 ns/key** for the tested FP16 NEON and INT8 SDOT paths. This measures one kernel, not full-model inference. The INT8 query was quantized before timing.
 
-**Result:** the project is published as a standalone result; see **[the report](docs/report.md)**. By maintainer decision, llama.cpp integration was not pursued. In short:
+[Benchmark](docs/report.md#standalone-kernel) · [Run it locally](#run-it-locally) · [Read the technical report](docs/report.md)
 
-- The packed INT8 key cache and its NEON and handwritten AArch64 scoring kernels work, and they are tested against a portable reference. The SDOT kernel scores keys about 2.5× faster than FP16 keys in an isolated microbenchmark. That says nothing about model inference speed.
-- In stock llama.cpp, Q8 keys reserve 23.4% less KV memory than FP16 and showed no recall penalty on the original development and held-out synthetic screens.
-- The FP16 recent window, the part that distinguishes CacheFit from stock `q8_0`, showed no demonstrated benefit.
+![Median nanoseconds per key on Apple M5 Pro, 1,048,576 keys, head dimension 128, one thread. FP16 NEON 5.555 ns/key. INT8 SDOT 2.191 ns/key, a 2.54× speedup vs. tested FP16.](docs/images/scoring.svg)
 
-**[Stock follow-up · 2026-12-21 UTC](docs/report.md#stock-follow-up)**
+Headline configuration: 1,048,576 keys, head dimension 128, one thread, median of 15 trials. The [full table](docs/report.md#standalone-kernel) also covers 4,096 and 262,144 keys.
 
-- [Controlled CPU timing](docs/report.md#controlled-cpu-timing) found lower prefill and higher decode throughput with Q8 keys. These stock runs demonstrate neither a CacheFit inference speedup nor a recent-window benefit.
-- [Held-out shift notes](docs/report.md#held-out-shift-notes) exposed a weak baseline. FP16 failed the reliability gate, so matching Q8 answers cannot establish equivalence.
-- [Candidate scoring](docs/report.md#candidate-scoring) found a larger Q8 margin on one development prompt. The result does not establish a general quality improvement.
-- The [window-distance screen](docs/report.md#window-distance-screen) scored FP16 24/24 and Q8 24/24 at rendered distances of 51–55 to 6,149–6,166 tokens. This ceiling result shows no distance-dependent Q8 error at this difficulty and is not evidence for or against an FP16 window, which stock llama.cpp lacks.
+## What I built
 
-No integrated model exists. Open [the static replay](replay/index.html) locally to explore recorded results; it does not run a model or benchmark. `scripts/reproduce.sh` reproduces the standalone measurements.
+![Older packed INT8 keys and an INT8 query feed SDOT. Recent FP16 keys use the original FP32 query. Both paths produce attention scores.](docs/images/key-paths.svg)
 
-The replay is generated from committed records with `python3 replay/generate.py`; run `python3 replay/generate.py --check` to verify it is up to date.
+Recent keys stay in an FP16 ring buffer. Older keys are packed once into blocks of 32 INT8 values with an FP16 scale. The ARM64 `SDOT` instruction multiplies and sums groups of INT8 values directly, so the packed keys never have to be unpacked.
 
-## Standalone reference
+[Handwritten assembly](src/score_q8q_aarch64.S) · [C reference](src/score.c#L38) · [Scoring tests](tests/test_score.c) · [Cache tests](tests/test_cachefit.c)
 
-`src/cachefit.c` implements a single-head cache: an FP16 recent window, older keys packed once into INT8 blocks with FP16 scales, FP16 values, scoring directly on packed keys, and an FP32 dense reference. The format is defined in [decision 0001](docs/decisions/0001-int8-key-format.md). Build and test with CMake:
+## Run it locally
+
+Apple Silicon, no model download. Needs the Xcode Command Line Tools and CMake 3.20 or newer. This **smoke test** builds, runs the correctness tests and runs a small 4,096-key benchmark:
 
 ```sh
-cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
-./build/cachefit_error_report   # attention-output error on seeded synthetic fixtures
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/cachefit_bench 128 4096 15
 ```
 
-The error report uses synthetic Gaussian data. It measures numerical error, not model recall or speed.
+**Headline benchmark** (1,048,576 keys: 256 MiB of FP16 keys plus 136 MiB of packed INT8 keys). Stop if the Mac starts swapping:
 
-On Apple Silicon, `./build/cachefit_bench [head_dim] [tokens] [trials]` times the scoring kernels. Two scoring modes exist: FP32 query (exact to the packed keys; slower than FP16 keys, see [results](docs/results/2026-12-20-kernel-bench.md)) and per-block INT8 query with SDOT ([decision 0002](docs/decisions/0002-quantized-query-scoring.md); about 2.5× faster than FP16-key scoring in this kernel-only benchmark).
+```sh
+./build/cachefit_bench 128 1048576 15
+```
 
-- [Roadmap and gates](docs/roadmap.md)
-- [Architecture and measurement principles](docs/architecture.md)
-- [Contributing](CONTRIBUTING.md)
-- [Engineering policy](AGENTS.md)
+The [reproduction script](scripts/reproduce.sh) also records the environment and numerical errors.
 
-Model files, private data, credentials, and unreviewed generated artifacts do not belong in the repository. Reviewed, non-sensitive benchmark records may be published with their inputs, environment, and limitations; results must never be fabricated.
+## What the results mean
+
+- **The assembly matched the optimized C path; it didn't beat it.** The compiler-vectorized C reference ran at 2.217 ns/key against 2.191 for the assembly.
+- **The 2.54× comes from switching** from the tested FP16 path to INT8 SDOT, not from writing assembly by itself.
+- **Not shown:** no demonstrated benefit from the recent FP16 window, and no llama.cpp integration. [Details](docs/report.md#what-the-fp16-recent-window-did-not-demonstrate)
+
+## Explore the project
+
+[Technical report](docs/report.md) · [Raw benchmark CSV](docs/results/2026-12-20-reproduce/kernel-bench.csv) · [Recorded replay (download and open locally)](replay/index.html) · [Roadmap](docs/roadmap.md)

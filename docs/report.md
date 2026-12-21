@@ -153,3 +153,7 @@ The [window-distance screen](../experiments/stock/results/2026-12-21-distance-sc
 The screen reported per-run CLI throughput in which Q8 prefill was faster than FP16. Those rates are single observations taken while guard polling and prompt logging ran. They contradict the controlled timing study above, which found Q8 prefill 25.2% slower. The controlled timing remains the timing evidence.
 
 The screen ran from 04:32:34Z to 06:21:37Z with the runner after the [guard fix](https://github.com/rao305/CacheFit/pull/37) for #35. That runner keeps one swapout baseline and one memory-pressure history across probes, prompt counting and timed runs, rejects inconsistent CPU placement and cache-size evidence, and confirms that every child process group is empty. The swapout counter stayed at 0. An earlier attempt starting at 04:12Z is excluded: it was stopped after 2 of 48 runs because the guards then had the gaps fixed in #35, and it is marked aborted.
+
+### Linked-fact diagnostic
+
+In the [round-5 development archive](../experiments/stock/results/2026-12-21-linked-distance-diagnostic-5.json), FP16 answered 8 of 12 prompts correctly. Its answers matched the queried project's position in the code list on 10 of 12 prompts. None of the three matched groups passed all four variants, so the [shortcut check](../experiments/stock/README.md#round-5-proposal-for-40--development-diagnostic-only) failed. The result is inconclusive about distance. No held-out screen ran for this task.
