@@ -3,7 +3,7 @@
 
     python3 analyze_linked_distance.py RUN_DIR --cases CASES.json --tokenizer ... --model ... --output NEW.json
 
-Pilot mode (FP16-only development runs) applies the calibration gate. Screen mode (paired
+Pilot mode (FP16-only development runs) checks exact score, median wall time and sustained budget. Screen mode (paired
 held-out runs) applies the FP16 reliability gate, exact two-sided sign tests on discordant pairs
 per bin with a Bonferroni threshold, and the frozen verdict wording. Rendered distances to T2 and
 T1 are measured from the captured chat-templated prompts with the pinned tokenizer.
@@ -12,18 +12,22 @@ T1 are measured from the captured chat-templated prompts with the pinned tokeniz
 import argparse
 from fractions import Fraction
 import json
-from math import comb
+from math import comb, isfinite
 from pathlib import Path
+import re
 import shutil
+from statistics import median
 import subprocess
 import sys
 
 from analyze_distance_screen import rendered_distance
 from make_distance_cases import Tokenizer
-from make_linked_distance_cases import BINS, SPLITS
+from make_linked_distance_cases import BINS, RENDERED_LIMIT, SPLITS
 from run import MODEL_SHA256, RUNTIME_COMMIT, sha256
 from sensitivity import ERROR_TYPES, classify_answer
 
+SCREEN_SECONDS = 9900
+OFFLINE_MAX_TOKENS = 2251  # round-4 maximum across both splits with the captured chat template
 ALPHA = 0.05
 BIN_ALPHA = ALPHA / len(BINS)     # Bonferroni over the three bins
 PILOT_RANGE = (3, 9)              # FP16 development pilot must score 3..9 of 12
@@ -113,18 +117,53 @@ def _cells(rows, modes):
     return cells
 
 
-def summarize_pilot(rows):
+def pilot_budget(rows, raw):
+    """Use runner execution order for the last five prefill rates. Never sort by filename."""
+    if len(rows) != 12 or len({r["case"] for r in rows}) != 12 or any(
+            sum(r["bin"] == name for r in rows) != 4 for name, _, _ in BINS):
+        raise ValueError("expected 12 unique development cases, four per bin")
+    for row in rows:
+        rate = row["prefill_tokens_per_second"]
+        if not isinstance(rate, (int, float)) or not isfinite(rate) or rate <= 0:
+            raise ValueError("invalid prefill rate")
+        stderr = raw.get(f"{row['case']}-f16.stderr", "")
+        times = re.findall(r"^ *([0-9.]+) +real +([0-9.]+) +user +([0-9.]+) +sys *$", stderr, re.M)
+        if len(times) != 1:
+            raise ValueError("expected one /usr/bin/time line per case")
+        wall, user, system = map(float, times[0])
+        if not all(map(isfinite, (wall, user, system))) or wall <= 0:
+            raise ValueError("invalid /usr/bin/time values")
+        row.update(wall_seconds=wall, user_seconds=user, system_seconds=system)
+
+    pairs = len(BINS) * SPLITS["heldout"]["per_bin"]
+    wall = median(r["wall_seconds"] for r in rows)
+    tail = median(r["prefill_tokens_per_second"] for r in rows[-5:])
+    f16 = min(45, tail)
+    q8 = f16 * 33 / 45
+    observed = max(r["rendered_prompt_tokens"] for r in rows)
+    tokens = max(observed, OFFLINE_MAX_TOKENS)
+    projected = pairs * (tokens / f16 + tokens / q8 + 6)
+    return {"median_wall_seconds": wall, "median_projection_seconds": wall * 2 * pairs,
+            "median_passed": wall * 2 * pairs <= SCREEN_SECONDS,
+            "last_five_median_tps": tail, "assumed_f16_tps": f16, "assumed_q8_tps": q8,
+            "max_rendered_tokens": observed, "planning_tokens": tokens,
+            "sustained_projection_seconds": projected,
+            "sustained_passed": tokens <= RENDERED_LIMIT and projected <= SCREEN_SECONDS}
+
+
+def summarize_pilot(rows, raw):
     cells = _cells(rows, ["f16"])
     total = sum(c["f16"]["exact"] for c in cells.values())
     n = sum(c["f16"]["n"] for c in cells.values())
     lo, hi = PILOT_RANGE
     passed = lo <= total <= hi
+    budget = pilot_budget(rows, raw)
+    all_passed = passed and budget["median_passed"] and budget["sustained_passed"]
+    verdict = (f"FP16 {total}/{n} (score pass={passed}), median budget pass={budget['median_passed']}, "
+               f"sustained budget pass={budget['sustained_passed']}. "
+               + ("Report for review before any screen." if all_passed else "Stop and escalate."))
     return {"bins": cells, "fp16_exact": total, "n": n, "pilot_range": list(PILOT_RANGE),
-            "gate_passed": passed,
-            "verdict": (f"FP16 pilot {total}/{n} is inside {lo}-{hi}: difficulty accepted for the held-out screen."
-                        if passed else
-                        f"FP16 pilot {total}/{n} is outside {lo}-{hi}: adjust difficulty on development cases only "
-                        "and re-freeze before any held-out run.")}
+            "gate_passed": passed, "budget": budget, "all_passed": all_passed, "verdict": verdict}
 
 
 def summarize_screen(rows):
@@ -158,9 +197,10 @@ def summarize_screen(rows):
         verdict = "FP16 reliability gate failed: no conclusion about distance dependence is drawn."
     elif significant and len(significant) < len(per_bin):
         verdict = (f"Q8-only failures significantly exceed the reverse in {', '.join(significant)} but not in every bin: "
-                   "evidence of a distance-dependent Q8 deficit in stock llama.cpp. This says nothing about an FP16 window.")
+                   "screening signal for a distance-dependent Q8 deficit in stock llama.cpp. "
+                   "This says nothing about an FP16 window.")
     elif significant:
-        verdict = "A significant Q8 deficit appears in every bin: a deficit that does not depend on distance."
+        verdict = "A significant Q8 deficit appears in every bin. The tests do not establish equal effects."
     else:
         verdict = ("No bin shows a significant Q8 deficit; this design cannot rule out effects below its power "
                    "(see the power note).")
@@ -203,11 +243,11 @@ def main():
     metadata, results, rows = collect(args.run_dir, cases, Tokenizer(binary, args.model), modes)
     if metadata["cases_sha256"] != sha256(args.cases):
         parser.error("case file checksum differs from the run metadata")
-    summary = summarize_pilot(rows) if args.mode == "pilot" else summarize_screen(rows)
     raw = {}
     for path in sorted(args.run_dir.glob("*.std*")):
         text = path.read_text()
         raw[path.name] = text if path.suffix == ".stderr" else {"sha256": sha256(path), "answer_tail": text[-400:]}
+    summary = summarize_pilot(rows, raw) if args.mode == "pilot" else summarize_screen(rows)
     record = {"purpose": f"Linked-fact distance {args.mode} (stock llama.cpp, no FP16 window).", "note": args.note,
               "metadata": metadata, "tokenizer_version": version, "tokenizer_sha256": sha256(binary),
               "summary": summary, "results": rows,

@@ -4,7 +4,7 @@
 Each case asks for a project's storage code, which needs two facts: the project's registry key
 (T1) and that key's storage code (T2). Two decoy chains (A, B) have keys of their own and codes
 that swap two adjacent digits of the target code. Their six sentences always appear in the same
-order ``BLOCK_ORDER`` (A1 T1 B1 A2 T2 B2 since calibration round 2), with ``GAP`` filler sentences
+order ``BLOCK_ORDER`` (T1 A1 B1 A2 T2 B2 in calibration round 4), with ``GAP`` filler sentences
 between neighbours. The whole block moves as a unit: only the number of filler sentences after its
 last item changes, so a case's
 distance from the question is the one variable. Distances are measured with the pinned
@@ -31,12 +31,13 @@ from run import CONTEXT, MODEL_SHA256, RUNTIME_COMMIT, make_prompt, sha256
 
 HERE = Path(__file__).resolve().parent
 GAP = 12            # filler sentences between neighbouring block items (calibration knob)
-# Calibration round 2: round 1 used T1 A1 B1 T2 A2 B2 and FP16 scored 12/12 on development cases.
-BLOCK_ORDER = ("A1", "T1", "B1", "A2", "T2", "B2")
-SENTENCES = 260     # round 3: more filler while retaining the fixed block and bin rules
+# Round 4 changes the target's ordinal position between the two halves of the block.
+BLOCK_ORDER = ("T1", "A1", "B1", "A2", "T2", "B2")
+SENTENCES = 126
+RENDERED_LIMIT = 2280
 # Bin rules on the raw distance from the start of T2: "near" places the last block item directly before the
 # question (tail 0); the others pick the smallest tail whose distance reaches the limit.
-BINS = [("near", "zero", 0), ("mid", "min", 1500), ("far", "min", 3000)]
+BINS = [("near", "zero", 0), ("mid", "min", 750), ("far", "min", 1250)]
 SPLITS = {"dev": {"seed": 4001, "per_bin": 4}, "heldout": {"seed": 4002, "per_bin": 24}}
 # Excluded from generated names: project names already used by earlier linked-fact case files.
 SYLLABLES = ["bar", "cel", "dor", "fen", "gal", "hol", "kir", "lum", "mar", "nor", "pel", "quin",
@@ -159,7 +160,10 @@ def generate(tokenize, existing_names=()):
             placed = place(case, choose_tail(case, rule, limit, tokenize))
             total, t2 = distance_to(placed, case["facts"][1][0], tokenize)
             _, t1 = distance_to(placed, case["facts"][0][0], tokenize)
-            if total + TEMPLATE_PREFIX_MAX + TEMPLATE_SUFFIX_MAX + MAX_ANSWER_TOKENS > CONTEXT:
+            upper_bound = total + TEMPLATE_PREFIX_MAX + TEMPLATE_SUFFIX_MAX
+            if upper_bound > RENDERED_LIMIT:
+                raise ValueError(f"{case['id']}: prompt may exceed {RENDERED_LIMIT} rendered tokens")
+            if upper_bound + MAX_ANSWER_TOKENS > CONTEXT:
                 raise ValueError(f"{case['id']}: prompt does not fit the {CONTEXT}-cell context")
             placed.update(raw_prompt_tokens=total, raw_t2_distance_tokens=t2, raw_t1_distance_tokens=t1)
             out[split].append(placed)
@@ -195,6 +199,7 @@ def main():
         parser.error("model checksum does not match the pinned Qwen GGUF")
     out = generate(Tokenizer(binary, args.model), existing_project_names())
     provenance = {"generator": "make_linked_distance_cases.py", "gap": GAP, "sentences": SENTENCES,
+                  "rendered_prompt_limit": RENDERED_LIMIT,
                   "bins": [{"name": n, "rule": r, "raw_t2_distance_limit": l} for n, r, l in BINS],
                   "splits": SPLITS, "block_order": list(BLOCK_ORDER),
                   "distance_definition": "tokens from the first token of T2 (or T1) to the end of the raw prompt, "
