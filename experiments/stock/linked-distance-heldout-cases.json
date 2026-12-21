@@ -6,11 +6,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Dalgor uses registry key R47.",
-    "R47"
+    "Project Dalgor uses registry key R12.",
+    "R12"
    ],
    [
-    "Registry key R47 has storage code 7456.",
+    "Registry key R12 has storage code 7456.",
     "7456"
    ]
   ],
@@ -104,11 +104,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Valcel uses registry key R93.",
-    "R93"
+    "Project Valcel uses registry key R16.",
+    "R16"
    ],
    [
-    "Registry key R93 has storage code 6952.",
+    "Registry key R16 has storage code 6952.",
     "6952"
    ]
   ],
@@ -118,7 +118,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Zannor uses registry key R63.",
+    "text": "Project Zannor uses registry key R42.",
     "tail_sentences": 225
    },
    {
@@ -128,7 +128,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R63 has storage code 9652.",
+    "text": "Registry key R42 has storage code 9652.",
     "tail_sentences": 189
    },
    {
@@ -221,7 +221,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Valcor uses registry key R77.",
+    "text": "Project Valcor uses registry key R32.",
     "tail_sentences": 111
    },
    {
@@ -231,7 +231,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R77 has storage code 2196.",
+    "text": "Registry key R32 has storage code 2196.",
     "tail_sentences": 75
    }
   ],
@@ -270,7 +270,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Dorhol uses registry key R18.",
+    "text": "Project Dorhol uses registry key R68.",
     "tail_sentences": 201
    },
    {
@@ -280,7 +280,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R18 has storage code 2975.",
+    "text": "Registry key R68 has storage code 2975.",
     "tail_sentences": 165
    }
   ],
@@ -368,7 +368,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Barzan uses registry key R43.",
+    "text": "Project Barzan uses registry key R32.",
     "tail_sentences": 111
    },
    {
@@ -378,7 +378,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R43 has storage code 4216.",
+    "text": "Registry key R32 has storage code 4216.",
     "tail_sentences": 75
    }
   ],
@@ -412,7 +412,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Kirgor uses registry key R18.",
+    "text": "Project Kirgor uses registry key R31.",
     "tail_sentences": 225
    },
    {
@@ -422,7 +422,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R18 has storage code 4735.",
+    "text": "Registry key R31 has storage code 4735.",
     "tail_sentences": 189
    },
    {
@@ -447,11 +447,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Celquin uses registry key R94.",
-    "R94"
+    "Project Celquin uses registry key R72.",
+    "R72"
    ],
    [
-    "Registry key R94 has storage code 4891.",
+    "Registry key R72 has storage code 4891.",
     "4891"
    ]
   ],
@@ -461,22 +461,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Gorkir uses registry key R87.",
+    "text": "Project Gorkir uses registry key R14.",
     "tail_sentences": 60
    },
    {
     "role": "B1",
-    "text": "Project Holcor uses registry key R59.",
+    "text": "Project Holcor uses registry key R83.",
     "tail_sentences": 36
    },
    {
     "role": "A2",
-    "text": "Registry key R87 has storage code 8491.",
+    "text": "Registry key R14 has storage code 8491.",
     "tail_sentences": 24
    },
    {
     "role": "B2",
-    "text": "Registry key R59 has storage code 4819.",
+    "text": "Registry key R83 has storage code 4819.",
     "tail_sentences": 0
    }
   ],
@@ -496,11 +496,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Barpel uses registry key R63.",
-    "R63"
+    "Project Barpel uses registry key R20.",
+    "R20"
    ],
    [
-    "Registry key R63 has storage code 3842.",
+    "Registry key R20 has storage code 3842.",
     "3842"
    ]
   ],
@@ -545,11 +545,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Markir uses registry key R38.",
-    "R38"
+    "Project Markir uses registry key R99.",
+    "R99"
    ],
    [
-    "Registry key R38 has storage code 9834.",
+    "Registry key R99 has storage code 9834.",
     "9834"
    ]
   ],
@@ -608,7 +608,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Kirlin uses registry key R48.",
+    "text": "Project Kirlin uses registry key R66.",
     "tail_sentences": 60
    },
    {
@@ -618,7 +618,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R48 has storage code 4215.",
+    "text": "Registry key R66 has storage code 4215.",
     "tail_sentences": 24
    },
    {
@@ -643,11 +643,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Selkir uses registry key R74.",
-    "R74"
+    "Project Selkir uses registry key R72.",
+    "R72"
    ],
    [
-    "Registry key R74 has storage code 1743.",
+    "Registry key R72 has storage code 1743.",
     "1743"
    ]
   ],
@@ -706,7 +706,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Fenfir uses registry key R69.",
+    "text": "Project Fenfir uses registry key R31.",
     "tail_sentences": 225
    },
    {
@@ -716,7 +716,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R69 has storage code 6123.",
+    "text": "Registry key R31 has storage code 6123.",
     "tail_sentences": 189
    },
    {
@@ -755,22 +755,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Peldor uses registry key R86.",
+    "text": "Project Peldor uses registry key R96.",
     "tail_sentences": 60
    },
    {
     "role": "B1",
-    "text": "Project Pelkir uses registry key R59.",
+    "text": "Project Pelkir uses registry key R40.",
     "tail_sentences": 36
    },
    {
     "role": "A2",
-    "text": "Registry key R86 has storage code 1468.",
+    "text": "Registry key R96 has storage code 1468.",
     "tail_sentences": 24
    },
    {
     "role": "B2",
-    "text": "Registry key R59 has storage code 4186.",
+    "text": "Registry key R40 has storage code 4186.",
     "tail_sentences": 0
    }
   ],
@@ -809,7 +809,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Corsel uses registry key R39.",
+    "text": "Project Corsel uses registry key R29.",
     "tail_sentences": 111
    },
    {
@@ -819,7 +819,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R39 has storage code 8614.",
+    "text": "Registry key R29 has storage code 8614.",
     "tail_sentences": 75
    }
   ],
@@ -839,11 +839,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Corkir uses registry key R47.",
-    "R47"
+    "Project Corkir uses registry key R44.",
+    "R44"
    ],
    [
-    "Registry key R47 has storage code 1659.",
+    "Registry key R44 has storage code 1659.",
     "1659"
    ]
   ],
@@ -902,22 +902,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Peltor uses registry key R62.",
+    "text": "Project Peltor uses registry key R29.",
     "tail_sentences": 60
    },
    {
     "role": "B1",
-    "text": "Project Fengal uses registry key R28.",
+    "text": "Project Fengal uses registry key R37.",
     "tail_sentences": 36
    },
    {
     "role": "A2",
-    "text": "Registry key R62 has storage code 8724.",
+    "text": "Registry key R29 has storage code 8724.",
     "tail_sentences": 24
    },
    {
     "role": "B2",
-    "text": "Registry key R28 has storage code 2874.",
+    "text": "Registry key R37 has storage code 2874.",
     "tail_sentences": 0
    }
   ],
@@ -937,11 +937,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Valber uses registry key R91.",
-    "R91"
+    "Project Valber uses registry key R19.",
+    "R19"
    ],
    [
-    "Registry key R91 has storage code 4976.",
+    "Registry key R19 has storage code 4976.",
     "4976"
    ]
   ],
@@ -986,11 +986,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Galdor uses registry key R93.",
-    "R93"
+    "Project Galdor uses registry key R98.",
+    "R98"
    ],
    [
-    "Registry key R93 has storage code 3412.",
+    "Registry key R98 has storage code 3412.",
     "3412"
    ]
   ],
@@ -1005,7 +1005,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Pelquin uses registry key R95.",
+    "text": "Project Pelquin uses registry key R92.",
     "tail_sentences": 201
    },
    {
@@ -1015,7 +1015,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R95 has storage code 3142.",
+    "text": "Registry key R92 has storage code 3142.",
     "tail_sentences": 165
    }
   ],
@@ -1035,11 +1035,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Valgal uses registry key R62.",
-    "R62"
+    "Project Valgal uses registry key R78.",
+    "R78"
    ],
    [
-    "Registry key R62 has storage code 5396.",
+    "Registry key R78 has storage code 5396.",
     "5396"
    ]
   ],
@@ -1054,7 +1054,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Valfen uses registry key R87.",
+    "text": "Project Valfen uses registry key R29.",
     "tail_sentences": 36
    },
    {
@@ -1064,7 +1064,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R87 has storage code 5369.",
+    "text": "Registry key R29 has storage code 5369.",
     "tail_sentences": 0
    }
   ],
@@ -1152,7 +1152,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Selhol uses registry key R39.",
+    "text": "Project Selhol uses registry key R64.",
     "tail_sentences": 201
    },
    {
@@ -1162,7 +1162,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R39 has storage code 2971.",
+    "text": "Registry key R64 has storage code 2971.",
     "tail_sentences": 165
    }
   ],
@@ -1182,11 +1182,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Bardal uses registry key R76.",
-    "R76"
+    "Project Bardal uses registry key R37.",
+    "R37"
    ],
    [
-    "Registry key R76 has storage code 4298.",
+    "Registry key R37 has storage code 4298.",
     "4298"
    ]
   ],
@@ -1201,7 +1201,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Lumcel uses registry key R74.",
+    "text": "Project Lumcel uses registry key R41.",
     "tail_sentences": 36
    },
    {
@@ -1211,7 +1211,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R74 has storage code 2498.",
+    "text": "Registry key R41 has storage code 2498.",
     "tail_sentences": 0
    }
   ],
@@ -1299,7 +1299,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Torlum uses registry key R17.",
+    "text": "Project Torlum uses registry key R71.",
     "tail_sentences": 201
    },
    {
@@ -1309,7 +1309,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R17 has storage code 9642.",
+    "text": "Registry key R71 has storage code 9642.",
     "tail_sentences": 165
    }
   ],
@@ -1343,7 +1343,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Berfir uses registry key R49.",
+    "text": "Project Berfir uses registry key R31.",
     "tail_sentences": 60
    },
    {
@@ -1353,7 +1353,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R49 has storage code 6153.",
+    "text": "Registry key R31 has storage code 6153.",
     "tail_sentences": 24
    },
    {
@@ -1446,7 +1446,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Berwen uses registry key R81.",
+    "text": "Project Berwen uses registry key R16.",
     "tail_sentences": 201
    },
    {
@@ -1456,7 +1456,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R81 has storage code 1873.",
+    "text": "Registry key R16 has storage code 1873.",
     "tail_sentences": 165
    }
   ],
@@ -1476,11 +1476,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Gorhol uses registry key R94.",
-    "R94"
+    "Project Gorhol uses registry key R96.",
+    "R96"
    ],
    [
-    "Registry key R94 has storage code 2759.",
+    "Registry key R96 has storage code 2759.",
     "2759"
    ]
   ],
@@ -1490,7 +1490,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Zanlin uses registry key R49.",
+    "text": "Project Zanlin uses registry key R89.",
     "tail_sentences": 60
    },
    {
@@ -1500,7 +1500,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R49 has storage code 7259.",
+    "text": "Registry key R89 has storage code 7259.",
     "tail_sentences": 24
    },
    {
@@ -1525,11 +1525,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Dalcor uses registry key R38.",
-    "R38"
+    "Project Dalcor uses registry key R46.",
+    "R46"
    ],
    [
-    "Registry key R38 has storage code 7596.",
+    "Registry key R46 has storage code 7596.",
     "7596"
    ]
   ],
@@ -1574,11 +1574,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Wenhol uses registry key R84.",
-    "R84"
+    "Project Wenhol uses registry key R25.",
+    "R25"
    ],
    [
-    "Registry key R84 has storage code 1365.",
+    "Registry key R25 has storage code 1365.",
     "1365"
    ]
   ],
@@ -1593,7 +1593,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Normar uses registry key R17.",
+    "text": "Project Normar uses registry key R67.",
     "tail_sentences": 201
    },
    {
@@ -1603,7 +1603,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R17 has storage code 1356.",
+    "text": "Registry key R67 has storage code 1356.",
     "tail_sentences": 165
    }
   ],
@@ -1642,7 +1642,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Valdor uses registry key R97.",
+    "text": "Project Valdor uses registry key R13.",
     "tail_sentences": 36
    },
    {
@@ -1652,7 +1652,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R97 has storage code 6483.",
+    "text": "Registry key R13 has storage code 6483.",
     "tail_sentences": 0
    }
   ],
@@ -1686,22 +1686,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Gorzan uses registry key R95.",
+    "text": "Project Gorzan uses registry key R23.",
     "tail_sentences": 135
    },
    {
     "role": "B1",
-    "text": "Project Dalquin uses registry key R88.",
+    "text": "Project Dalquin uses registry key R55.",
     "tail_sentences": 111
    },
    {
     "role": "A2",
-    "text": "Registry key R95 has storage code 4286.",
+    "text": "Registry key R23 has storage code 4286.",
     "tail_sentences": 99
    },
    {
     "role": "B2",
-    "text": "Registry key R88 has storage code 2846.",
+    "text": "Registry key R55 has storage code 2846.",
     "tail_sentences": 75
    }
   ],
@@ -1735,7 +1735,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Selgor uses registry key R39.",
+    "text": "Project Selgor uses registry key R15.",
     "tail_sentences": 225
    },
    {
@@ -1745,7 +1745,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R39 has storage code 9132.",
+    "text": "Registry key R15 has storage code 9132.",
     "tail_sentences": 189
    },
    {
@@ -1789,7 +1789,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Barwen uses registry key R48.",
+    "text": "Project Barwen uses registry key R99.",
     "tail_sentences": 36
    },
    {
@@ -1799,7 +1799,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R48 has storage code 8597.",
+    "text": "Registry key R99 has storage code 8597.",
     "tail_sentences": 0
    }
   ],
@@ -1819,11 +1819,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Quinros uses registry key R93.",
-    "R93"
+    "Project Quinros uses registry key R45.",
+    "R45"
    ],
    [
-    "Registry key R93 has storage code 5236.",
+    "Registry key R45 has storage code 5236.",
     "5236"
    ]
   ],
@@ -1882,22 +1882,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Rosros uses registry key R69.",
+    "text": "Project Rosros uses registry key R16.",
     "tail_sentences": 225
    },
    {
     "role": "B1",
-    "text": "Project Zanber uses registry key R18.",
+    "text": "Project Zanber uses registry key R89.",
     "tail_sentences": 201
    },
    {
     "role": "A2",
-    "text": "Registry key R69 has storage code 5468.",
+    "text": "Registry key R16 has storage code 5468.",
     "tail_sentences": 189
    },
    {
     "role": "B2",
-    "text": "Registry key R18 has storage code 5846.",
+    "text": "Registry key R89 has storage code 5846.",
     "tail_sentences": 165
    }
   ],
@@ -1917,11 +1917,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Tormar uses registry key R77.",
-    "R77"
+    "Project Tormar uses registry key R12.",
+    "R12"
    ],
    [
-    "Registry key R77 has storage code 4538.",
+    "Registry key R12 has storage code 4538.",
     "4538"
    ]
   ],
@@ -2029,22 +2029,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Torval uses registry key R94.",
+    "text": "Project Torval uses registry key R65.",
     "tail_sentences": 225
    },
    {
     "role": "B1",
-    "text": "Project Barquin uses registry key R97.",
+    "text": "Project Barquin uses registry key R51.",
     "tail_sentences": 201
    },
    {
     "role": "A2",
-    "text": "Registry key R94 has storage code 4157.",
+    "text": "Registry key R65 has storage code 4157.",
     "tail_sentences": 189
    },
    {
     "role": "B2",
-    "text": "Registry key R97 has storage code 1475.",
+    "text": "Registry key R51 has storage code 1475.",
     "tail_sentences": 165
    }
   ],
@@ -2113,11 +2113,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Hollin uses registry key R88.",
-    "R88"
+    "Project Hollin uses registry key R11.",
+    "R11"
    ],
    [
-    "Registry key R88 has storage code 6274.",
+    "Registry key R11 has storage code 6274.",
     "6274"
    ]
   ],
@@ -2127,7 +2127,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Torkir uses registry key R81.",
+    "text": "Project Torkir uses registry key R55.",
     "tail_sentences": 135
    },
    {
@@ -2137,7 +2137,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R81 has storage code 6247.",
+    "text": "Registry key R55 has storage code 6247.",
     "tail_sentences": 99
    },
    {
@@ -2162,11 +2162,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Dorpel uses registry key R17.",
-    "R17"
+    "Project Dorpel uses registry key R37.",
+    "R37"
    ],
    [
-    "Registry key R17 has storage code 2869.",
+    "Registry key R37 has storage code 2869.",
     "2869"
    ]
   ],
@@ -2230,7 +2230,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Firquin uses registry key R38.",
+    "text": "Project Firquin uses registry key R16.",
     "tail_sentences": 36
    },
    {
@@ -2240,7 +2240,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R38 has storage code 5196.",
+    "text": "Registry key R16 has storage code 5196.",
     "tail_sentences": 0
    }
   ],
@@ -2274,7 +2274,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Wenber uses registry key R36.",
+    "text": "Project Wenber uses registry key R44.",
     "tail_sentences": 135
    },
    {
@@ -2284,7 +2284,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R36 has storage code 3867.",
+    "text": "Registry key R44 has storage code 3867.",
     "tail_sentences": 99
    },
    {
@@ -2309,11 +2309,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Wenquin uses registry key R47.",
-    "R47"
+    "Project Wenquin uses registry key R85.",
+    "R85"
    ],
    [
-    "Registry key R47 has storage code 3496.",
+    "Registry key R85 has storage code 3496.",
     "3496"
    ]
   ],
@@ -2372,7 +2372,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Fendal uses registry key R93.",
+    "text": "Project Fendal uses registry key R92.",
     "tail_sentences": 60
    },
    {
@@ -2382,7 +2382,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R93 has storage code 8531.",
+    "text": "Registry key R92 has storage code 8531.",
     "tail_sentences": 24
    },
    {
@@ -2421,7 +2421,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Barsel uses registry key R93.",
+    "text": "Project Barsel uses registry key R79.",
     "tail_sentences": 135
    },
    {
@@ -2431,7 +2431,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R93 has storage code 1473.",
+    "text": "Registry key R79 has storage code 1473.",
     "tail_sentences": 99
    },
    {
@@ -2470,7 +2470,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Gorquin uses registry key R91.",
+    "text": "Project Gorquin uses registry key R98.",
     "tail_sentences": 225
    },
    {
@@ -2480,7 +2480,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R91 has storage code 3941.",
+    "text": "Registry key R98 has storage code 3941.",
     "tail_sentences": 189
    },
    {
@@ -2519,7 +2519,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Zanbar uses registry key R74.",
+    "text": "Project Zanbar uses registry key R58.",
     "tail_sentences": 60
    },
    {
@@ -2529,7 +2529,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R74 has storage code 6527.",
+    "text": "Registry key R58 has storage code 6527.",
     "tail_sentences": 24
    },
    {
@@ -2666,7 +2666,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Dalbar uses registry key R48.",
+    "text": "Project Dalbar uses registry key R51.",
     "tail_sentences": 60
    },
    {
@@ -2676,7 +2676,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R48 has storage code 9473.",
+    "text": "Registry key R51 has storage code 9473.",
     "tail_sentences": 24
    },
    {
@@ -2720,7 +2720,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Valquin uses registry key R48.",
+    "text": "Project Valquin uses registry key R42.",
     "tail_sentences": 111
    },
    {
@@ -2730,7 +2730,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R48 has storage code 4862.",
+    "text": "Registry key R42 has storage code 4862.",
     "tail_sentences": 75
    }
   ],
@@ -2764,7 +2764,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Gortor uses registry key R90.",
+    "text": "Project Gortor uses registry key R12.",
     "tail_sentences": 225
    },
    {
@@ -2774,7 +2774,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R90 has storage code 6248.",
+    "text": "Registry key R12 has storage code 6248.",
     "tail_sentences": 189
    },
    {
@@ -2862,22 +2862,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Holwen uses registry key R81.",
+    "text": "Project Holwen uses registry key R12.",
     "tail_sentences": 135
    },
    {
     "role": "B1",
-    "text": "Project Celnor uses registry key R54.",
+    "text": "Project Celnor uses registry key R23.",
     "tail_sentences": 111
    },
    {
     "role": "A2",
-    "text": "Registry key R81 has storage code 1245.",
+    "text": "Registry key R12 has storage code 1245.",
     "tail_sentences": 99
    },
    {
     "role": "B2",
-    "text": "Registry key R54 has storage code 1524.",
+    "text": "Registry key R23 has storage code 1524.",
     "tail_sentences": 75
    }
   ],
@@ -2897,11 +2897,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Quinwen uses registry key R84.",
-    "R84"
+    "Project Quinwen uses registry key R98.",
+    "R98"
    ],
    [
-    "Registry key R84 has storage code 4378.",
+    "Registry key R98 has storage code 4378.",
     "4378"
    ]
   ],
@@ -2916,7 +2916,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Galcel uses registry key R38.",
+    "text": "Project Galcel uses registry key R66.",
     "tail_sentences": 201
    },
    {
@@ -2926,7 +2926,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R38 has storage code 4387.",
+    "text": "Registry key R66 has storage code 4387.",
     "tail_sentences": 165
    }
   ],
@@ -3014,7 +3014,7 @@
    },
    {
     "role": "B1",
-    "text": "Project Pelwen uses registry key R17.",
+    "text": "Project Pelwen uses registry key R35.",
     "tail_sentences": 111
    },
    {
@@ -3024,7 +3024,7 @@
    },
    {
     "role": "B2",
-    "text": "Registry key R17 has storage code 6874.",
+    "text": "Registry key R35 has storage code 6874.",
     "tail_sentences": 75
    }
   ],
@@ -3058,22 +3058,22 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Torzan uses registry key R36.",
+    "text": "Project Torzan uses registry key R37.",
     "tail_sentences": 225
    },
    {
     "role": "B1",
-    "text": "Project Celfen uses registry key R94.",
+    "text": "Project Celfen uses registry key R21.",
     "tail_sentences": 201
    },
    {
     "role": "A2",
-    "text": "Registry key R36 has storage code 8415.",
+    "text": "Registry key R37 has storage code 8415.",
     "tail_sentences": 189
    },
    {
     "role": "B2",
-    "text": "Registry key R94 has storage code 4851.",
+    "text": "Registry key R21 has storage code 4851.",
     "tail_sentences": 165
    }
   ],
@@ -3156,7 +3156,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Pelcel uses registry key R69.",
+    "text": "Project Pelcel uses registry key R12.",
     "tail_sentences": 135
    },
    {
@@ -3166,7 +3166,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R69 has storage code 1267.",
+    "text": "Registry key R12 has storage code 1267.",
     "tail_sentences": 99
    },
    {
@@ -3205,7 +3205,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Fenwen uses registry key R84.",
+    "text": "Project Fenwen uses registry key R13.",
     "tail_sentences": 225
    },
    {
@@ -3215,7 +3215,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R84 has storage code 5249.",
+    "text": "Registry key R13 has storage code 5249.",
     "tail_sentences": 189
    },
    {
@@ -3240,11 +3240,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Lummar uses registry key R39.",
-    "R39"
+    "Project Lummar uses registry key R71.",
+    "R71"
    ],
    [
-    "Registry key R39 has storage code 7815.",
+    "Registry key R71 has storage code 7815.",
     "7815"
    ]
   ],
@@ -3401,7 +3401,7 @@
   "distractors": [
    {
     "role": "A1",
-    "text": "Project Torlin uses registry key R28.",
+    "text": "Project Torlin uses registry key R14.",
     "tail_sentences": 60
    },
    {
@@ -3411,7 +3411,7 @@
    },
    {
     "role": "A2",
-    "text": "Registry key R28 has storage code 1642.",
+    "text": "Registry key R14 has storage code 1642.",
     "tail_sentences": 24
    },
    {
@@ -3436,11 +3436,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Berfen uses registry key R76.",
-    "R76"
+    "Project Berfen uses registry key R32.",
+    "R32"
    ],
    [
-    "Registry key R76 has storage code 6237.",
+    "Registry key R32 has storage code 6237.",
     "6237"
    ]
   ],
@@ -3485,11 +3485,11 @@
   "sentences": 230,
   "facts": [
    [
-    "Project Pelros uses registry key R36.",
-    "R36"
+    "Project Pelros uses registry key R25.",
+    "R25"
    ],
    [
-    "Registry key R36 has storage code 9486.",
+    "Registry key R25 has storage code 9486.",
     "9486"
    ]
   ],

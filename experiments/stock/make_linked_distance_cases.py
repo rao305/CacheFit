@@ -95,10 +95,13 @@ def _names(rng, count, taken):
     return names
 
 
-def base_cases(split, taken_names, taken_codes):
-    """Deterministic content for one split; updates the shared name and code sets."""
+def base_cases(split, taken_names, taken_codes, taken_keys):
+    """Generate one split, reserving names and keys for later splits."""
     config = SPLITS[split]
     rng = random.Random(config["seed"])
+    key_range = range(10, 100)
+    allowed_keys = set(key_range) - taken_keys
+    replacement_rng = random.Random(f"{config['seed']}:registry-keys")
     count = config["per_bin"] * len(BINS)
     names = _names(rng, 3 * count, taken_names)
     cases = []
@@ -118,7 +121,14 @@ def base_cases(split, taken_names, taken_codes):
                 swaps.append(swap)
         taken_codes.update([code, *swaps])
         target, decoy_a, decoy_b = names[3 * i:3 * i + 3]
-        key, key_a, key_b = rng.sample(range(10, 100), 3)
+        keys = rng.sample(key_range, 3)
+        if not allowed_keys.issuperset(keys):
+            # Keep the original draws so key replacement does not change names or codes.
+            conflicts = sum(key not in allowed_keys for key in keys)
+            replacements = iter(replacement_rng.sample(sorted(allowed_keys.difference(keys)), conflicts))
+            keys = [key if key in allowed_keys else next(replacements) for key in keys]
+        taken_keys.update(keys)
+        key, key_a, key_b = keys
         cases.append({
             "id": f"linked-{split}-{target.lower()}", "split": split, "bin": BINS[i % len(BINS)][0],
             "sentences": SENTENCES,
@@ -135,8 +145,8 @@ def base_cases(split, taken_names, taken_codes):
 
 
 def all_base_cases(existing_names=()):
-    names, codes = set(existing_names), set()
-    return {split: base_cases(split, names, codes) for split in SPLITS}
+    names, codes, keys = set(existing_names), set(), set()
+    return {split: base_cases(split, names, codes, keys) for split in SPLITS}
 
 
 def generate(tokenize, existing_names=()):
