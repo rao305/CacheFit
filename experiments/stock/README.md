@@ -71,7 +71,7 @@ A [local build and CPU smoke record](results/2026-12-21-pinned-build.json) docum
 
 ## Continuous sensitivity metrics
 
-`sensitivity.py` adds two metrics that go beyond binary exact-match scoring. Neither one runs a model.
+`sensitivity.py` adds two metrics that go beyond binary exact-match scoring. The script works offline. A separate collector runs the model to obtain token scores.
 
 **Error types.** `classify_answer` labels a recorded answer `exact`, `verbose_correct`, `partial`, `mixed`, `distractor`, `intermediate`, `transposed_target`, `other` or `empty`. It does this by matching whole normalized tokens against the case's target values, its intermediate (bridge) fact values, and its distractor values. By default the distractor values are the identifiers in each distractor sentence that contain a digit. A distractor can list explicit `values` instead, and natural-language decoys need such a list. To regenerate the [offline classification of the archived screens](results/2026-12-21-error-types.md), or to check that the committed record is current:
 
@@ -80,7 +80,9 @@ python3 experiments/stock/sensitivity.py           # rewrites results/2026-12-21
 python3 experiments/stock/sensitivity.py --check   # exits non-zero if the record is stale
 ```
 
-**Log-probability margins (defined; not yet measured).** The margin is `logP(target) - max logP(distractor)` over teacher-forced candidate continuations. A positive margin favours the target. `token_logprob`, `sequence_logprob` and `margin` implement the arithmetic. According to the pinned llama-server README, `/completion` returns top-`n_probs` log-probabilities only for generated tokens, not for prompt tokens. Each candidate token therefore has to be scored by its own one-token request: send the rendered prompt plus the candidate's earlier tokens, then look the next token up in `top_logprobs`. A token missing from the top-N list is censored. Its log-probability is at most the lowest listed value. The resulting margin is reported as `exact`, a `lower` or `upper` bound, or `unknown`, and is never silently imputed. Sums are not normalized for candidate length. The response shape is taken from that README and has not been checked against a captured response. No collector issues those requests yet, and no margin has been measured. Collecting margins requires model inference, which waits for the controlled timing work (#20) to finish and for maintainer approval. It should also use `cache_prompt: false` or confirm that prompt caching does not change the results.
+**Log-probability margins.** The [CPU collector](../../scripts/collect_margins.py) uses a [standalone llama.cpp client](margins/score.cpp) to score each candidate token given the prompt and the preceding candidate tokens. It uses the full vocabulary, so no top-N bounds are needed. We sum the token log-probabilities without length normalization and subtract the highest distractor sum from the target sum. A positive margin favors the target.
+
+On `direct-alder`, both cache modes favored `3148` over `3184` and `1348`. The [measured margins](margins/scores.json) were **4.778 nats for FP16 keys** and **5.273 nats for Q8_0 keys**, with FP16 values in both modes. The [pilot](margins/README.md) used one repetitive development prompt with custom chat formatting and one run per candidate and mode. It cannot establish a general quality difference, repeatability or a benefit from a recent FP16 window.
 
 ## Window-distance cases (generated; not yet run)
 

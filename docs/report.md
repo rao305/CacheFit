@@ -2,6 +2,8 @@
 
 CacheFit set out to test whether a mixed-precision key cache with recent keys in FP16 and older keys in INT8, read by a handwritten ARM64 kernel, offers a useful tradeoff for on-device LLM inference on Apple Silicon. This report publishes the **standalone** result. **No llama.cpp integration was built**, by maintainer decision. Nothing below measures CacheFit inside a model.
 
+The original findings through **Status** describe the December 20 experiments. See the [December 21 stock follow-up](#stock-follow-up) for subsequent measurements.
+
 ## Summary
 
 1. **Kernel, demonstrated in isolation:** packed INT8 keys can be scored directly, without rebuilding an FP16 copy. Portable C, NEON and handwritten AArch64 implementations agree with a reference, and the integer-dot-product (SDOT) path scores keys about 2.5× faster than dense FP16 keys in a single-thread microbenchmark. The FP32-query variant is about 35% *slower* than FP16.
@@ -113,3 +115,26 @@ The script refuses an existing output directory, records the environment, and wr
 ## Status
 
 The roadmap's integration step (step 3) was not started. A future integration would have to show that the FP16 window improves accuracy over stock `q8_0` at equal memory, or that a CacheFit kernel beats stock's own `q8_0` path inside llama.cpp. Neither has been shown.
+
+## Stock follow-up
+
+These 2026-12-21 UTC experiments compared stock llama.cpp key caches with FP16 values. Neither mode used CacheFit or a recent FP16 window.
+
+### Controlled CPU timing
+
+On the [Apple M5 Pro workload](../experiments/stock/results/timing/README.md), Q8 reduced median prefill throughput by **25.2%** and increased median decode throughput by **5.8%** relative to FP16. Both phases started at a depth of 1,024 tokens. The benchmark timed 512 prefill tokens and 64 decode tokens separately.
+
+| Stock keys | Median prefill (tokens/s) | Median decode (tokens/s) | Raw runs in execution order |
+|---|---:|---:|---|
+| FP16 | 402.5 | 108.8 | [First](../experiments/stock/results/timing/0-f16.json), [fourth](../experiments/stock/results/timing/3-f16.json) |
+| Q8_0 | 301.0 | 115.1 | [Second](../experiments/stock/results/timing/1-q8_0.json), [third](../experiments/stock/results/timing/2-q8_0.json) |
+
+Each process ran three timed repetitions after warm-up. Percentages use unrounded medians. Repetitions within a process are correlated, and FP16 slowed in the last run. These rates describe this workload only. They demonstrate neither a CacheFit inference speedup nor a window benefit.
+
+### Held-out shift notes
+
+**FP16 failed the reliability gate.** The [frozen protocol](../experiments/stock/operations/README.md) required at least three correct FP16 answers across four short fictional notes. [Both modes scored 1/4](../experiments/stock/operations/results.json) under normalized exact matching with [identical settings](../experiments/stock/operations/metadata.json) apart from key precision. Both chose the wrong dock and ferry time and added a prohibited unit to the correct bakery quantity. Identical answers on this weak baseline cannot establish equivalence.
+
+### Candidate scoring
+
+On the single repetitive development prompt `direct-alder`, the [collector](../experiments/stock/margins/README.md) summed full-vocabulary token log-probabilities for each candidate and subtracted the strongest distractor score from the target score. Both modes favored `3148` over the closest rival, `3184`. The [measured margins](../experiments/stock/margins/scores.json) were **4.778 nats for FP16** and **5.273 nats for Q8**. The [raw token record](../experiments/stock/margins/raw.json) covers one run per candidate and mode using custom chat formatting. This difference cannot establish repeatability or a general accuracy improvement.
