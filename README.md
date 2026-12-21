@@ -15,6 +15,7 @@ The proposed cache retains recent keys in FP16, stores older keys in INT8, and k
 - [Controlled CPU timing](docs/report.md#controlled-cpu-timing) found lower prefill and higher decode throughput with Q8 keys. These stock runs demonstrate neither a CacheFit inference speedup nor a recent-window benefit.
 - [Held-out shift notes](docs/report.md#held-out-shift-notes) exposed a weak baseline. FP16 failed the reliability gate, so matching Q8 answers cannot establish equivalence.
 - [Candidate scoring](docs/report.md#candidate-scoring) found a larger Q8 margin on one development prompt. The result does not establish a general quality improvement.
+- The [window-distance screen](docs/report.md#window-distance-screen) scored FP16 24/24 and Q8 24/24 at rendered distances of 51–55 to 6,149–6,166 tokens. This ceiling result shows no distance-dependent Q8 error at this difficulty and is not evidence for or against an FP16 window, which stock llama.cpp lacks.
 
 No integrated model exists. Open [the static replay](replay/index.html) locally to explore recorded results; it does not run a model or benchmark. `scripts/reproduce.sh` reproduces the standalone measurements.
 
