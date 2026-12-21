@@ -1,0 +1,758 @@
+[
+ {
+  "id": "linked-dev-selfir-p1c1",
+  "split": "diagnostic",
+  "bin": "near",
+  "sentences": 126,
+  "filler": [
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season.",
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting."
+  ],
+  "project_slot": 1,
+  "code_slot": 1,
+  "codes": [
+   "9124",
+   "1924",
+   "1942"
+  ],
+  "facts": [
+   [
+    "Project Selfir uses registry key R39.",
+    "R39"
+   ],
+   [
+    "Registry key R39 has storage code 9124.",
+    "9124"
+   ]
+  ],
+  "fact_tail_sentences": [
+   60,
+   24
+  ],
+  "answers": [
+   "9124"
+  ],
+  "question": "What is the storage code for Project Selfir? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Galsel uses registry key R30.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirval uses registry key R38.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R30 has storage code 1924.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R38 has storage code 1942.",
+    "tail_sentences": 0
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-valgor-p1c2",
+  "split": "diagnostic",
+  "bin": "mid",
+  "sentences": 126,
+  "filler": [
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season."
+  ],
+  "project_slot": 1,
+  "code_slot": 2,
+  "codes": [
+   "8256",
+   "2856",
+   "2586"
+  ],
+  "facts": [
+   [
+    "Project Valgor uses registry key R56.",
+    "R56"
+   ],
+   [
+    "Registry key R56 has storage code 2856.",
+    "2856"
+   ]
+  ],
+  "fact_tail_sentences": [
+   91,
+   43
+  ],
+  "answers": [
+   "2856"
+  ],
+  "question": "What is the storage code for Project Valgor? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Linval uses registry key R28.",
+    "tail_sentences": 79
+   },
+   {
+    "role": "B1",
+    "text": "Project Firber uses registry key R59.",
+    "tail_sentences": 67
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R28 has storage code 8256.",
+    "tail_sentences": 55
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R59 has storage code 2586.",
+    "tail_sentences": 31
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-lumpel-p2c2",
+  "split": "diagnostic",
+  "bin": "far",
+  "sentences": 126,
+  "filler": [
+   "Old reports list measurements and dates, along with comments about work completed during the season.",
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures."
+  ],
+  "project_slot": 2,
+  "code_slot": 2,
+  "codes": [
+   "2395",
+   "2359",
+   "2539"
+  ],
+  "facts": [
+   [
+    "Project Lumpel uses registry key R77.",
+    "R77"
+   ],
+   [
+    "Registry key R77 has storage code 2359.",
+    "2359"
+   ]
+  ],
+  "fact_tail_sentences": [
+   108,
+   72
+  ],
+  "answers": [
+   "2359"
+  ],
+  "question": "What is the storage code for Project Lumpel? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wentor uses registry key R84.",
+    "tail_sentences": 120
+   },
+   {
+    "role": "B1",
+    "text": "Project Rosfir uses registry key R90.",
+    "tail_sentences": 96
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R84 has storage code 2395.",
+    "tail_sentences": 84
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R90 has storage code 2539.",
+    "tail_sentences": 60
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-selfir-p1c2",
+  "split": "diagnostic",
+  "bin": "near",
+  "sentences": 126,
+  "filler": [
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season."
+  ],
+  "project_slot": 1,
+  "code_slot": 2,
+  "codes": [
+   "9124",
+   "1924",
+   "1942"
+  ],
+  "facts": [
+   [
+    "Project Selfir uses registry key R39.",
+    "R39"
+   ],
+   [
+    "Registry key R39 has storage code 1924.",
+    "1924"
+   ]
+  ],
+  "fact_tail_sentences": [
+   60,
+   12
+  ],
+  "answers": [
+   "1924"
+  ],
+  "question": "What is the storage code for Project Selfir? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Galsel uses registry key R30.",
+    "tail_sentences": 48
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirval uses registry key R38.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R30 has storage code 9124.",
+    "tail_sentences": 24
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R38 has storage code 1942.",
+    "tail_sentences": 0
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-valgor-p2c2",
+  "split": "diagnostic",
+  "bin": "mid",
+  "sentences": 126,
+  "filler": [
+   "Old reports list measurements and dates, along with comments about work completed during the season.",
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures."
+  ],
+  "project_slot": 2,
+  "code_slot": 2,
+  "codes": [
+   "8256",
+   "2856",
+   "2586"
+  ],
+  "facts": [
+   [
+    "Project Valgor uses registry key R28.",
+    "R28"
+   ],
+   [
+    "Registry key R28 has storage code 2856.",
+    "2856"
+   ]
+  ],
+  "fact_tail_sentences": [
+   79,
+   43
+  ],
+  "answers": [
+   "2856"
+  ],
+  "question": "What is the storage code for Project Valgor? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Linval uses registry key R56.",
+    "tail_sentences": 91
+   },
+   {
+    "role": "B1",
+    "text": "Project Firber uses registry key R59.",
+    "tail_sentences": 67
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R56 has storage code 8256.",
+    "tail_sentences": 55
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R59 has storage code 2586.",
+    "tail_sentences": 31
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-lumpel-p2c1",
+  "split": "diagnostic",
+  "bin": "far",
+  "sentences": 126,
+  "filler": [
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season."
+  ],
+  "project_slot": 2,
+  "code_slot": 1,
+  "codes": [
+   "2395",
+   "2359",
+   "2539"
+  ],
+  "facts": [
+   [
+    "Project Lumpel uses registry key R77.",
+    "R77"
+   ],
+   [
+    "Registry key R77 has storage code 2395.",
+    "2395"
+   ]
+  ],
+  "fact_tail_sentences": [
+   108,
+   84
+  ],
+  "answers": [
+   "2395"
+  ],
+  "question": "What is the storage code for Project Lumpel? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wentor uses registry key R84.",
+    "tail_sentences": 120
+   },
+   {
+    "role": "B1",
+    "text": "Project Rosfir uses registry key R90.",
+    "tail_sentences": 96
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R84 has storage code 2359.",
+    "tail_sentences": 72
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R90 has storage code 2539.",
+    "tail_sentences": 60
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-selfir-p2c2",
+  "split": "diagnostic",
+  "bin": "near",
+  "sentences": 126,
+  "filler": [
+   "Old reports list measurements and dates, along with comments about work completed during the season.",
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures."
+  ],
+  "project_slot": 2,
+  "code_slot": 2,
+  "codes": [
+   "9124",
+   "1924",
+   "1942"
+  ],
+  "facts": [
+   [
+    "Project Selfir uses registry key R30.",
+    "R30"
+   ],
+   [
+    "Registry key R30 has storage code 1924.",
+    "1924"
+   ]
+  ],
+  "fact_tail_sentences": [
+   48,
+   12
+  ],
+  "answers": [
+   "1924"
+  ],
+  "question": "What is the storage code for Project Selfir? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Galsel uses registry key R39.",
+    "tail_sentences": 60
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirval uses registry key R38.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R39 has storage code 9124.",
+    "tail_sentences": 24
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R38 has storage code 1942.",
+    "tail_sentences": 0
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-valgor-p2c1",
+  "split": "diagnostic",
+  "bin": "mid",
+  "sentences": 126,
+  "filler": [
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season."
+  ],
+  "project_slot": 2,
+  "code_slot": 1,
+  "codes": [
+   "8256",
+   "2856",
+   "2586"
+  ],
+  "facts": [
+   [
+    "Project Valgor uses registry key R28.",
+    "R28"
+   ],
+   [
+    "Registry key R28 has storage code 8256.",
+    "8256"
+   ]
+  ],
+  "fact_tail_sentences": [
+   79,
+   55
+  ],
+  "answers": [
+   "8256"
+  ],
+  "question": "What is the storage code for Project Valgor? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Linval uses registry key R56.",
+    "tail_sentences": 91
+   },
+   {
+    "role": "B1",
+    "text": "Project Firber uses registry key R59.",
+    "tail_sentences": 67
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R56 has storage code 2856.",
+    "tail_sentences": 43
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R59 has storage code 2586.",
+    "tail_sentences": 31
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-lumpel-p1c1",
+  "split": "diagnostic",
+  "bin": "far",
+  "sentences": 126,
+  "filler": [
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season.",
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting."
+  ],
+  "project_slot": 1,
+  "code_slot": 1,
+  "codes": [
+   "2395",
+   "2359",
+   "2539"
+  ],
+  "facts": [
+   [
+    "Project Lumpel uses registry key R84.",
+    "R84"
+   ],
+   [
+    "Registry key R84 has storage code 2395.",
+    "2395"
+   ]
+  ],
+  "fact_tail_sentences": [
+   120,
+   84
+  ],
+  "answers": [
+   "2395"
+  ],
+  "question": "What is the storage code for Project Lumpel? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wentor uses registry key R77.",
+    "tail_sentences": 108
+   },
+   {
+    "role": "B1",
+    "text": "Project Rosfir uses registry key R90.",
+    "tail_sentences": 96
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R77 has storage code 2359.",
+    "tail_sentences": 72
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R90 has storage code 2539.",
+    "tail_sentences": 60
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-selfir-p2c1",
+  "split": "diagnostic",
+  "bin": "near",
+  "sentences": 126,
+  "filler": [
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season."
+  ],
+  "project_slot": 2,
+  "code_slot": 1,
+  "codes": [
+   "9124",
+   "1924",
+   "1942"
+  ],
+  "facts": [
+   [
+    "Project Selfir uses registry key R30.",
+    "R30"
+   ],
+   [
+    "Registry key R30 has storage code 9124.",
+    "9124"
+   ]
+  ],
+  "fact_tail_sentences": [
+   48,
+   24
+  ],
+  "answers": [
+   "9124"
+  ],
+  "question": "What is the storage code for Project Selfir? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Galsel uses registry key R39.",
+    "tail_sentences": 60
+   },
+   {
+    "role": "B1",
+    "text": "Project Kirval uses registry key R38.",
+    "tail_sentences": 36
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R39 has storage code 1924.",
+    "tail_sentences": 12
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R38 has storage code 1942.",
+    "tail_sentences": 0
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-valgor-p1c1",
+  "split": "diagnostic",
+  "bin": "mid",
+  "sentences": 126,
+  "filler": [
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season.",
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting."
+  ],
+  "project_slot": 1,
+  "code_slot": 1,
+  "codes": [
+   "8256",
+   "2856",
+   "2586"
+  ],
+  "facts": [
+   [
+    "Project Valgor uses registry key R56.",
+    "R56"
+   ],
+   [
+    "Registry key R56 has storage code 8256.",
+    "8256"
+   ]
+  ],
+  "fact_tail_sentences": [
+   91,
+   55
+  ],
+  "answers": [
+   "8256"
+  ],
+  "question": "What is the storage code for Project Valgor? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Linval uses registry key R28.",
+    "tail_sentences": 79
+   },
+   {
+    "role": "B1",
+    "text": "Project Firber uses registry key R59.",
+    "tail_sentences": 67
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R28 has storage code 2856.",
+    "tail_sentences": 43
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R59 has storage code 2586.",
+    "tail_sentences": 31
+   }
+  ]
+ },
+ {
+  "id": "linked-dev-lumpel-p1c2",
+  "split": "diagnostic",
+  "bin": "far",
+  "sentences": 126,
+  "filler": [
+   "The office filed a summary of staffing, supplies, communication and the next scheduled meeting.",
+   "A planning note covers the route to the site, the opening hours and the handling of documents.",
+   "Several records describe routine work in different towns and contain no answer to the question.",
+   "The public ledger describes a routine inspection of the riverbank and the nearby footpath.",
+   "The team reviewed weather notes, equipment lists, meeting minutes and the schedule for deliveries.",
+   "A regional library recorded ordinary correspondence about maps, labels, boxes and storage shelves.",
+   "The workshop discussed maintenance plans, visitor access, transport routes and safety procedures.",
+   "Old reports list measurements and dates, along with comments about work completed during the season."
+  ],
+  "project_slot": 1,
+  "code_slot": 2,
+  "codes": [
+   "2395",
+   "2359",
+   "2539"
+  ],
+  "facts": [
+   [
+    "Project Lumpel uses registry key R84.",
+    "R84"
+   ],
+   [
+    "Registry key R84 has storage code 2359.",
+    "2359"
+   ]
+  ],
+  "fact_tail_sentences": [
+   120,
+   72
+  ],
+  "answers": [
+   "2359"
+  ],
+  "question": "What is the storage code for Project Lumpel? Return only the code.",
+  "distractors": [
+   {
+    "role": "A1",
+    "text": "Project Wentor uses registry key R77.",
+    "tail_sentences": 108
+   },
+   {
+    "role": "B1",
+    "text": "Project Rosfir uses registry key R90.",
+    "tail_sentences": 96
+   },
+   {
+    "role": "A2",
+    "text": "Registry key R77 has storage code 2395.",
+    "tail_sentences": 84
+   },
+   {
+    "role": "B2",
+    "text": "Registry key R90 has storage code 2539.",
+    "tail_sentences": 60
+   }
+  ]
+ }
+]

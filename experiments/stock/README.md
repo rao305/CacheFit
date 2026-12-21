@@ -177,3 +177,43 @@ The analyzer archives the exact-score verdict (`gate_passed`), both budget verdi
 | Probability the bin is flagged | 0.015 | 0.25 | 0.62 | 0.87 |
 
 **The design can detect only large, concentrated effects.** Losing roughly three quarters of the FP16-correct answers in one bin is detected about 60% of the time. It cannot detect Q8 effects of the size suggested by earlier screens, where Q8 was never worse on any pair; a "not detected" result is therefore weak evidence of absence. The overall test across 72 pairs at α = 0.05 has a power of 0.31 for a uniform 20% loss.
+
+### Round 5 proposal for #40 — development diagnostic only
+
+**Decision to make before any new screen.** Does the answer change correctly when either link is changed while the three code strings stay fixed? The round-4 screen inputs and the four pilot records remain unchanged. This separate fixture cannot qualify a held-out screen.
+
+**Development evidence.** Read the stored answers against the code sentences in document order, with positions numbered from one.
+
+| Pilot | Queried project position | Correct code position | Observed FP16 choices | Exact |
+|---|---:|---:|---|---:|
+| 1 | 1 | 1 | first × 12 | 12/12 |
+| 2 | 2 | 2 | middle × 12 | 12/12 |
+| 3 | 2 | 2 | middle × 11, key R39 × 1 | 11/12 |
+| 4 | 1 | 2 | first × 12 | 0/12 |
+
+Choosing the code at the queried project's rank predicts 47/48 answers. Choosing the fact three slots later is equivalent in all four layouts. Even “first if queried first, otherwise middle” fits equally well because the target was never third. Always first, middle and last predict 24, 23 and zero answers respectively. Correctly joining the two facts predicts 35. These are descriptive agreements over repeated identities. Length and order changed together in round 4, and the records cannot identify the internal mechanism.
+
+**Matched changes.** Take the first development case in each bin in the pinned round-4 order (Selfir, Valgor, Lumpel). Each yields four separately run prompts. Cross the queried project's position (first or second) with its correct code position (first or second). The two independent edits are:
+
+1. Exchange only the first two project **names** while leaving the project lines' keys fixed.
+2. Exchange only the first two code lines' **keys** while leaving all three code strings in place.
+
+Each edit alone flips the answer. The question, filler, absolute slots and third chain stay fixed within a quartet. The generator compensates for the runner's ID-based filler rotation. Each bin gets the same four combinations, interleaved in execution order. Each original round-4 prompt occurs once. This intentionally departs from a single fixed target order, two adjacent-swap decoys relative to every new answer, and four distinct identities per bin. The original central code (one adjacent swap from both others) is now correct only half the time. All names, keys and codes come from seed 4001 development inputs, with no new draws or changes to the disjoint seed 4002 split.
+
+**Distances and cost.** Keep 126 filler sentences and gap 12. Anchor the block by the original second code's tail. The first code lies farther from the question, so applying the minimum-tail search separately to each target would move the whole block and reveal the intervention. Both code positions meet the original bin minima. Under the pinned tokenizer and the round-2 chat wrapper described above, the offline lengths and distances are:
+
+| Bin | Raw / wrapped length | Wrapped T1 distances | Raw T2 distances | Wrapped T2 distances |
+|---|---|---|---|---|
+| Near | 2,219 / 2,248 | 888, 1,099 | 245, 461 | 250, 466 |
+| Mid | 2,217 / 2,246 | 1,407, 1,620 | 767, 980 | 772, 985 |
+| Far | 2,214 / 2,243 | 1,891, 2,104 | 1,251, 1,464 | 1,256, 1,469 |
+
+These are vocabulary-only checks. A future pilot must still measure captured logs. Compare layouts within bins. The distance ranges do not overlap, but identity and distance are confounded with just one source per bin. No distance inference or twelve-independent-trial significance test is justified.
+
+**Prespecified decision.** Archive the selected slot or null on every row, agreements with first, middle, last and ordinal rules, and the fully correct quartets. Within each bin, each project position appears with two different correct codes. Any deterministic function of bin and queried position gets at most two of four, even if it chooses a different mapping in each bin. A rule that ignores either intervention also gets at most two. The ordinal rule alone gets 6/12 and passes the original score gate. It would also pass the old FP16 reliability limits if reproduced at half accuracy in each held-out bin.
+
+Require **all four strict matches in at least two of three bins** to replicate correct responses to both edits on two source documents. Keep this check distinct from the unchanged 3–9/12 calibration gate and the median and sustained budget checks above. Their conjunction can pass only at 8 or 9 correct. Even 9 with a 4/3/2 split fails the diagnostic. A ceiling with three perfect quartets passes the diagnostic but fails calibration. Record both outcomes. This is a conservative falsification check for fixed position rules. Guessing, run-order effects or other content shortcuts can still mimic success. Prior exposure and repeated tuning on these identities limit generalization.
+
+**Reproduction.** From `experiments/stock`, regenerate with `python3 linked_distance_diagnostic.py` and compare stdout byte-for-byte with `linked-distance-diagnostic-cases.json` (SHA-256 `b23c618cd091323dd1cbfd92e37aef6f3352a814ead9f49315b8d1e214ad696d`). The source file hash is checked by the generator. Use the model and tokenizer pins in `linked-distance-provenance.json` and the unchanged round-4 CLI and runner pins. After separate approval and a merged freeze only, use the guarded FP16 command above with the diagnostic file and analyzer `--mode diagnostic`. Abort and archive under the existing guards. Stop for review for **every** outcome.
+
+If the shortcut check fails, retire this task for distance claims unless independent evidence supports a different design. If it passes, review a fresh, independently sampled screen with balanced layouts in every bin and its own shortcut check, power calculation and freeze. Do not reuse these correlated quartets as independent pairs or run the fixed round-4 held-out file.

@@ -3,6 +3,7 @@
 
     python3 analyze_linked_distance.py RUN_DIR --cases CASES.json --tokenizer ... --model ... --output NEW.json
 
+Diagnostic mode checks matched development variants and cannot authorize a screen.
 Pilot mode (FP16-only development runs) checks exact score, median wall time and sustained budget. Screen mode (paired
 held-out runs) applies the FP16 reliability gate, exact two-sided sign tests on discordant pairs
 per bin with a Bonferroni threshold, and the frozen verdict wording. Rendered distances to T2 and
@@ -21,9 +22,10 @@ import subprocess
 import sys
 
 from analyze_distance_screen import rendered_distance
+from linked_distance_diagnostic import diagnostic_cases, shortcut_check
 from make_distance_cases import Tokenizer
 from make_linked_distance_cases import BINS, RENDERED_LIMIT, SPLITS
-from run import MODEL_SHA256, RUNTIME_COMMIT, sha256
+from run import MODEL_SHA256, RUNTIME_COMMIT, make_prompt, sha256
 from sensitivity import ERROR_TYPES, classify_answer
 
 SCREEN_SECONDS = 9900
@@ -89,6 +91,8 @@ def collect(run_dir, cases, tokenize, key_types):
         if sha256(log) != result["rendered_prompt_sha256"]:
             raise ValueError(f"{result['case']}: rendered prompt checksum mismatch")
         text = log.read_text()
+        if case.get("split") == "diagnostic" and make_prompt(case).rstrip("\n") not in text:
+            raise ValueError("diagnostic prompt does not match the frozen variant")
         total, t2 = rendered_distance(text, case["facts"][1][0], tokenize)
         _, t1 = rendered_distance(text, case["facts"][0][0], tokenize)
         if total != result["prompt_tokens"]:
@@ -166,6 +170,19 @@ def summarize_pilot(rows, raw):
             "gate_passed": passed, "budget": budget, "all_passed": all_passed, "verdict": verdict}
 
 
+def summarize_diagnostic(rows, raw):
+    check = shortcut_check(rows)
+    summary = summarize_pilot(rows, raw)
+    summary["shortcut_check"] = check
+    summary["all_passed"] = summary["all_passed"] and check["passed"]
+    summary["screen_authorized"] = False
+    summary["verdict"] = (f"FP16 {summary['fp16_exact']}/12, score pass={summary['gate_passed']}, "
+                          f"median budget pass={summary['budget']['median_passed']}, "
+                          f"sustained budget pass={summary['budget']['sustained_passed']}, "
+                          f"shortcut check pass={check['passed']}. Stop for review. No held-out run.")
+    return summary
+
+
 def summarize_screen(rows):
     cells = _cells(rows, ["f16", "q8_0"])
     pairs = {}
@@ -215,7 +232,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("run_dir", type=Path, nargs="?")
     parser.add_argument("--cases", type=Path)
-    parser.add_argument("--mode", choices=["pilot", "screen"])
+    parser.add_argument("--mode", choices=["pilot", "screen", "diagnostic"])
     parser.add_argument("--tokenizer")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--output", type=Path)
@@ -236,10 +253,12 @@ def main():
     if f"commit {RUNTIME_COMMIT}" not in version or sha256(args.model) != MODEL_SHA256:
         parser.error("tokenizer commit or model checksum does not match the pins")
     cases = json.loads(args.cases.read_text())
-    expected_split = "dev" if args.mode == "pilot" else "heldout"
+    expected_split = {"pilot": "dev", "screen": "heldout", "diagnostic": "diagnostic"}[args.mode]
+    if args.mode == "diagnostic" and cases != diagnostic_cases():
+        parser.error("diagnostic cases differ from the frozen round-5 variants")
     if {c["split"] for c in cases} != {expected_split}:
         parser.error(f"{args.mode} mode requires {expected_split} cases only")
-    modes = ["f16"] if args.mode == "pilot" else ["f16", "q8_0"]
+    modes = ["f16", "q8_0"] if args.mode == "screen" else ["f16"]
     metadata, results, rows = collect(args.run_dir, cases, Tokenizer(binary, args.model), modes)
     if metadata["cases_sha256"] != sha256(args.cases):
         parser.error("case file checksum differs from the run metadata")
@@ -247,7 +266,12 @@ def main():
     for path in sorted(args.run_dir.glob("*.std*")):
         text = path.read_text()
         raw[path.name] = text if path.suffix == ".stderr" else {"sha256": sha256(path), "answer_tail": text[-400:]}
-    summary = summarize_pilot(rows, raw) if args.mode == "pilot" else summarize_screen(rows)
+    if args.mode == "diagnostic":
+        summary = summarize_diagnostic(rows, raw)
+    elif args.mode == "pilot":
+        summary = summarize_pilot(rows, raw)
+    else:
+        summary = summarize_screen(rows)
     record = {"purpose": f"Linked-fact distance {args.mode} (stock llama.cpp, no FP16 window).", "note": args.note,
               "metadata": metadata, "tokenizer_version": version, "tokenizer_sha256": sha256(binary),
               "summary": summary, "results": rows,
