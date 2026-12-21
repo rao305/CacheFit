@@ -4,8 +4,9 @@
 Each case asks for a project's storage code, which needs two facts: the project's registry key
 (T1) and that key's storage code (T2). Two decoy chains (A, B) have keys of their own and codes
 that swap two adjacent digits of the target code. Their six sentences always appear in the same
-interleaved order, T1 A1 B1 T2 A2 B2, with ``GAP`` filler sentences between neighbours. The whole
-block moves as a unit: only the number of filler sentences after B2 changes, so a case's
+order ``BLOCK_ORDER`` (A1 T1 B1 A2 T2 B2 since calibration round 2), with ``GAP`` filler sentences
+between neighbours. The whole block moves as a unit: only the number of filler sentences after its
+last item changes, so a case's
 distance from the question is the one variable. Distances are measured with the pinned
 ``llama-tokenize`` from the start of T2 (the answer-bearing fact) to the end of the raw prompt.
 Every case has the same number of filler sentences.
@@ -30,8 +31,10 @@ from run import CONTEXT, MODEL_SHA256, RUNTIME_COMMIT, make_prompt, sha256
 
 HERE = Path(__file__).resolve().parent
 GAP = 12            # filler sentences between neighbouring block items (calibration knob)
+# Calibration round 2: round 1 used T1 A1 B1 T2 A2 B2 and FP16 scored 12/12 on development cases.
+BLOCK_ORDER = ("A1", "T1", "B1", "A2", "T2", "B2")
 SENTENCES = 230     # filler sentences per document
-# Bin rules on the raw distance from the start of T2: "near" places B2 directly before the
+# Bin rules on the raw distance from the start of T2: "near" places the last block item directly before the
 # question (tail 0); the others pick the smallest tail whose distance reaches the limit.
 BINS = [("near", "zero", 0), ("mid", "min", 1500), ("far", "min", 3000)]
 SPLITS = {"dev": {"seed": 4001, "per_bin": 4}, "heldout": {"seed": 4002, "per_bin": 24}}
@@ -41,9 +44,9 @@ SYLLABLES = ["bar", "cel", "dor", "fen", "gal", "hol", "kir", "lum", "mar", "nor
 
 
 def item_tails(tail):
-    """Filler-sentence tails for T1, T2 (facts) and A1, B1, A2, B2 (decoys) given B2's tail."""
-    return {"T1": tail + 5 * GAP, "A1": tail + 4 * GAP, "B1": tail + 3 * GAP,
-            "T2": tail + 2 * GAP, "A2": tail + GAP, "B2": tail}
+    """Filler-sentence tails for every block item, given the tail of the block's last item."""
+    last = len(BLOCK_ORDER) - 1
+    return {role: tail + (last - i) * GAP for i, role in enumerate(BLOCK_ORDER)}
 
 
 def place(case, tail):
@@ -72,7 +75,7 @@ def choose_tail(case, rule, limit, tokenize):
     if rule != "min":
         raise ValueError(f"unknown rule {rule!r}")
     target = case["facts"][1][0]
-    lo, hi = 0, case["sentences"] - 5 * GAP
+    lo, hi = 0, case["sentences"] - (len(BLOCK_ORDER) - 1) * GAP
     distance = lambda tail: distance_to(place(case, tail), target, tokenize)[1]
     if hi < 0 or distance(hi) < limit:
         raise ValueError(f"{case['id']}: document too short for distance {limit}")
@@ -183,7 +186,7 @@ def main():
     out = generate(Tokenizer(binary, args.model), existing_project_names())
     provenance = {"generator": "make_linked_distance_cases.py", "gap": GAP, "sentences": SENTENCES,
                   "bins": [{"name": n, "rule": r, "raw_t2_distance_limit": l} for n, r, l in BINS],
-                  "splits": SPLITS, "block_order": ["T1", "A1", "B1", "T2", "A2", "B2"],
+                  "splits": SPLITS, "block_order": list(BLOCK_ORDER),
                   "distance_definition": "tokens from the first token of T2 (or T1) to the end of the raw prompt, "
                                          "by prefix differencing; rendered distances are measured after a run",
                   "tokenizer_version": version, "tokenizer_sha256": sha256(binary), "model_sha256": MODEL_SHA256}

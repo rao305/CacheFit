@@ -112,11 +112,11 @@ Limitations: the filler is the same repetitive synthetic text as the earlier scr
 
 The [window-distance screen](results/2026-12-21-distance-screen.md) hit the ceiling. This screen (#40) asks the same question with a task that previously left FP16 in the mid-range: does a stock Q8 key error depend on how far the answer is from the question? **Stock llama.cpp has no FP16 recent window, so no result here can show a window benefit.**
 
-**Design.** `make_linked_distance_cases.py` builds balanced linked-fact cases: Project → registry key (T1) → storage code (T2). Two decoy chains (A and B) have their own keys, and their codes swap two adjacent digits of the target code. The six sentences always appear in the same interleaved order, T1 A1 B1 T2 A2 B2, with 12 filler sentences between neighbours. The block moves as a unit and only its distance from the question changes. Every document has 230 filler sentences (raw prompts of 3,956–3,964 tokens). The distance is measured with the pinned tokenizer from the start of T2 to the end of the raw prompt, and the analyzer re-measures it on the captured chat-templated prompt:
+**Design.** `make_linked_distance_cases.py` builds balanced linked-fact cases: Project → registry key (T1) → storage code (T2). Two decoy chains (A and B) have their own keys, and their codes swap two adjacent digits of the target code. The six sentences always appear in the same order, `BLOCK_ORDER` = A1 T1 B1 A2 T2 B2 (since calibration round 2, below), with 12 filler sentences between neighbours. The block moves as a unit and only its distance from the question changes. Every document has 230 filler sentences (raw prompts of 3,956–3,964 tokens). The distance is measured with the pinned tokenizer from the start of T2 to the end of the raw prompt, and the analyzer re-measures it on the captured chat-templated prompt:
 
-- `near`: B2 directly before the question; T2 at 461–462 raw tokens.
-- `mid`: T2 at 1,500 or more raw tokens (1,500–1,517).
-- `far`: T2 at 3,000 or more raw tokens (3,007–3,008).
+- `near`: the last block item directly before the question; T2 at 244–249 raw tokens (round 2).
+- `mid`: T2 at 1,500 or more raw tokens (1,500–1,505 in round 2).
+- `far`: T2 at 3,000 or more raw tokens (3,008–3,012 in round 2).
 
 **Splits.** Development cases (`linked-distance-dev-cases.json`, seed 4001, 4 per bin) and held-out cases (`linked-distance-heldout-cases.json`, seed 4002, 24 per bin) use disjoint project names, target codes and seeds. Neither split reuses project names from earlier case files. Both share the template, filler and generator, so that pilot calibration carries over. `linked-distance-provenance.json` records the tokenizer, model and case checksums.
 
@@ -131,6 +131,15 @@ The [window-distance screen](results/2026-12-21-distance-screen.md) hit the ceil
    - A significant deficit in every bin is reported as distance-independent.
    - Otherwise the result is "not detected".
    - Exact and `contains_expected` scores, error types, every discordant pair and the rendered T1/T2 distances are archived.
+
+**Calibration log.**
+
+- **Round 1** (frozen in #41): order T1 A1 B1 T2 A2 B2. The FP16 development pilot ([record](results/2026-12-21-linked-distance-pilot-1.json), status complete, swapouts 0 to 0) scored **12/12**, which is the ceiling, so the gate failed. No held-out case was run.
+- **Round 2:** order A1 T1 B1 A2 T2 B2. The target code now sits between the two decoy codes.
+  - **Why the order changed:** earlier development data justified it. The round-1 interleaved layout had scored 7/8 for FP16 across the balanced and held-out linked screens, so lengthening the gap or the document would probably have stayed at the ceiling. The two layouts that end with the target code had scored 0/4 each, which is the floor.
+  - **Deviation from the rule above:** the round-1 rule named only gap, filler count and bin limits as adjustable. Block order is recorded here as a development-only change, made before any held-out run.
+  - **Unchanged:** gap, filler count, bins, gates, analysis and splits. Both splits were regenerated with the same seeds.
+  - **Runs before the held-out screen:** a new FP16 development pilot must pass the 3–9/12 gate first.
 
 **Power note** (`analyze_linked_distance.py --power`, exact enumeration). The calculation assumes FP16 is correct on half the pairs and that Q8 recovers 5% of the FP16 failures. Detecting a per-bin deficit at α = 0.05/3 with 24 pairs needs, for example, at least 7 discordant pairs all going against Q8. The probability of detection, given the fraction of FP16-correct answers that Q8 loses in that bin, is:
 
