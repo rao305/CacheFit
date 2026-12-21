@@ -1,0 +1,650 @@
+[
+ {
+  "id": "distance-abalone",
+  "bin": "inside",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Abalone archive has reference code 1264.",
+    "1264"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Acorn archive has reference code 1246.",
+    "tail_sentences": 3
+   },
+   {
+    "text": "The Bramble archive has reference code 2164.",
+    "tail_sentences": 5
+   }
+  ],
+  "question": "What is the reference code for the Abalone archive? Return only the code.",
+  "fact_tail_sentences": [
+   1
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 48
+ },
+ {
+  "id": "distance-basalt",
+  "bin": "outside-1.5w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Basalt archive has reference code 4926.",
+    "4926"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Clover archive has reference code 4296.",
+    "tail_sentences": 6
+   },
+   {
+    "text": "The Daisy archive has reference code 9426.",
+    "tail_sentences": 8
+   }
+  ],
+  "question": "What is the reference code for the Basalt archive? Return only the code.",
+  "fact_tail_sentences": [
+   4
+  ],
+  "raw_prompt_tokens": 7442,
+  "raw_distance_tokens": 99
+ },
+ {
+  "id": "distance-cobalt",
+  "bin": "outside-4w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Cobalt archive has reference code 9451.",
+    "9451"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Ermine archive has reference code 4951.",
+    "tail_sentences": 16
+   },
+   {
+    "text": "The Fennel archive has reference code 9415.",
+    "tail_sentences": 18
+   }
+  ],
+  "question": "What is the reference code for the Cobalt archive? Return only the code.",
+  "fact_tail_sentences": [
+   14
+  ],
+  "raw_prompt_tokens": 7445,
+  "raw_distance_tokens": 263
+ },
+ {
+  "id": "distance-damask",
+  "bin": "far-1k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Damask archive has reference code 7164.",
+    "7164"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Gorse archive has reference code 7146.",
+    "tail_sentences": 62
+   },
+   {
+    "text": "The Holly archive has reference code 7614.",
+    "tail_sentences": 64
+   }
+  ],
+  "question": "What is the reference code for the Damask archive? Return only the code.",
+  "fact_tail_sentences": [
+   60
+  ],
+  "raw_prompt_tokens": 7443,
+  "raw_distance_tokens": 1038
+ },
+ {
+  "id": "distance-egret",
+  "bin": "far-4k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Egret archive has reference code 3284.",
+    "3284"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Ibis archive has reference code 2384.",
+    "tail_sentences": 245
+   },
+   {
+    "text": "The Jackal archive has reference code 3248.",
+    "tail_sentences": 247
+   }
+  ],
+  "question": "What is the reference code for the Egret archive? Return only the code.",
+  "fact_tail_sentences": [
+   243
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 4104
+ },
+ {
+  "id": "distance-falcon",
+  "bin": "far-6k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Falcon archive has reference code 7356.",
+    "7356"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Kumquat archive has reference code 3756.",
+    "tail_sentences": 367
+   },
+   {
+    "text": "The Lupin archive has reference code 7365.",
+    "tail_sentences": 369
+   }
+  ],
+  "question": "What is the reference code for the Falcon archive? Return only the code.",
+  "fact_tail_sentences": [
+   365
+  ],
+  "raw_prompt_tokens": 7442,
+  "raw_distance_tokens": 6144
+ },
+ {
+  "id": "distance-garnet",
+  "bin": "inside",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Garnet archive has reference code 4158.",
+    "4158"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Myrtle archive has reference code 4185.",
+    "tail_sentences": 3
+   },
+   {
+    "text": "The Nutmeg archive has reference code 4518.",
+    "tail_sentences": 5
+   }
+  ],
+  "question": "What is the reference code for the Garnet archive? Return only the code.",
+  "fact_tail_sentences": [
+   1
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 48
+ },
+ {
+  "id": "distance-heron",
+  "bin": "outside-1.5w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Heron archive has reference code 3268.",
+    "3268"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Otter archive has reference code 3286.",
+    "tail_sentences": 6
+   },
+   {
+    "text": "The Poppy archive has reference code 3628.",
+    "tail_sentences": 8
+   }
+  ],
+  "question": "What is the reference code for the Heron archive? Return only the code.",
+  "fact_tail_sentences": [
+   4
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 96
+ },
+ {
+  "id": "distance-indigo",
+  "bin": "outside-4w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Indigo archive has reference code 3521.",
+    "3521"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Quince archive has reference code 3251.",
+    "tail_sentences": 16
+   },
+   {
+    "text": "The Rush archive has reference code 5321.",
+    "tail_sentences": 18
+   }
+  ],
+  "question": "What is the reference code for the Indigo archive? Return only the code.",
+  "fact_tail_sentences": [
+   14
+  ],
+  "raw_prompt_tokens": 7443,
+  "raw_distance_tokens": 268
+ },
+ {
+  "id": "distance-jasper",
+  "bin": "far-1k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Jasper archive has reference code 8573.",
+    "8573"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Sable archive has reference code 8537.",
+    "tail_sentences": 62
+   },
+   {
+    "text": "The Thistle archive has reference code 8753.",
+    "tail_sentences": 64
+   }
+  ],
+  "question": "What is the reference code for the Jasper archive? Return only the code.",
+  "fact_tail_sentences": [
+   60
+  ],
+  "raw_prompt_tokens": 7442,
+  "raw_distance_tokens": 1032
+ },
+ {
+  "id": "distance-kiwi",
+  "bin": "far-4k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Kiwi archive has reference code 5369.",
+    "5369"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Urchin archive has reference code 5396.",
+    "tail_sentences": 245
+   },
+   {
+    "text": "The Vetch archive has reference code 5639.",
+    "tail_sentences": 247
+   }
+  ],
+  "question": "What is the reference code for the Kiwi archive? Return only the code.",
+  "fact_tail_sentences": [
+   243
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 4099
+ },
+ {
+  "id": "distance-lotus",
+  "bin": "far-6k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Lotus archive has reference code 7958.",
+    "7958"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Wombat archive has reference code 7598.",
+    "tail_sentences": 368
+   },
+   {
+    "text": "The Yew archive has reference code 7985.",
+    "tail_sentences": 370
+   }
+  ],
+  "question": "What is the reference code for the Lotus archive? Return only the code.",
+  "fact_tail_sentences": [
+   366
+  ],
+  "raw_prompt_tokens": 7442,
+  "raw_distance_tokens": 6160
+ },
+ {
+  "id": "distance-mango",
+  "bin": "inside",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Mango archive has reference code 3947.",
+    "3947"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Alpaca archive has reference code 3974.",
+    "tail_sentences": 3
+   },
+   {
+    "text": "The Bison archive has reference code 9347.",
+    "tail_sentences": 5
+   }
+  ],
+  "question": "What is the reference code for the Mango archive? Return only the code.",
+  "fact_tail_sentences": [
+   1
+  ],
+  "raw_prompt_tokens": 7442,
+  "raw_distance_tokens": 46
+ },
+ {
+  "id": "distance-nectar",
+  "bin": "outside-1.5w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Nectar archive has reference code 1267.",
+    "1267"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Coral archive has reference code 1627.",
+    "tail_sentences": 6
+   },
+   {
+    "text": "The Dahlia archive has reference code 2167.",
+    "tail_sentences": 8
+   }
+  ],
+  "question": "What is the reference code for the Nectar archive? Return only the code.",
+  "fact_tail_sentences": [
+   4
+  ],
+  "raw_prompt_tokens": 7443,
+  "raw_distance_tokens": 96
+ },
+ {
+  "id": "distance-oriole",
+  "bin": "outside-4w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Oriole archive has reference code 9257.",
+    "9257"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Emu archive has reference code 9275.",
+    "tail_sentences": 16
+   },
+   {
+    "text": "The Fig archive has reference code 9527.",
+    "tail_sentences": 18
+   }
+  ],
+  "question": "What is the reference code for the Oriole archive? Return only the code.",
+  "fact_tail_sentences": [
+   14
+  ],
+  "raw_prompt_tokens": 7443,
+  "raw_distance_tokens": 268
+ },
+ {
+  "id": "distance-pewter",
+  "bin": "far-1k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Pewter archive has reference code 4728.",
+    "4728"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Gecko archive has reference code 4782.",
+    "tail_sentences": 62
+   },
+   {
+    "text": "The Hyacinth archive has reference code 7428.",
+    "tail_sentences": 64
+   }
+  ],
+  "question": "What is the reference code for the Pewter archive? Return only the code.",
+  "fact_tail_sentences": [
+   60
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 1037
+ },
+ {
+  "id": "distance-quill",
+  "bin": "far-4k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Quill archive has reference code 5267.",
+    "5267"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Iguana archive has reference code 2567.",
+    "tail_sentences": 245
+   },
+   {
+    "text": "The Jaguar archive has reference code 5276.",
+    "tail_sentences": 247
+   }
+  ],
+  "question": "What is the reference code for the Quill archive? Return only the code.",
+  "fact_tail_sentences": [
+   243
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 4104
+ },
+ {
+  "id": "distance-raven",
+  "bin": "far-6k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Raven archive has reference code 8436.",
+    "8436"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Koala archive has reference code 4836.",
+    "tail_sentences": 368
+   },
+   {
+    "text": "The Lemur archive has reference code 8346.",
+    "tail_sentences": 370
+   }
+  ],
+  "question": "What is the reference code for the Raven archive? Return only the code.",
+  "fact_tail_sentences": [
+   366
+  ],
+  "raw_prompt_tokens": 7442,
+  "raw_distance_tokens": 6159
+ },
+ {
+  "id": "distance-sorrel",
+  "bin": "inside",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Sorrel archive has reference code 9315.",
+    "9315"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Marten archive has reference code 3915.",
+    "tail_sentences": 3
+   },
+   {
+    "text": "The Newt archive has reference code 9351.",
+    "tail_sentences": 5
+   }
+  ],
+  "question": "What is the reference code for the Sorrel archive? Return only the code.",
+  "fact_tail_sentences": [
+   1
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 50
+ },
+ {
+  "id": "distance-topaz",
+  "bin": "outside-1.5w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Topaz archive has reference code 2587.",
+    "2587"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Ocelot archive has reference code 2578.",
+    "tail_sentences": 6
+   },
+   {
+    "text": "The Panda archive has reference code 5287.",
+    "tail_sentences": 8
+   }
+  ],
+  "question": "What is the reference code for the Topaz archive? Return only the code.",
+  "fact_tail_sentences": [
+   4
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 96
+ },
+ {
+  "id": "distance-umber",
+  "bin": "outside-4w",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Umber archive has reference code 3417.",
+    "3417"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Quokka archive has reference code 3147.",
+    "tail_sentences": 16
+   },
+   {
+    "text": "The Robin archive has reference code 4317.",
+    "tail_sentences": 18
+   }
+  ],
+  "question": "What is the reference code for the Umber archive? Return only the code.",
+  "fact_tail_sentences": [
+   14
+  ],
+  "raw_prompt_tokens": 7444,
+  "raw_distance_tokens": 267
+ },
+ {
+  "id": "distance-violet",
+  "bin": "far-1k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Violet archive has reference code 2938.",
+    "2938"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Salmon archive has reference code 2983.",
+    "tail_sentences": 62
+   },
+   {
+    "text": "The Tapir archive has reference code 9238.",
+    "tail_sentences": 64
+   }
+  ],
+  "question": "What is the reference code for the Violet archive? Return only the code.",
+  "fact_tail_sentences": [
+   60
+  ],
+  "raw_prompt_tokens": 7441,
+  "raw_distance_tokens": 1033
+ },
+ {
+  "id": "distance-walnut",
+  "bin": "far-4k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Walnut archive has reference code 4527.",
+    "4527"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Unicorn archive has reference code 4257.",
+    "tail_sentences": 245
+   },
+   {
+    "text": "The Vole archive has reference code 4572.",
+    "tail_sentences": 247
+   }
+  ],
+  "question": "What is the reference code for the Walnut archive? Return only the code.",
+  "fact_tail_sentences": [
+   243
+  ],
+  "raw_prompt_tokens": 7441,
+  "raw_distance_tokens": 4099
+ },
+ {
+  "id": "distance-yarrow",
+  "bin": "far-6k",
+  "sentences": 440,
+  "facts": [
+   [
+    "The Yarrow archive has reference code 9681.",
+    "9681"
+   ]
+  ],
+  "distractors": [
+   {
+    "text": "The Walrus archive has reference code 6981.",
+    "tail_sentences": 368
+   },
+   {
+    "text": "The Yak archive has reference code 9618.",
+    "tail_sentences": 370
+   }
+  ],
+  "question": "What is the reference code for the Yarrow archive? Return only the code.",
+  "fact_tail_sentences": [
+   366
+  ],
+  "raw_prompt_tokens": 7443,
+  "raw_distance_tokens": 6161
+ }
+]

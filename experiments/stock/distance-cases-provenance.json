@@ -1,0 +1,50 @@
+{
+ "generator": "make_distance_cases.py",
+ "seed": 20261221,
+ "window": 64,
+ "sentences": 440,
+ "decoy_gaps": [
+  2,
+  4
+ ],
+ "replicates": 4,
+ "bins": [
+  {
+   "name": "inside",
+   "rule": "max",
+   "raw_distance_limit": 51
+  },
+  {
+   "name": "outside-1.5w",
+   "rule": "min",
+   "raw_distance_limit": 96
+  },
+  {
+   "name": "outside-4w",
+   "rule": "min",
+   "raw_distance_limit": 256
+  },
+  {
+   "name": "far-1k",
+   "rule": "min",
+   "raw_distance_limit": 1024
+  },
+  {
+   "name": "far-4k",
+   "rule": "min",
+   "raw_distance_limit": 4096
+  },
+  {
+   "name": "far-6k",
+   "rule": "min",
+   "raw_distance_limit": 6144
+  }
+ ],
+ "template_prefix_max_tokens": 32,
+ "template_suffix_max_tokens": 5,
+ "distance_definition": "tokens from the first token of the target fact to the end of the raw prompt (make_prompt output, before chat templating), by prefix differencing",
+ "tokenizer_version": "version: 1.1.1 (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+ "tokenizer_sha256": "3411acd8bc3a42ed09b561332fedf41506ac9e5f9278961d039599e0773a6d94",
+ "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+ "cases_sha256": "9879a52518eb3713314a34254abcf66685d456285b322995468149cf3fa0ef59"
+}
