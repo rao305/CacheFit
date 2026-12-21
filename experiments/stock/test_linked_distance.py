@@ -1,0 +1,191 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import analyze_linked_distance as ald
+import make_linked_distance_cases as mld
+from run import case_modes, make_prompt, sha256
+
+HERE = Path(__file__).parent
+
+
+def words(text):
+    return [sum(w.encode()) for w in text.split()]
+
+
+def body(case):
+    return make_prompt(case).split("DOCUMENT:\n")[1].split("\nQUESTION:")[0].split("\n")
+
+
+class GeneratorTests(unittest.TestCase):
+    def setUp(self):
+        self.bases = mld.all_base_cases()
+
+    def test_block_order_and_gaps_are_fixed(self):
+        case = self.bases["dev"][0]
+        for tail in (0, 50):
+            lines = body(mld.place(case, tail))
+            texts = {"T1": case["facts"][0][0], "T2": case["facts"][1][0],
+                     **{d["role"]: d["text"] for d in case["distractors"]}}
+            index = {role: lines.index(text) for role, text in texts.items()}
+            order = sorted(index, key=index.get)
+            self.assertEqual(order, ["T1", "A1", "B1", "T2", "A2", "B2"])
+            for a, b in zip(order, order[1:]):
+                self.assertEqual(index[b] - index[a] - 1, mld.GAP)
+            self.assertEqual(len(lines) - 1 - index["B2"], tail)
+
+    def test_splits_are_disjoint_and_deterministic(self):
+        self.assertEqual(self.bases, mld.all_base_cases())
+        names = {s: {c["facts"][0][0].split()[1] for c in cases} for s, cases in self.bases.items()}
+        codes = {s: {c["answers"][0] for c in cases} for s, cases in self.bases.items()}
+        self.assertFalse(names["dev"] & names["heldout"])
+        self.assertFalse(codes["dev"] & codes["heldout"])
+        for split, cases in self.bases.items():
+            self.assertEqual(len(cases), mld.SPLITS[split]["per_bin"] * len(mld.BINS))
+            for name, _, _ in mld.BINS:
+                self.assertEqual(sum(c["bin"] == name for c in cases), mld.SPLITS[split]["per_bin"])
+            for case in cases:
+                code, decoys = case["answers"][0], [d["text"].split()[-1].rstrip(".") for d in case["distractors"][2:]]
+                self.assertTrue(all(sorted(d) == sorted(code) and d != code for d in decoys))
+                self.assertEqual(len({case["facts"][0][1]} | {d["text"].split()[-1].rstrip(".")
+                                                              for d in case["distractors"][:2]}), 3)
+
+    def test_existing_names_are_excluded(self):
+        existing = mld.existing_project_names()
+        self.assertIn("Orchid", existing)
+        bases = mld.all_base_cases(existing)
+        used = {c["facts"][0][0].split()[1] for cases in bases.values() for c in cases}
+        self.assertFalse(used & existing)
+
+    def test_choose_tail_and_distance(self):
+        case = dict(self.bases["dev"][1], sentences=120)
+        target = case["facts"][1][0]
+        dist = lambda tail: mld.distance_to(mld.place(case, tail), target, words)[1]
+        tail = mld.choose_tail(case, "min", 1000, words)
+        self.assertGreater(tail, 0)
+        self.assertGreaterEqual(dist(tail), 1000)
+        self.assertLess(dist(tail - 1), 1000)
+        self.assertEqual(mld.choose_tail(case, "zero", 0, words), 0)
+        with self.assertRaises(ValueError):
+            mld.choose_tail(case, "min", 10 ** 6, words)
+        with self.assertRaises(ValueError):
+            mld.choose_tail(case, "max", 1, words)
+
+
+class CommittedCaseTests(unittest.TestCase):
+    def test_committed_cases_match_generator_and_provenance(self):
+        provenance = json.loads((HERE / "linked-distance-provenance.json").read_text())
+        bases = mld.all_base_cases(mld.existing_project_names())
+        rules = {n: (r, l) for n, r, l in mld.BINS}
+        self.assertEqual(provenance["gap"], mld.GAP)
+        self.assertEqual(provenance["splits"], mld.SPLITS)
+        for split in mld.SPLITS:
+            path = HERE / f"linked-distance-{split}-cases.json"
+            self.assertEqual(provenance[f"{split}_cases_sha256"], sha256(path))
+            cases = json.loads(path.read_text())
+            placed_keys = ("fact_tail_sentences", "raw_prompt_tokens", "raw_t2_distance_tokens", "raw_t1_distance_tokens")
+            stripped = [{k: v for k, v in c.items() if k not in placed_keys} |
+                        {"distractors": [{k: v for k, v in d.items() if k != "tail_sentences"} for d in c["distractors"]]}
+                        for c in cases]
+            self.assertEqual(stripped, bases[split])
+            for case in cases:
+                rule, limit = rules[case["bin"]]
+                if rule == "min":
+                    self.assertGreaterEqual(case["raw_t2_distance_tokens"], limit)
+                else:
+                    self.assertEqual(case["fact_tail_sentences"][1], 2 * mld.GAP)
+                self.assertLess(case["raw_prompt_tokens"] + 69, 8192)
+                make_prompt(case)
+
+
+class StatsTests(unittest.TestCase):
+    def test_sign_test(self):
+        self.assertEqual(ald.sign_test(0, 0), 1.0)
+        self.assertAlmostEqual(ald.sign_test(7, 0), 0.015625)
+        self.assertAlmostEqual(ald.sign_test(8, 1), 0.0390625)
+        self.assertAlmostEqual(ald.sign_test(1, 8), 0.0390625)
+        self.assertEqual(ald.sign_test(3, 3), 1.0)
+        with self.assertRaises(ValueError):
+            ald.sign_test(-1, 2)
+
+    def test_power(self):
+        self.assertEqual(ald.power(24, 0.5, 0.0, 0.05), 0.0)
+        values = [ald.power(24, 0.5, d, 0.05) for d in (0.25, 0.5, 0.75, 1.0)]
+        self.assertEqual(values, sorted(values))
+        self.assertAlmostEqual(values[-1], 0.867, places=3)
+        with self.assertRaises(ValueError):
+            ald.power(10, 1.5, 0.5, 0.0)
+
+    def test_case_modes(self):
+        self.assertEqual(case_modes(0), ["f16", "q8_0"])
+        self.assertEqual(case_modes(1), ["q8_0", "f16"])
+        self.assertEqual(case_modes(1, ["f16"]), ["f16"])
+        for bad in (["f16", "f16"], ["q4_0"]):
+            with self.assertRaises(ValueError):
+                case_modes(0, bad)
+
+
+def rows_for(outcomes):
+    """outcomes: {bin: [(f16_correct, q8_correct), ...]}"""
+    rows = []
+    for name, pairs in outcomes.items():
+        for i, (f, q) in enumerate(pairs):
+            for mode, ok in (("f16", f), ("q8_0", q)):
+                rows.append({"case": f"{name}-{i}", "bin": name, "key_type": mode, "answer": "1" if ok else "2",
+                             "correct": ok, "contains_expected": ok, "error_type": "exact" if ok else "distractor"})
+    return rows
+
+
+class SummaryTests(unittest.TestCase):
+    def test_pilot_gate(self):
+        rows = [{"case": f"c{i}", "bin": b, "key_type": "f16", "answer": "", "correct": i < k,
+                 "contains_expected": i < k, "error_type": "exact" if i < k else "other"}
+                for k in (6,) for i, b in enumerate(["near", "mid", "far"] * 4)]
+        self.assertTrue(ald.summarize_pilot(rows)["gate_passed"])
+        for value in (True, False):
+            for row in rows:
+                row["correct"] = value
+            self.assertFalse(ald.summarize_pilot(rows)["gate_passed"])
+
+    def base(self):
+        half = [(True, True)] * 12 + [(False, False)] * 12
+        return {"near": list(half), "mid": list(half), "far": list(half)}
+
+    def test_no_effect(self):
+        s = ald.summarize_screen(rows_for(self.base()))
+        self.assertTrue(s["gate"]["passed"])
+        self.assertEqual(s["significant_bins"], [])
+        self.assertIn("cannot rule out", s["verdict"])
+
+    def test_distance_dependent(self):
+        o = self.base()
+        o["far"] = [(True, False)] * 8 + [(True, True)] * 4 + [(False, False)] * 12
+        s = ald.summarize_screen(rows_for(o))
+        self.assertEqual(s["significant_bins"], ["far"])
+        self.assertEqual(s["discordant_by_bin"]["far"]["q8_only_wrong"], 8)
+        self.assertIn("distance-dependent", s["verdict"])
+        self.assertIn("nothing about an FP16 window", s["verdict"])
+
+    def test_uniform_deficit_and_gate_failure(self):
+        o = {b: [(True, False)] * 8 + [(True, True)] * 4 + [(False, False)] * 12 for b in ("near", "mid", "far")}
+        self.assertIn("every bin", ald.summarize_screen(rows_for(o))["verdict"])
+        o = {b: [(True, True)] * 23 + [(False, False)] for b in ("near", "mid", "far")}
+        s = ald.summarize_screen(rows_for(o))
+        self.assertFalse(s["gate"]["passed"])
+        self.assertIn("gate failed", s["verdict"])
+
+    def test_collect_rejects_mode_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "metadata.json").write_text(json.dumps({"status": "complete", "key_types": ["f16", "q8_0"]}))
+            (root / "results.json").write_text("[]")
+            with self.assertRaises(ValueError):
+                ald.collect(root, [], words, ["f16"])
+            (root / "metadata.json").write_text(json.dumps({"status": "aborted", "key_types": ["f16"]}))
+            with self.assertRaises(ValueError):
+                ald.collect(root, [], words, ["f16"])
+
+
+if __name__ == "__main__":
+    unittest.main()
