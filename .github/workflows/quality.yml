@@ -17,3 +17,19 @@ jobs:
             echo 'Model files must not be committed.'
             exit 1
           fi
+      - name: Test stock evaluation utilities
+        run: python3 -m unittest discover -s experiments/stock -p 'test_*.py' -v
+      - name: Build and test the C reference
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+  arm64-kernels:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test NEON and AArch64 kernels
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+          ctest --test-dir build --output-on-failure

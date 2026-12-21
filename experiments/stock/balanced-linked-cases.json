@@ -1,0 +1,642 @@
+[
+ {
+  "id": "balanced-orchid",
+  "sentences": 150,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Project Orchid uses registry key R38.",
+    "R38"
+   ],
+   [
+    "Registry key R38 has storage code 2934.",
+    "2934"
+   ]
+  ],
+  "answers": [
+   "2934"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Project Ivy uses registry key R82."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R82 has storage code 2394."
+   },
+   {
+    "position": 0.4,
+    "text": "Project Pine uses registry key R55."
+   },
+   {
+    "position": 0.85,
+    "text": "Registry key R55 has storage code 2943."
+   }
+  ],
+  "question": "What is the storage code for Project Orchid? Return only the code."
+ },
+ {
+  "id": "balanced-harbor",
+  "sentences": 150,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Project Harbor uses registry key R40.",
+    "R40"
+   ],
+   [
+    "Registry key R40 has storage code 1359.",
+    "1359"
+   ]
+  ],
+  "answers": [
+   "1359"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Project Fern uses registry key R32."
+   },
+   {
+    "position": 0.55,
+    "text": "Registry key R32 has storage code 1395."
+   },
+   {
+    "position": 0.45,
+    "text": "Project Moss uses registry key R70."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R70 has storage code 1539."
+   }
+  ],
+  "question": "What is the storage code for Project Harbor? Return only the code."
+ },
+ {
+  "id": "balanced-aurora",
+  "sentences": 150,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Project Aurora uses registry key R41.",
+    "R41"
+   ],
+   [
+    "Registry key R41 has storage code 9527.",
+    "9527"
+   ]
+  ],
+  "answers": [
+   "9527"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Project Reed uses registry key R25."
+   },
+   {
+    "position": 0.35,
+    "text": "Registry key R25 has storage code 5927."
+   },
+   {
+    "position": 0.2,
+    "text": "Project Sage uses registry key R80."
+   },
+   {
+    "position": 0.65,
+    "text": "Registry key R80 has storage code 9257."
+   }
+  ],
+  "question": "What is the storage code for Project Aurora? Return only the code."
+ },
+ {
+  "id": "balanced-finch",
+  "sentences": 150,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Project Finch uses registry key R73.",
+    "R73"
+   ],
+   [
+    "Registry key R73 has storage code 4972.",
+    "4972"
+   ]
+  ],
+  "answers": [
+   "4972"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Project Thorn uses registry key R18."
+   },
+   {
+    "position": 0.6,
+    "text": "Registry key R18 has storage code 4792."
+   },
+   {
+    "position": 0.5,
+    "text": "Project Vale uses registry key R35."
+   },
+   {
+    "position": 0.9,
+    "text": "Registry key R35 has storage code 9472."
+   }
+  ],
+  "question": "What is the storage code for Project Finch? Return only the code."
+ },
+ {
+  "id": "balanced-brook",
+  "sentences": 150,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Project Brook uses registry key R51.",
+    "R51"
+   ],
+   [
+    "Registry key R51 has storage code 1389.",
+    "1389"
+   ]
+  ],
+  "answers": [
+   "1389"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Project Wren uses registry key R29."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R29 has storage code 1839."
+   },
+   {
+    "position": 0.4,
+    "text": "Project Lark uses registry key R69."
+   },
+   {
+    "position": 0.85,
+    "text": "Registry key R69 has storage code 3189."
+   }
+  ],
+  "question": "What is the storage code for Project Brook? Return only the code."
+ },
+ {
+  "id": "balanced-quartz",
+  "sentences": 150,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Project Quartz uses registry key R24.",
+    "R24"
+   ],
+   [
+    "Registry key R24 has storage code 1862.",
+    "1862"
+   ]
+  ],
+  "answers": [
+   "1862"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Project Cove uses registry key R48."
+   },
+   {
+    "position": 0.55,
+    "text": "Registry key R48 has storage code 1682."
+   },
+   {
+    "position": 0.45,
+    "text": "Project Dune uses registry key R32."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R32 has storage code 8162."
+   }
+  ],
+  "question": "What is the storage code for Project Quartz? Return only the code."
+ },
+ {
+  "id": "balanced-saffron",
+  "sentences": 150,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Project Saffron uses registry key R27.",
+    "R27"
+   ],
+   [
+    "Registry key R27 has storage code 8534.",
+    "8534"
+   ]
+  ],
+  "answers": [
+   "8534"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Project Gale uses registry key R77."
+   },
+   {
+    "position": 0.35,
+    "text": "Registry key R77 has storage code 5834."
+   },
+   {
+    "position": 0.2,
+    "text": "Project Haze uses registry key R55."
+   },
+   {
+    "position": 0.65,
+    "text": "Registry key R55 has storage code 8354."
+   }
+  ],
+  "question": "What is the storage code for Project Saffron? Return only the code."
+ },
+ {
+  "id": "balanced-tundra",
+  "sentences": 150,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Project Tundra uses registry key R55.",
+    "R55"
+   ],
+   [
+    "Registry key R55 has storage code 7381.",
+    "7381"
+   ]
+  ],
+  "answers": [
+   "7381"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Project Knoll uses registry key R82."
+   },
+   {
+    "position": 0.6,
+    "text": "Registry key R82 has storage code 3781."
+   },
+   {
+    "position": 0.5,
+    "text": "Project Ridge uses registry key R28."
+   },
+   {
+    "position": 0.9,
+    "text": "Registry key R28 has storage code 7318."
+   }
+  ],
+  "question": "What is the storage code for Project Tundra? Return only the code."
+ },
+ {
+  "id": "balanced-willow",
+  "sentences": 270,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Project Willow uses registry key R56.",
+    "R56"
+   ],
+   [
+    "Registry key R56 has storage code 1327.",
+    "1327"
+   ]
+  ],
+  "answers": [
+   "1327"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Project Shoal uses registry key R12."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R12 has storage code 1372."
+   },
+   {
+    "position": 0.4,
+    "text": "Project Brine uses registry key R27."
+   },
+   {
+    "position": 0.85,
+    "text": "Registry key R27 has storage code 3127."
+   }
+  ],
+  "question": "What is the storage code for Project Willow? Return only the code."
+ },
+ {
+  "id": "balanced-marble",
+  "sentences": 270,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Project Marble uses registry key R24.",
+    "R24"
+   ],
+   [
+    "Registry key R24 has storage code 8259.",
+    "8259"
+   ]
+  ],
+  "answers": [
+   "8259"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Project Crest uses registry key R49."
+   },
+   {
+    "position": 0.55,
+    "text": "Registry key R49 has storage code 8295."
+   },
+   {
+    "position": 0.45,
+    "text": "Project Delta uses registry key R66."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R66 has storage code 8529."
+   }
+  ],
+  "question": "What is the storage code for Project Marble? Return only the code."
+ },
+ {
+  "id": "balanced-comet",
+  "sentences": 270,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Project Comet uses registry key R65.",
+    "R65"
+   ],
+   [
+    "Registry key R65 has storage code 4536.",
+    "4536"
+   ]
+  ],
+  "answers": [
+   "4536"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Project Flint uses registry key R94."
+   },
+   {
+    "position": 0.35,
+    "text": "Registry key R94 has storage code 4356."
+   },
+   {
+    "position": 0.2,
+    "text": "Project Grove uses registry key R81."
+   },
+   {
+    "position": 0.65,
+    "text": "Registry key R81 has storage code 4563."
+   }
+  ],
+  "question": "What is the storage code for Project Comet? Return only the code."
+ },
+ {
+  "id": "balanced-lagoon",
+  "sentences": 270,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Project Lagoon uses registry key R67.",
+    "R67"
+   ],
+   [
+    "Registry key R67 has storage code 1839.",
+    "1839"
+   ]
+  ],
+  "answers": [
+   "1839"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Project Heath uses registry key R20."
+   },
+   {
+    "position": 0.6,
+    "text": "Registry key R20 has storage code 1389."
+   },
+   {
+    "position": 0.5,
+    "text": "Project Isle uses registry key R19."
+   },
+   {
+    "position": 0.9,
+    "text": "Registry key R19 has storage code 1893."
+   }
+  ],
+  "question": "What is the storage code for Project Lagoon? Return only the code."
+ },
+ {
+  "id": "balanced-ember",
+  "sentences": 270,
+  "fact_positions": [
+   0.1,
+   0.55
+  ],
+  "facts": [
+   [
+    "Project Ember uses registry key R19.",
+    "R19"
+   ],
+   [
+    "Registry key R19 has storage code 8316.",
+    "8316"
+   ]
+  ],
+  "answers": [
+   "8316"
+  ],
+  "distractors": [
+   {
+    "position": 0.25,
+    "text": "Project Jade uses registry key R38."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R38 has storage code 8136."
+   },
+   {
+    "position": 0.4,
+    "text": "Project Kelp uses registry key R55."
+   },
+   {
+    "position": 0.85,
+    "text": "Registry key R55 has storage code 8361."
+   }
+  ],
+  "question": "What is the storage code for Project Ember? Return only the code."
+ },
+ {
+  "id": "balanced-glacier",
+  "sentences": 270,
+  "fact_positions": [
+   0.3,
+   0.85
+  ],
+  "facts": [
+   [
+    "Project Glacier uses registry key R14.",
+    "R14"
+   ],
+   [
+    "Registry key R14 has storage code 2367.",
+    "2367"
+   ]
+  ],
+  "answers": [
+   "2367"
+  ],
+  "distractors": [
+   {
+    "position": 0.1,
+    "text": "Project Loch uses registry key R95."
+   },
+   {
+    "position": 0.55,
+    "text": "Registry key R95 has storage code 2637."
+   },
+   {
+    "position": 0.45,
+    "text": "Project Mire uses registry key R18."
+   },
+   {
+    "position": 0.7,
+    "text": "Registry key R18 has storage code 3267."
+   }
+  ],
+  "question": "What is the storage code for Project Glacier? Return only the code."
+ },
+ {
+  "id": "balanced-meadow",
+  "sentences": 270,
+  "fact_positions": [
+   0.5,
+   0.9
+  ],
+  "facts": [
+   [
+    "Project Meadow uses registry key R71.",
+    "R71"
+   ],
+   [
+    "Registry key R71 has storage code 4738.",
+    "4738"
+   ]
+  ],
+  "answers": [
+   "4738"
+  ],
+  "distractors": [
+   {
+    "position": 0.05,
+    "text": "Project Notch uses registry key R65."
+   },
+   {
+    "position": 0.35,
+    "text": "Registry key R65 has storage code 4783."
+   },
+   {
+    "position": 0.2,
+    "text": "Project Opal uses registry key R12."
+   },
+   {
+    "position": 0.65,
+    "text": "Registry key R12 has storage code 7438."
+   }
+  ],
+  "question": "What is the storage code for Project Meadow? Return only the code."
+ },
+ {
+  "id": "balanced-summit",
+  "sentences": 270,
+  "fact_positions": [
+   0.05,
+   0.4
+  ],
+  "facts": [
+   [
+    "Project Summit uses registry key R62.",
+    "R62"
+   ],
+   [
+    "Registry key R62 has storage code 7139.",
+    "7139"
+   ]
+  ],
+  "answers": [
+   "7139"
+  ],
+  "distractors": [
+   {
+    "position": 0.2,
+    "text": "Project Peak uses registry key R22."
+   },
+   {
+    "position": 0.6,
+    "text": "Registry key R22 has storage code 1739."
+   },
+   {
+    "position": 0.5,
+    "text": "Project Rill uses registry key R40."
+   },
+   {
+    "position": 0.9,
+    "text": "Registry key R40 has storage code 7319."
+   }
+  ],
+  "question": "What is the storage code for Project Summit? Return only the code."
+ }
+]

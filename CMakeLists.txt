@@ -1,0 +1,45 @@
+cmake_minimum_required(VERSION 3.20)
+project(CacheFit C ASM)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+set(CACHEFIT_SOURCES src/cachefit.c src/score.c)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64|ARM64)$")
+  set(CACHEFIT_AARCH64 ON)
+  list(APPEND CACHEFIT_SOURCES src/score_aarch64.S src/score_q8q_aarch64.S)
+  # SDOT (Armv8.2 dot product) is required by the quantized-query kernels. Apple Silicon
+  # targets enable it by default; generic AArch64 toolchains need it requested.
+  if(NOT APPLE)
+    set_source_files_properties(src/score.c PROPERTIES COMPILE_OPTIONS "-march=armv8.2-a+dotprod")
+  endif()
+endif()
+add_library(cachefit ${CACHEFIT_SOURCES})
+target_include_directories(cachefit PUBLIC src)
+target_compile_options(cachefit PRIVATE -Wall -Wextra -Werror)
+find_library(MATH_LIBRARY m)
+if(MATH_LIBRARY)
+  target_link_libraries(cachefit PUBLIC ${MATH_LIBRARY})
+endif()
+
+add_executable(cachefit_error_report tools/error_report.c)
+target_link_libraries(cachefit_error_report PRIVATE cachefit)
+
+enable_testing()
+add_executable(test_cachefit tests/test_cachefit.c)
+target_link_libraries(test_cachefit PRIVATE cachefit)
+target_compile_options(test_cachefit PRIVATE -Wall -Wextra -Werror)
+add_test(NAME cachefit COMMAND test_cachefit)
+
+add_executable(test_score tests/test_score.c)
+target_link_libraries(test_score PRIVATE cachefit)
+target_compile_options(test_score PRIVATE -Wall -Wextra -Werror)
+add_test(NAME score COMMAND test_score)
+
+if(CACHEFIT_AARCH64)
+  add_executable(cachefit_bench tools/bench_score.c)
+  target_link_libraries(cachefit_bench PRIVATE cachefit)
+endif()

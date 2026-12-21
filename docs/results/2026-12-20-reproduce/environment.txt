@@ -1,0 +1,11 @@
+commit: 839e18155ac0e87143193ca40d951199597a0adb
+dirty: 1 files
+cpu: Apple M5 Pro
+memory_bytes: 51539607552
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+compiler: Apple clang version 21.0.0 (clang-2100.1.1.101)
+cmake: cmake version 4.5.2
+power: Now drawing from 'AC Power'
+swap: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)

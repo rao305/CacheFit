@@ -1,0 +1,38 @@
+# Exploratory stock cache evaluation
+
+This compares stock llama.cpp with FP16 keys/FP16 values and Q8_0 keys/FP16 values. It is not a CacheFit kernel and does not establish statistical equivalence or a speed advantage. Cases use synthetic, repetitive filler; their purpose is to exercise the paired workflow and expose obvious regressions, not to serve as a final held-out evaluation.
+
+Prerequisites: macOS on Apple Silicon, Python 3, an installed `llama-cli`, sufficient free memory and disk, and the official [Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) Q4_K_M file at revision `91cad51170dc346986eccefdc2dd33a9da36ead9`. Its expected SHA-256 is checked by the runner. Do not commit the model. The runner requires llama.cpp commit `1579b0254` because its output parser depends on that build's CLI format. A commit string is not a complete build pin: binary and library versions can still differ.
+
+```sh
+python3 -m unittest discover -s experiments/stock -p 'test_*.py' -v
+python3 experiments/stock/run.py --model /path/to/qwen.gguf --output /path/to/new-results-directory
+```
+
+For the linked-fact development cases with similar-looking distractors, add `--cases experiments/stock/challenging-cases.json`; for direct retrieval with near-miss distractors, use `--cases experiments/stock/direct-distractor-cases.json`. For balanced linked-fact cases, where every decoy chain is split into two sentences like the target, use `--cases experiments/stock/balanced-linked-cases.json`; `make_balanced_cases.py` regenerates that file deterministically. The runner uses the same allocation and generation settings. These cases are synthetic, not a held-out benchmark.
+
+The output directory must not already exist. The runner first probes both cache modes for the expected CPU KV allocation and zero GPU layers, then saves generated prompts, full CLI stdout and stderr, commands, system metadata, exact answers, strict normalized exact-match scores, a secondary `contains_expected` score (every expected answer appears in order as whole normalized tokens, tolerating explanatory wording but not a semantic judge), reported prompt and decode throughput, and peak process RSS. It alternates cache order across cases. It records swap already allocated at start and stops if the cumulative `vm_stat` swapout count increases, sustained memory pressure is detected, or an individual run exceeds ten minutes. If a run stops early, metadata is marked `aborted` with the reason; a hard kill can still leave it marked `running`. Do not publish local paths, private prompts, or other sensitive data without reviewing the artifacts.
+
+The cases contain a short and longer document with facts at three positions and one longer multi-fact question; its second fact is placed at approximately 80% of the document. They are development cases: no final guardrails or held-out accuracy claims are established. Strict exact match may mark a factually correct explanatory answer wrong; inspect full answers as well. Memory monitoring runs during inference and may affect timing. Prompt throughput includes the runtime's reported prompt processing; generation throughput is based on very short answers and should not be treated as a robust decode benchmark. Full tokenized lengths, per-run kernel dispatch, repeated timing, realistic documents, positive controls and evaluation sensitivity require further work.
+
+An earlier exploratory run and its raw record are [available here](results/2026-12-20-exploratory.md). It used the previous runner version, as identified in the record.
+
+A separate [small logit-divergence pilot](results/2026-12-20-kl-pilot.md) explores sensitivity beyond exact answers. It is not a held-out evaluation.
+
+The [linked-fact distractor screen](results/2026-12-20-linked-facts.md) documents where both stock configurations failed. The [direct-retrieval distractor screen](results/2026-12-20-direct-distractors.md) documents where both succeeded.
+
+## Balanced linked-fact screen: rules fixed before running
+
+These rules were committed before the balanced cases were run. The 16 cases are development data, not held out.
+
+- The set is informative only if FP16 scores between 4/16 and 14/16. Otherwise it is too hard or too easy and is used only to recalibrate case design.
+- Results report discordant pairs: cases FP16 answered exactly and Q8 did not, and the reverse.
+- With 16 single-run pairs, no difference is treated as statistically established. Even 3 FP16-only wins and 0 reverse gives a two-sided sign-test p of 0.25. A pattern of FP16-only wins would only justify a larger, held-out test.
+
+Results: the [balanced linked-fact screen](results/2026-12-20-balanced-linked.md) gave FP16 7/16 and Q8 8/16, with no FP16-correct, Q8-wrong pair.
+
+## Held-out linked-fact set
+
+`heldout-linked-cases.json`, produced by `make_heldout_cases.py` (seed 77031), was generated and committed before any held-out run. It uses names, locker and badge identifiers, question wording and filler sentences that do not occur in the development cases. It keeps the four link layouts and the two lengths, each layout appearing twice at each length. The same rules as the balanced screen apply: the set is informative only if FP16 scores 4–14 of 16, and discordant pairs are reported without claiming significance. The cases have not been tuned on any held-out output.
+
+Result: the [held-out screen](results/2026-12-20-heldout-linked.md) gave FP16 10/16 and Q8 11/16, with no FP16-correct, Q8-wrong pair.
