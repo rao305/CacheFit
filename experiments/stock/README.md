@@ -104,4 +104,6 @@ python3 experiments/stock/make_distance_cases.py --tokenizer /path/to/llama-toke
 - With four cases per bin, no difference is treated as established. Q8-only failures (FP16 correct, Q8 wrong) concentrated in one bin would justify only a larger, held-out test. If they appear only beyond the window, a 64-token window could not address them for this task. If they appear inside it, a window remains plausible but untested.
 - At the archived roughly 90 prefill tokens/s, the 48 runs would take more than an hour. That is an estimate, not a measurement.
 
+Result: the [guarded screen](results/2026-12-21-distance-screen.md) gave FP16 24/24 and Q8 24/24 exact, with rendered distances of 51–55 to 6,149–6,166 tokens. It reached the ceiling, so it shows no distance-dependent Q8 error at this difficulty and says nothing about a window. The analysis tool is `analyze_distance_screen.py`.
+
 Limitations: the filler is the same repetitive synthetic text as the earlier screens (realistic documents are tracked separately in #24); there is one model, one task type and one decoy layout; and distance is measured on the raw prompt, not the rendered one.
