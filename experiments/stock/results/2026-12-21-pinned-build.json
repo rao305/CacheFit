@@ -1,0 +1,118 @@
+{
+  "purpose": "CPU-only source-build functional validation; no performance comparison.",
+  "build": {
+    "source_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+    "cmake_options": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=OFF",
+      "-DGGML_METAL=OFF",
+      "-DGGML_CUDA=OFF",
+      "-DGGML_VULKAN=OFF",
+      "-DGGML_OPENMP=OFF",
+      "-DGGML_OPENMP_FETCH=OFF",
+      "-DLLAMA_OPENSSL=OFF",
+      "-DLLAMA_USE_PREBUILT_UI=OFF",
+      "-DLLAMA_BUILD_UI=OFF",
+      "-DLLAMA_BUILD_TESTS=OFF",
+      "-DLLAMA_BUILD_EXAMPLES=OFF",
+      "-DLLAMA_CONNECT=OFF",
+      "-DLLAMA_LLGUIDANCE=OFF"
+    ],
+    "targets": [
+      "llama-cli",
+      "llama-tokenize",
+      "llama-perplexity"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cmake_version": "cmake version 4.5.2",
+    "binaries": {
+      "llama-cli": {
+        "sha256": "720785abd5454a85c7e697948497c8c71cc262694970a59d2e8c9d5db64b39e2",
+        "version": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64"
+      },
+      "llama-tokenize": {
+        "sha256": "51cb88782924dd0ffa65b56613ff28ccd472ce81a4218e20d95789ed9c5558cc",
+        "version": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64"
+      },
+      "llama-perplexity": {
+        "sha256": "5e66bde14ac7edb70e0fac6bb71f8a98d9974f8e89cf4c26c696075d2279d56b",
+        "version": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64"
+      }
+    },
+    "note": "Native CPU tuning and system frameworks are environment-dependent; preserve CMakeCache.txt and inspect linked libraries."
+  },
+  "effective_selected_cache": {
+    "BUILD_SHARED_LIBS": "OFF",
+    "GGML_ACCELERATE": "ON",
+    "GGML_BLAS": "ON",
+    "GGML_CUDA": "OFF",
+    "GGML_METAL": "OFF",
+    "GGML_NATIVE": "ON",
+    "GGML_OPENMP": "OFF",
+    "GGML_VULKAN": "OFF",
+    "LLAMA_OPENSSL": "OFF",
+    "LLAMA_USE_PREBUILT_UI": "OFF"
+  },
+  "cli_linked_system_libraries": [
+    "/usr/lib/libSystem.B.dylib",
+    "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+    "/usr/lib/libc++.1.dylib"
+  ],
+  "cpu_probe": {
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "cpu_layer_assignments": 29,
+    "all_assigned_cpu": true,
+    "device_list": "Available devices:\n  BLAS: Accelerate (0 MiB, 0 MiB free)",
+    "runtime_probe": {
+      "f16": {
+        "kv_mib": 224.0,
+        "key_mib": 112.0,
+        "value_mib": 112.0,
+        "device": "CPU",
+        "gpu_layers": 0
+      },
+      "q8_0": {
+        "kv_mib": 171.5,
+        "key_mib": 59.5,
+        "value_mib": 112.0,
+        "device": "CPU",
+        "gpu_layers": 0
+      }
+    },
+    "flash_attention": "disabled",
+    "results": [
+      {
+        "case": "token-count-smoke",
+        "key_type": "f16",
+        "prompt_tokens": 144,
+        "rendered_prompt_sha256": "9d2e34a4768835bedbe75cfc7f41adb306b1e23108cd61dda1175d928a0e8559"
+      },
+      {
+        "case": "token-count-smoke",
+        "key_type": "q8_0",
+        "prompt_tokens": 144,
+        "rendered_prompt_sha256": "9d2e34a4768835bedbe75cfc7f41adb306b1e23108cd61dda1175d928a0e8559"
+      }
+    ],
+    "monitoring": "No new swapout or sustained memory pressure detected by guard; one synthetic case per mode.",
+    "settings": {
+      "context": 8192,
+      "batch": 128,
+      "microbatch": 128,
+      "threads": 4,
+      "batch_threads": 4,
+      "seed": 42,
+      "temperature": 0,
+      "max_generated_tokens": 32,
+      "values": "f16",
+      "device": "none",
+      "gpu_layers_requested": 0
+    },
+    "case_source": "2026-12-21-token-count-smoke.json"
+  },
+  "hardware": "Apple M5 Pro",
+  "memory_bytes": 51539607552,
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342",
+  "limitations": "One machine and one functional smoke case; system frameworks and SDK are not pinned. Not a reproduction of the Homebrew binary or archived results.",
+  "archived_homebrew_cli_sha256": "454f7ad2ba72283577d537eebf1fbb5b97970891f0df0fd66e67d8d9617b05bb"
+}

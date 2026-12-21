@@ -140,7 +140,16 @@ def inspect_runtime(cli, model, mode):
 
 
 def parse_probe(output, mode):
-    if not re.search(r"offloaded 0/\d+ layers to GPU", output):
+    offloads = re.findall(r"offloaded (\d+)/(\d+) layers to GPU", output)
+    layer_count = re.search(r"\bn_layer\s*=\s*(\d+)", output)
+    assignments = re.findall(r"layer\s+(\d+) assigned to device ([^\s,]+)", output)
+    cpu_assignments = (layer_count is not None and int(layer_count.group(1)) > 0 and
+                       len(assignments) == int(layer_count.group(1)) + 1 and
+                       {int(index) for index, device in assignments if device == "CPU"} ==
+                       set(range(int(layer_count.group(1)) + 1)) and
+                       all(device == "CPU" for _, device in assignments))
+    if (any(int(count) != 0 for count, _ in offloads) or
+            any(device != "CPU" for _, device in assignments) or not (offloads or cpu_assignments)):
         raise ValueError("Could not verify zero model layers offloaded")
     if not re.search(r"flash_attn\s*= disabled", output):
         raise ValueError("Could not verify Flash Attention is disabled")
