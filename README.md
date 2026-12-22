@@ -45,4 +45,4 @@ The [reproduction script](scripts/reproduce.sh) also records the environment and
 
 ## Explore the project
 
-[Technical report](docs/report.md) · [Raw benchmark CSV](docs/results/2026-12-20-reproduce/kernel-bench.csv) · [Recorded replay (download and open locally)](replay/index.html) · [Roadmap](docs/roadmap.md)
+[Technical report](docs/report.md) · [Raw benchmark CSV](docs/results/2026-12-20-reproduce/kernel-bench.csv) · [Recorded replay (download and open locally)](replay/index.html)
