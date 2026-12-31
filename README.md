@@ -2,6 +2,8 @@
 
 CacheFit is a standalone Apple Silicon experiment: score attention keys directly from packed INT8 data instead of unpacking them first.
 
+![Preview that crossfades from the scoring chart (median ns/key: FP16 NEON 5.555 ns/key, INT8 SDOT 2.191 ns/key, 2.54× speedup vs. tested FP16) to the packed INT8 / FP16 key-paths diagram.](docs/figures/hero.gif)
+
 **2.54× faster key scoring on an M5 Pro: 5.555 → 2.191 ns/key** for the tested FP16 NEON and INT8 SDOT paths. This measures one kernel, not full-model inference. The INT8 query was quantized before timing.
 
 [Benchmark](docs/report.md#standalone-kernel) · [Run it locally](#run-it-locally) · [Read the technical report](docs/report.md)
